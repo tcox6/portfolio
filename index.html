@@ -10,12 +10,23 @@
     <link rel="stylesheet" href="/defaultStyles/fonts.css">
     <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
     <script src="projects/scripts/set-featured-flag-true.js" defer></script>
     <script src="projects/scripts/generate-project-html.js" defer></script>
+
+    <script src="/header/load-header.js" defer></script>
     <script src="/footer/load-footer.js" defer></script>
+
     <script src="scripts/game-of-life.js" defer></script>
     <script src="/scripts/skills.js" defer></script>
     <script src="/scripts/lllmNotice.js" defer></script>
+
+    <script src="/scripts/marks.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/loshu/wasm/dist/loshuwasm.js" defer></script>
+    <script src="scripts/textMelt/loshu.js" defer></script>
+    <script src="scripts/textMelt/gp.js" defer></script>
+    <script src="scripts/textMelt/meltDigits.js" defer></script>
+    <script src="scripts/textMelt/meltAnimations.js" defer></script>
   </head>
   <body>
     <div class="mainContent" id="mainContent">
@@ -34,7 +45,6 @@
         <div class="firstViewPort">
             <!--LOAD HEADER-->
             <div id="header"></div>
-            <script src="/header/load-header.js"></script>
             
             <div class="introduction">
                 <p class="introductionBlurbTop" id="introductionTopBlurb"></p>
@@ -44,8 +54,60 @@
             <script src="scripts/introduction.js"></script>
         </div>
 
-        <div class="projectsContainer" id="projectsContainer">
-            <div class="featuredProjectsHeading">
+        <div class="sectionContainer">
+            <div class="sectionHeading">
+                <h1>Academic Performance</h1>
+            </div>
+            <div>
+                <!--I plan to have a scrollview with melting effects for marks, as well as a histogram of marks.-->
+                <div class="academicPerformanceContainer">
+                    <div class="academicPerformanceSummary" id="academicPerformanceSummary">
+                        <div class="academicPerformanceItem">
+                            <div class="academicPerformanceItemInfo">
+                                <h3>Programming Fundamentals</h3>
+                                <h4>KIT101</h4>
+                            </div>
+
+                            <div class="textMeltContainer">
+                                <svg height="200" width="60" id="svg0" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon id="digit0Background"
+                                    style="fill:orange;stroke:none; z-index: 1;" />
+                                    <polygon id="digit0Foreground"
+                                    style="fill:red;stroke:none; z-index: 2;" />
+                                </svg>
+                                <svg height="210" width="60" id="svg1" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon id="digit1Background"
+                                    style="fill:orange;stroke:none; z-index: 1;" />
+                                    <polygon id="digit1Foreground"
+                                    style="fill:red;stroke:none; z-index: 2;" />
+                                </svg>
+                                <svg height="210" width="60" id="svg2" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon id="digit2Background"
+                                    style="fill:orange;stroke:none; z-index: 1;" />
+                                    <polygon id="digit2Foreground"
+                                    style="fill:red;stroke:none; z-index: 2;" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="academicPerformanceHistogram">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sectionContainer">
+            <div class="sectionHeading">
+                <h1>Experience</h1>
+            </div>
+            <div class="allProjects">
+                <p>Hello!</p>
+            </div>
+        </div>
+
+        <div class="sectionContainer" id="projectsContainer">
+            <div class="sectionHeading">
                 <h1>Featured Projects</h1>
             </div>
             <div class="allProjects" id="allProjects"></div>

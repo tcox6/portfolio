@@ -66,13 +66,15 @@
         color: white;
     }
 
-.featuredProjectsHeading {
+
+
+.sectionHeading {
     color: #FBEFCC;;
     background-color: rgba(34, 34, 34, 0.9);
     padding-top: 16px;
     padding-bottom: 16px;
 }
-    .featuredProjectsHeading h1 {
+    .sectionHeading h1 {
         font-size: 72px;
         color: #FBEFCC;
         margin-top: 0px;
@@ -131,6 +133,47 @@
         animation: rotateCross 0.5s;
         animation-fill-mode: forwards;
     }
+}
+
+.academicPerformanceContainer {
+    display: flex;
+
+    padding: 24px;
+}
+
+.academicPerformanceSummary {
+    flex: 0.4;
+    height: 256px;
+    overflow-y: scroll;
+
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.academicPerformanceSummary::-webkit-scrollbar {
+  display: none;
+}
+
+.semesterMarker {
+    position: sticky;
+}
+
+.academicPerformanceItem {
+    border-radius: 12px;
+    display: flex;
+    margin-bottom: 12px;
+
+    background-color: rgb(244, 166, 136);  /*light orange*/
+}
+
+/*todo: move these styles to dedicated file*/
+.textMeltContainer {
+    display: flex;
+}
+
+.academicPerformanceHistogram {
+    flex: 0.6;
 }
 
 @keyframes rotateCross {

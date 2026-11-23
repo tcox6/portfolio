@@ -1,5 +1,6 @@
-.projectsContainer {
+.sectionContainer {
     margin: 0px;
+    margin-bottom: 64px;
     padding: 0px;
     margin-left: 240px;
     margin-right: 120px;
@@ -110,7 +111,7 @@
         } */
 
 @media(max-width: 1200px) {
-    .projectsContainer {
+    .sectionContainer {
         margin: 0px;
         padding: 0px;
         margin-left: 32px;

@@ -76,7 +76,7 @@
         height: 2px;
     }
 
-.projectsContainer {
+.sectionContainer {
     animation-name: projectsHeadingFlyIn;
     animation-duration: 1s;
     animation-fill-mode: forwards;
