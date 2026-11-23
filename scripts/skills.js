@@ -107,7 +107,7 @@ function init() {
     bubblesPath = makeBubblesPath();
 
     // Get JSON and make the 'bubbles'
-    fetch('/skills.json')
+    fetch('/data/skills.json')
         .then(response => {
             return response.json();
         })
