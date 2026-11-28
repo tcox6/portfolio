@@ -39,21 +39,28 @@ function generateDOM(data) {
             // Create various DOM children and populate with data
             const academicPerformanceItemInfo = document.createElement("div");
             academicPerformanceItemInfo.classList.add("academicPerformanceItemInfo");
+
             // Unit title
             const academicPerformanceItemInfoUnitTitle = document.createElement("h3");
-            academicPerformanceItemInfoUnitTitle.innerHTML = data[i]["Classes"][j]["Title"];
+            let unitTitle = data[i]["Classes"][j]["Code"] + ": " + data[i]["Classes"][j]["Title"]
+            academicPerformanceItemInfoUnitTitle.innerHTML = unitTitle;
             academicPerformanceItemInfoUnitTitle.classList.add("academicPerformanceItemInfoUnitTitle");
             academicPerformanceItemInfo.appendChild(academicPerformanceItemInfoUnitTitle);
+
             // Unit code
-            const academicPerformanceItemInfoUnitCode = document.createElement("h4");
-            academicPerformanceItemInfoUnitCode.innerHTML = data[i]["Classes"][j]["Code"];
-            academicPerformanceItemInfoUnitCode.classList.add("academicPerformanceItemInfoUnitCode");
-            academicPerformanceItemInfo.appendChild(academicPerformanceItemInfoUnitCode);
+            // const academicPerformanceItemInfoUnitCode = document.createElement("h4");
+            // academicPerformanceItemInfoUnitCode.innerHTML = data[i]["Classes"][j]["Code"];
+            // academicPerformanceItemInfoUnitCode.classList.add("academicPerformanceItemInfoUnitCode");
+            // academicPerformanceItemInfo.appendChild(academicPerformanceItemInfoUnitCode);
+            
             // Unit credit points
             const academicPerformanceItemInfoCreditPoints = document.createElement("p");
-            academicPerformanceItemInfoCreditPoints.innerHTML = data[i]["Classes"][j]["CreditPoints"];
+            let creditPointsStr = "Credit Points: " + data[i]["Classes"][j]["CreditPoints"];
+            academicPerformanceItemInfoCreditPoints.innerHTML = creditPointsStr;
             academicPerformanceItemInfoCreditPoints.classList.add("academicPerformanceItemInfoCreditPoints");
             academicPerformanceItemInfo.appendChild(academicPerformanceItemInfoCreditPoints);
+
+            // TODO: skills
 
             // Add `academicPerformanceItemInfo` to `academicPerformanceItem`
             academicPerformanceItem.appendChild(academicPerformanceItemInfo);

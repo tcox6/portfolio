@@ -224,6 +224,15 @@
     margin-right: 24px;
 }
 
+.academicPerformanceItemInfoUnitTitle {
+    margin-bottom: 4px;
+}
+
+.academicPerformanceItemInfoCreditPoints {
+    margin-top: 4px;
+    font-style: italic;
+}
+
 /*todo: move these styles to dedicated file*/
 .textMeltContainer {
     display: flex;
