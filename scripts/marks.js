@@ -10,13 +10,16 @@ let ignoreScroll = false;
 function generateDOM(data) {
     // Iterate over semesters
     for (let i = 0; i < data.length; i++) {
+        // Create a container for the current semester
+        const semesterContainer = document.createElement("div");
+
         // Read semester details and append to HTML
         const semesterMarker = document.createElement("div");
         semesterMarker.classList.add("semesterMarker");
         const semesterMarkerHeading = document.createElement("h2");
         semesterMarkerHeading.innerHTML =  data[i]["Semester"];
         semesterMarker.appendChild(semesterMarkerHeading);
-        rootDiv.appendChild(semesterMarker);
+        semesterContainer.appendChild(semesterMarker);
 
         // Read and append classes
         for (let j = 0; j < data[i]["Classes"].length; j++) {
@@ -55,7 +58,8 @@ function generateDOM(data) {
             }
 
             // Add `academicPerformanceItem` to `rootDiv`
-            rootDiv.appendChild(academicPerformanceItem);
+            semesterContainer.appendChild(academicPerformanceItem);
+            rootDiv.appendChild(semesterContainer);
         }
     }
 }
@@ -73,45 +77,3 @@ function initMarks() {
 window.addEventListener("load", (e) => {
     initMarks(); 
 });
-
-/**
- * We want to scroll to the next academicPerformanceItem div.
- */
-rootDiv.addEventListener("scroll", blockScroll);
-rootDiv.addEventListener("scrollend", () => {
-    ignoreScroll = false;
-});
-
-
-function blockScroll(event) {
-    if (ignoreScroll) return;
-
-    clearTimeout(globalTimeout);
-
-    globalTimeout = setTimeout(() => {
-        let perfItems = document.getElementsByClassName("academicPerformanceItem");
-        perfItems = [].slice.call(perfItems);
-        perfItems = perfItems.filter((e) => {return e.tagName == "DIV"});
-        const rootDivRect = rootDiv.getBoundingClientRect();
-
-        let minDistance = Infinity;
-        for (let i = 0; i < perfItems.length; i++) {
-            const d = Math.abs(perfItems[i].getBoundingClientRect().top - rootDivRect.top);
-            minDistance = Math.min(d, minDistance);
-        }
-
-        if (minDistance === Infinity) return;
-
-        ignoreScroll = true;
-        rootDiv.scroll({
-            left:0, 
-            top:rootDiv.scrollTop + minDistance, 
-            behavior: "smooth"
-        });
-
-        // requestAnimationFrame(() => {
-        //     ignoreScroll = false;
-        // });
-
-    }, 10);
-}
