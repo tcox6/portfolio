@@ -22,11 +22,14 @@
     <script src="/scripts/lllmNotice.js" defer></script>
 
     <script src="/scripts/marks.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/loshu/wasm/dist/loshuwasm.js" defer></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/loshu/wasm/dist/loshuwasm.js" defer></script>
     <script src="scripts/textMelt/loshu.js" defer></script>
     <script src="scripts/textMelt/gp.js" defer></script>
     <script src="scripts/textMelt/meltDigits.js" defer></script>
-    <script src="scripts/textMelt/meltAnimations.js" defer></script>
+    <script src="scripts/textMelt/meltAnimations.js" defer></script> -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="scripts/histogram.js" defer></script>
   </head>
   <body>
     <div class="mainContent" id="mainContent">
@@ -59,6 +62,7 @@
                 <h1>Academic Performance</h1>
             </div>
             <div>
+                <h2>Grades</h2>
                 <!--I plan to have a scrollview with melting effects for marks, as well as a histogram of marks.-->
                 <div class="academicPerformanceContainer">
                     <div class="academicPerformanceSummary" id="academicPerformanceSummary">
@@ -90,11 +94,13 @@
                             </div>
                         </div>
                     </div>
-                    <div class="academicPerformanceHistogram">
-
+                    <div class="academicPerformanceHistogramContainer">
+                        <canvas id="academicPerformanceHistogram"></canvas>
                     </div>
                 </div>
             </div>
+            <h2>Awards and Scholarships</h2>
+            <!--TODO-->
         </div>
 
         <div class="sectionContainer">
