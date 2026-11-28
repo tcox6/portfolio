@@ -27,6 +27,15 @@ function generateDOM(data) {
             const academicPerformanceItem = document.createElement("div");
             academicPerformanceItem.classList.add("academicPerformanceItem");
 
+            // Create UTAS logo
+            const utasLogoContainer = document.createElement("div");
+            utasLogoContainer.classList.add("utasLogoContainer");
+            const utasLogo = document.createElement("img");
+            utasLogo.src = "/assets/utasLogo.svg";
+            utasLogo.classList.add("utasLogo");
+            utasLogoContainer.appendChild(utasLogo);
+            academicPerformanceItem.appendChild(utasLogoContainer);
+
             // Create various DOM children and populate with data
             const academicPerformanceItemInfo = document.createElement("div");
             academicPerformanceItemInfo.classList.add("academicPerformanceItemInfo");
