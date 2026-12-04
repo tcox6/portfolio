@@ -1,10 +1,12 @@
-function initTextMelt(idPrefix, digit_height, mark) {
+function initTextMelt(idPrefix, total_height, mark) {
     // Constant params
-    BACKGROUND_GP_LENGTHSCALE = 10 * digit_height / 100;
-    FOREGROUND_GP_LENGTHSCALE = 5 * digit_height / 100;
+    DIGIT_HEIGHT = Math.round(total_height * 0.8);
 
-    BACKGROUND_CONDITION_OFFSET = 5 * digit_height / 100;  // px
-    CONDITION_EXTENT = 40 * digit_height / 100;            // px
+    BACKGROUND_GP_LENGTHSCALE = 10 * DIGIT_HEIGHT / 100;
+    FOREGROUND_GP_LENGTHSCALE = 5 * DIGIT_HEIGHT / 100;
+
+    BACKGROUND_CONDITION_OFFSET = 5 * DIGIT_HEIGHT / 100;  // px
+    CONDITION_EXTENT = 40 * DIGIT_HEIGHT / 100;            // px
 
     NUM_CONDITION_POINTS = 6;
 
@@ -29,17 +31,17 @@ function initTextMelt(idPrefix, digit_height, mark) {
     for (let i = 0; i < digString.length; i++) {
         digitPolyPoints.push([
             // Background and foreground
-            makex(digString[i], TEXT_WIDTH[digString[i]] * digit_height, digit_height)[0],
-            makex(digString[i], TEXT_WIDTH[digString[i]] * digit_height, digit_height)[0]
+            makex(digString[i], TEXT_WIDTH[digString[i]] * DIGIT_HEIGHT, DIGIT_HEIGHT)[0],
+            makex(digString[i], TEXT_WIDTH[digString[i]] * DIGIT_HEIGHT, DIGIT_HEIGHT)[0]
         ]);
         distortionExtents.push([
             // Background and foreground
-            makex(digString[i], TEXT_WIDTH[digString[i]] * digit_height, digit_height)[1],
-            makex(digString[i], TEXT_WIDTH[digString[i]] * digit_height, digit_height)[1]
+            makex(digString[i], TEXT_WIDTH[digString[i]] * DIGIT_HEIGHT, DIGIT_HEIGHT)[1],
+            makex(digString[i], TEXT_WIDTH[digString[i]] * DIGIT_HEIGHT, DIGIT_HEIGHT)[1]
         ]);
 
-        svgs[i].setAttribute("width", Math.round(TEXT_WIDTH[digString[i]] * digit_height + 10));
-        svgs[i].setAttribute("height", digit_height + 0.4 * digit_height);
+        svgs[i].setAttribute("width", Math.round(TEXT_WIDTH[digString[i]] * DIGIT_HEIGHT + 10));
+        svgs[i].setAttribute("height", total_height);
     }
 
     // Create GPs
@@ -53,7 +55,7 @@ function initTextMelt(idPrefix, digit_height, mark) {
         let yValsBackground = [];
         let yValsForeground = [];
         for (let j = 0; j < NUM_CONDITION_POINTS; j++) {
-            let x = j * (TEXT_WIDTH[digString[i]] * digit_height / (NUM_CONDITION_POINTS - 1));
+            let x = j * (TEXT_WIDTH[digString[i]] * DIGIT_HEIGHT / (NUM_CONDITION_POINTS - 1));
             xVals.push(x);
             let r = Math.random();
             yValsBackground.push(r * CONDITION_EXTENT + BACKGROUND_CONDITION_OFFSET);
@@ -74,7 +76,7 @@ function initTextMelt(idPrefix, digit_height, mark) {
         offsets[i] = [];
         for (let j = 0; j < gps[i].length; j++) {
             let xQ = [];
-            for (let x = 0; x <= TEXT_WIDTH[digString[i]] * digit_height; x++) { xQ.push(x); }
+            for (let x = 0; x <= TEXT_WIDTH[digString[i]] * DIGIT_HEIGHT; x++) { xQ.push(x); }
             offsets[i][j] = gps[i][j].predict(xQ);
         }
     }
@@ -84,7 +86,7 @@ function initTextMelt(idPrefix, digit_height, mark) {
             for (let j = 0; j < digitPolyPoints[i].length; j++) {
                 for (let k = 0; k < digitPolyPoints[i][j].length; k++) {
                     let xpxVal = Math.round(digitPolyPoints[i][j][k][0]);
-                    xpxVal = Math.min(xpxVal, TEXT_WIDTH[digString[i]] * digit_height);
+                    xpxVal = Math.min(xpxVal, TEXT_WIDTH[digString[i]] * DIGIT_HEIGHT);
                     xpxVal = Math.max(xpxVal, 0);
 
                     let currentOffset = offsets[i][j][xpxVal][0];

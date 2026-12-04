@@ -2,7 +2,7 @@
  * Script to generate the unit results scrollview on homepage.
  */
 
-const DIGIT_HEIGHT = 100;
+const TOTAL_DIGIT_HEIGHT = 100;
 
 const rootDiv = document.getElementById("academicPerformanceSummary");
 
@@ -93,7 +93,7 @@ function generateDOM(data) {
             // Add `academicPerformanceItem` to `rootDiv`
             semesterContainer.appendChild(academicPerformanceItem);
             rootDiv.appendChild(semesterContainer);
-            initTextMelt(data[i]["Classes"][j]["Code"], DIGIT_HEIGHT, data[i]["Classes"][j]["Mark"]);
+            initTextMelt(data[i]["Classes"][j]["Code"], TOTAL_DIGIT_HEIGHT, data[i]["Classes"][j]["Mark"]);
         }
     }
 }
