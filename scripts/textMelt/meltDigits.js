@@ -10,7 +10,7 @@ const TEXT_WIDTH = [
     0.55,
     0.60,
     0.55
-]
+];
 
 function makex(digit, width, height) {
     let digitFuncMap = [

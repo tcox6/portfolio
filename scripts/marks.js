@@ -2,7 +2,11 @@
  * Script to generate the unit results scrollview on homepage.
  */
 
+const DIGIT_HEIGHT = 100;
+
 const rootDiv = document.getElementById("academicPerformanceSummary");
+
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 let globalTimeout = setTimeout(()=>{}, 1);
 let ignoreScroll = false;
@@ -60,22 +64,36 @@ function generateDOM(data) {
             academicPerformanceItemInfoCreditPoints.classList.add("academicPerformanceItemInfoCreditPoints");
             academicPerformanceItemInfo.appendChild(academicPerformanceItemInfoCreditPoints);
 
-            // TODO: skills
+            // TODO: skills (maybe don't bother as no space)
 
             // Add `academicPerformanceItemInfo` to `academicPerformanceItem`
             academicPerformanceItem.appendChild(academicPerformanceItemInfo);
 
             // Add mark styled using textMelt
             const textMeltContainer = document.createElement("div");
+            textMeltContainer.classList.add("textMeltContainer");
             for (let k = 0; k < 3; k++) {
-                //TODO: svgs
-                // TODO: can I achieve an effect where the semester marks appear to be sticky?
-                // also, force scroll exactly one academicPerformanceItem
+                const svg = document.createElementNS(SVG_NS, "svg");
+                svg.id = data[i]["Classes"][j]["Code"] + "svg" + k.toString();                
+
+                const backgroundPoly = document.createElementNS(SVG_NS, "polygon");
+                backgroundPoly.id = data[i]["Classes"][j]["Code"] + "digit" + k.toString() + "Background";
+                backgroundPoly.classList.add("backgroundPoly");
+
+                const foregroundPoly = document.createElementNS(SVG_NS, "polygon");
+                foregroundPoly.id = data[i]["Classes"][j]["Code"] + "digit" + k.toString() + "Foreground";
+                foregroundPoly.classList.add("foregroundPoly");
+
+                svg.appendChild(backgroundPoly);
+                svg.appendChild(foregroundPoly);
+                textMeltContainer.appendChild(svg);
             }
+            academicPerformanceItem.appendChild(textMeltContainer);
 
             // Add `academicPerformanceItem` to `rootDiv`
             semesterContainer.appendChild(academicPerformanceItem);
             rootDiv.appendChild(semesterContainer);
+            initTextMelt(data[i]["Classes"][j]["Code"], DIGIT_HEIGHT, data[i]["Classes"][j]["Mark"]);
         }
     }
 }

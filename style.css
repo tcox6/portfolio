@@ -176,6 +176,7 @@
     border-radius: 12px;
     display: flex;
     margin-bottom: 12px;
+    overflow-x: hidden;
     /* scroll-snap-align: end; */
 }
 
@@ -191,6 +192,10 @@
     margin-right: 24px;
 }
 
+.academicPerformanceItemInfo {
+    min-width: 50%;
+}
+
 .academicPerformanceItemInfoUnitTitle {
     margin-bottom: 4px;
     max-width: 70%;
@@ -199,11 +204,6 @@
 .academicPerformanceItemInfoCreditPoints {
     margin-top: 4px;
     font-style: italic;
-}
-
-/*todo: move these styles to dedicated file*/
-.textMeltContainer {
-    display: flex;
 }
 
 .academicPerformanceAwardsContainer {

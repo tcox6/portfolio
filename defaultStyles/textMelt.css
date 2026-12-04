@@ -1,0 +1,19 @@
+.textMeltContainer {
+    display: flex;
+}
+
+/* .svg {
+
+} */
+
+.backgroundPoly {
+    fill: orange;
+    stroke: none;
+    z-index: 1;
+}
+
+.foregroundPoly {
+    fill: red;
+    stroke: none;
+    z-index: 2;
+}
