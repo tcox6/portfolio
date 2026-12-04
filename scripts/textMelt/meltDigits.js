@@ -460,7 +460,8 @@ function make6(width, height) {
         let x1_inner = (width / 2) + a_inner;
         let x_inner = x0_inner + (x / width) * (x1_inner - x0_inner);
         
-        let y_inner = -Math.sqrt((1 - (Math.pow((x_inner-h),2)/Math.pow(a_inner,2))) * Math.pow(b_inner, 2)) + k;
+        let sqrtInput = Math.max(0, (1 - (Math.pow((x_inner-h),2)/Math.pow(a_inner,2))) * Math.pow(b_inner, 2));
+        let y_inner = -Math.sqrt(sqrtInput) + k;
         if (!(x_inner > width / 2 && y_inner > ELLIPSE_STOP_TOP_Y)) {
             points.push([x_inner, y_inner]);
             distortionExtents.push(0.2);
