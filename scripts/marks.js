@@ -6,6 +6,10 @@ const rootDiv = document.getElementById("academicPerformanceSummary");
 
 function generateDOM(data) {
     // Iterate over semesters
+    let textMeltObjects = [];
+    let totalClasses = 0;
+
+    // Iterate over all semesters
     for (let i = 0; i < data.length; i++) {
         // Create a container for the current semester
         const semesterContainer = document.createElement("div");
@@ -18,7 +22,7 @@ function generateDOM(data) {
         semesterMarker.appendChild(semesterMarkerHeading);
         semesterContainer.appendChild(semesterMarker);
 
-        // Read and append classes
+        // Iterate over all classes for current semester
         for (let j = 0; j < data[i]["Classes"].length; j++) {
             // Create academicPerformanceItem div
             const academicPerformanceItem = document.createElement("div");
@@ -65,14 +69,19 @@ function generateDOM(data) {
             // Add mark styled using textMelt
             const textMeltContainer = document.createElement("div");
             textMeltContainer.classList.add("textMeltContainer");
-            let temp = new TextMeltNumber(num=data[i]["Classes"][j]["Mark"], 
-                           gps=null, 
-                           parent_div=textMeltContainer)    ;
+            
+            let gp = (totalClasses > 2) ? textMeltObjects[totalClasses % 2].gps : null;
+            textMeltObjects.push(new TextMeltNumber(num=data[i]["Classes"][j]["Mark"], 
+                                                    gps=gp, 
+                                                    parent_div=textMeltContainer));
+
             academicPerformanceItem.appendChild(textMeltContainer);
 
             // Add `academicPerformanceItem` to `rootDiv`
             semesterContainer.appendChild(academicPerformanceItem);
             rootDiv.appendChild(semesterContainer);
+
+            totalClasses += 1;
         }
     }
 }

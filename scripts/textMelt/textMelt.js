@@ -21,7 +21,8 @@ class TextMeltNumber {
             "FOREGROUND_GP_LENGTHSCALE": 5,
             "BACKGROUND_CONDITION_OFFSET": 5,
             "CONDITION_EXTENT": 40,
-            "NUM_CONDITION_POINTS": 6
+            "NUM_CONDITION_POINTS": 6,
+            "REFRESH_PERIOD": 250,
         }  
     ) {
         // Ensure all necessary parameters are present
@@ -33,6 +34,7 @@ class TextMeltNumber {
             "BACKGROUND_CONDITION_OFFSET": ("BACKGROUND_CONDITION_OFFSET" in parameters) ? parameters["BACKGROUND_CONDITION_OFFSET"] : 5,
             "CONDITION_EXTENT": ("CONDITION_EXTENT" in parameters) ? parameters["CONDITION_EXTENT"] : 40,
             "NUM_CONDITION_POINTS": ("NUM_CONDITION_POINTS" in parameters) ? parameters["NUM_CONDITION_POINTS"] : 6,
+            "REFRESH_PERIOD": ("REFRESH_PERIOD" in parameters) ? parameters["REFRESH_PERIOD"] : 250,
         }
         this.DIGIT_HEIGHT = this.parameters["TOTAL_DIGIT_HEIGHT"] * this.parameters["INIT_DIGIT_HEIGHT_RATIO"];
 
@@ -65,7 +67,7 @@ class TextMeltNumber {
         this.calculateOffsets();
         setInterval(() => {
            this.applyOffsets(); 
-        }, 100);
+        }, this.parameters["REFRESH_PERIOD"]);
     }
 
     /**
