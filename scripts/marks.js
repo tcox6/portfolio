@@ -2,14 +2,7 @@
  * Script to generate the unit results scrollview on homepage.
  */
 
-const TOTAL_DIGIT_HEIGHT = 100;
-
 const rootDiv = document.getElementById("academicPerformanceSummary");
-
-const SVG_NS = "http://www.w3.org/2000/svg";
-
-let globalTimeout = setTimeout(()=>{}, 1);
-let ignoreScroll = false;
 
 function generateDOM(data) {
     // Iterate over semesters
@@ -72,28 +65,14 @@ function generateDOM(data) {
             // Add mark styled using textMelt
             const textMeltContainer = document.createElement("div");
             textMeltContainer.classList.add("textMeltContainer");
-            for (let k = 0; k < 3; k++) {
-                const svg = document.createElementNS(SVG_NS, "svg");
-                svg.id = data[i]["Classes"][j]["Code"] + "svg" + k.toString();                
-
-                const backgroundPoly = document.createElementNS(SVG_NS, "polygon");
-                backgroundPoly.id = data[i]["Classes"][j]["Code"] + "digit" + k.toString() + "Background";
-                backgroundPoly.classList.add("backgroundPoly");
-
-                const foregroundPoly = document.createElementNS(SVG_NS, "polygon");
-                foregroundPoly.id = data[i]["Classes"][j]["Code"] + "digit" + k.toString() + "Foreground";
-                foregroundPoly.classList.add("foregroundPoly");
-
-                svg.appendChild(backgroundPoly);
-                svg.appendChild(foregroundPoly);
-                textMeltContainer.appendChild(svg);
-            }
+            let temp = new TextMeltNumber(num=data[i]["Classes"][j]["Mark"], 
+                           gps=null, 
+                           parent_div=textMeltContainer)    ;
             academicPerformanceItem.appendChild(textMeltContainer);
 
             // Add `academicPerformanceItem` to `rootDiv`
             semesterContainer.appendChild(academicPerformanceItem);
             rootDiv.appendChild(semesterContainer);
-            initTextMelt(data[i]["Classes"][j]["Code"], TOTAL_DIGIT_HEIGHT, data[i]["Classes"][j]["Mark"]);
         }
     }
 }
