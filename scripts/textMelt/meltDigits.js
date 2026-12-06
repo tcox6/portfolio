@@ -1,4 +1,3 @@
-// TODO: convert these to ratios
 const TEXT_WIDTH = [
     0.50,  // 0
     0.40,  // 1
@@ -176,7 +175,7 @@ function make2(width, height) {
     // However, stepping over theta is a lot easier. Just need to use adequately small step size.
     // let diagonalAngleCircle = Math.atan2(CIRCLE_Y - DIAGONAL_TOP_END_Y, DIAGONAL_TOP_END_X - CIRCLE_X);
     // let radiusOuter = Math.sqrt(Math.pow(CIRCLE_X - diagonalBottomX, 2) + Math.pow(CIRCLE_Y - diagonalBottomY, 2));
-    for (let theta = DIAGONAL_CIRCLE_ANGLE; theta <= Math.PI; theta+=0.001) {  // Tune theta increment
+    for (let theta = DIAGONAL_CIRCLE_ANGLE; theta <= Math.PI; theta+=0.1) {  // Tune theta increment
         points.push([
             CIRCLE_X + CIRCLE_OUTER_R * Math.cos(theta),
             CIRCLE_Y - CIRCLE_OUTER_R * Math.sin(theta)
@@ -194,7 +193,7 @@ function make2(width, height) {
 
     // Inner circle bit
     let radiusInner = CIRCLE_OUTER_R - LINE_WIDTH;
-    for (let theta = Math.PI; theta >= DIAGONAL_CIRCLE_ANGLE; theta-=0.001) {  // Tune theta increment
+    for (let theta = Math.PI; theta >= DIAGONAL_CIRCLE_ANGLE; theta-=0.1) {  // Tune theta increment
         points.push([
             CIRCLE_X + radiusInner * Math.cos(theta),
             CIRCLE_Y - radiusInner * Math.sin(theta)
@@ -231,7 +230,7 @@ function make3(width, height) {
     let distortionExtents = [];
 
     // Outer top
-    for (let theta = Math.PI; theta >= -Math.PI/2; theta-=0.001) {
+    for (let theta = Math.PI; theta >= -Math.PI/2; theta-=0.1) {
         let x = CIRCLE_CENTER_X + R_TOP * Math.cos(theta);
         let y = R_TOP - R_TOP * Math.sin(theta);
         points.push([x, y]);
@@ -239,7 +238,7 @@ function make3(width, height) {
     }
 
     // Outer bottom
-    for (let theta = Math.PI/2; theta >= -Math.PI; theta-=0.001) {
+    for (let theta = Math.PI/2; theta >= -Math.PI; theta-=0.1) {
         let x = CIRCLE_CENTER_X + R_BOTTOM * Math.cos(theta);
         let y = BOTTOM_Y - R_BOTTOM * Math.sin(theta);
         points.push([x, y]);
@@ -257,7 +256,7 @@ function make3(width, height) {
     }
 
     // Inner bottom
-    for (let theta = -Math.PI; theta <= Math.PI/2; theta+=0.001) {
+    for (let theta = -Math.PI; theta <= Math.PI/2; theta+=0.1) {
         let x = CIRCLE_CENTER_X + (R_BOTTOM - LINE_WIDTH) * Math.cos(theta);
         let y = (BOTTOM_Y) - (R_BOTTOM - LINE_WIDTH) * Math.sin(theta);
         points.push([x, y]);
@@ -265,7 +264,7 @@ function make3(width, height) {
     }
 
     // Inner top
-    for (let theta = -Math.PI/2; theta <= Math.PI; theta+=0.001) {
+    for (let theta = -Math.PI/2; theta <= Math.PI; theta+=0.1) {
         let x = CIRCLE_CENTER_X + (R_TOP - LINE_WIDTH) * Math.cos(theta);
         let y = R_TOP - (R_TOP - LINE_WIDTH) * Math.sin(theta);
         points.push([x, y]);
@@ -393,7 +392,7 @@ function make5(width, height) {
     }
 
     // Outer circle
-    for (let theta = START_ANGLE_OUTER; theta >= ANGLE_BOTTOM_OUTER; theta-=0.001) {
+    for (let theta = START_ANGLE_OUTER; theta >= ANGLE_BOTTOM_OUTER; theta-=0.1) {
         let x = CIRCLE_X + CIRCLE_R * Math.cos(theta);
         let y = CIRCLE_Y - CIRCLE_R * Math.sin(theta);
         points.push([x,y]);
@@ -411,7 +410,7 @@ function make5(width, height) {
     }
     
     // Inner circle
-    for (let theta = ANGLE_BOTTOM_INNER; theta <= START_ANGLE_INNER; theta+=0.001) {
+    for (let theta = ANGLE_BOTTOM_INNER; theta <= START_ANGLE_INNER; theta+=0.1) {
         let x = CIRCLE_X + (CIRCLE_R - LINE_WIDTH)  * Math.cos(theta);
         let y = CIRCLE_Y - (CIRCLE_R - LINE_WIDTH) * Math.sin(theta);
         points.push([x,y]);
@@ -608,31 +607,41 @@ function make8(width, height) {
     let distortionExtents = [];
 
     // Outer top circle
-    for (let theta = 3 * Math.PI / 2; theta >= - Math.PI / 2; theta-=0.001) {
+    for (let theta = 5 * Math.PI / 2; theta >= Math.PI / 2; theta-=0.1) {
         let x = CIRCLE_CENTER_X + R_TOP * Math.cos(theta);
         let y = R_TOP + R_TOP * Math.sin(theta);
         points.push([x,y]);
-        if (theta <= Math.PI && theta >= 0) {
-            distortionExtents.push(0.7);
-        } else {
+        if (theta <= 2 * Math.PI && theta >= Math.PI) {
             distortionExtents.push(0.2);
+        } else {
+            distortionExtents.push(0.7);
         }
     }
+    points.push([
+        CIRCLE_CENTER_X + R_TOP * Math.cos(Math.PI / 2),
+        R_TOP + R_TOP * Math.sin(Math.PI / 2)
+    ]);
+    distortionExtents.push(0.7);
 
     // Inner top circle
-    for (let theta = -Math.PI / 2; theta <= 3 * Math.PI / 2; theta+=0.001) {
+    for (let theta = Math.PI / 2; theta <= 5 * Math.PI / 2; theta+=0.1) {
         let x = CIRCLE_CENTER_X + (R_TOP - LINE_WIDTH) * Math.cos(theta);
         let y = R_TOP + (R_TOP - LINE_WIDTH) * Math.sin(theta);
         points.push([x,y]);
-        if (theta <= Math.PI && theta >= 0) {
-            distortionExtents.push(0.4);
-        } else {
+        if (theta <=  2 * Math.PI && theta >= Math.PI) {
             distortionExtents.push(0.1);
+        } else {
+            distortionExtents.push(0.4);
         }
     }
+    points.push([
+        CIRCLE_CENTER_X + (R_TOP - LINE_WIDTH) * Math.cos(5 * Math.PI / 2),
+        R_TOP + (R_TOP - LINE_WIDTH) * Math.sin(5 * Math.PI / 2)
+    ]);
+    distortionExtents.push(0.4);
 
     // Outer bottom circle
-    for (let theta = 3 * Math.PI / 2; theta >= - Math.PI / 2; theta-=0.001) {
+    for (let theta = 3 * Math.PI / 2; theta >= - Math.PI / 2; theta-=0.1) {
         let x = CIRCLE_CENTER_X + R_BOTTOM * Math.cos(theta);
         let y = BOTTOM_Y + R_BOTTOM * Math.sin(theta);
         points.push([x,y]);
@@ -642,9 +651,14 @@ function make8(width, height) {
             distortionExtents.push(0.2);
         }
     }
+    points.push([
+        CIRCLE_CENTER_X + R_BOTTOM * Math.cos(- Math.PI / 2),
+        BOTTOM_Y + R_BOTTOM * Math.sin(- Math.PI / 2)
+    ]);
+    distortionExtents.push(0.2);
 
     // Inner bottom circle
-    for (let theta = -Math.PI / 2; theta <= 3 * Math.PI / 2; theta+=0.001) {
+    for (let theta = -Math.PI / 2; theta <= 3 * Math.PI / 2; theta+=0.1) {
         let x = CIRCLE_CENTER_X + (R_BOTTOM - LINE_WIDTH) * Math.cos(theta);
         let y = BOTTOM_Y + (R_BOTTOM - LINE_WIDTH) * Math.sin(theta);
         points.push([x,y]);
