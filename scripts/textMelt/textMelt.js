@@ -49,6 +49,7 @@ class TextMeltNumber {
 
         // Points and distortion extents for polygons
         // These should be nx2 arrays, where n is number of digits.
+        // NOTE: These don't actually need to be defined here, also redeclared in makePoints.
         this.digitPolyPoints = [];
         this.distortionExtents = [];
 
@@ -57,11 +58,13 @@ class TextMeltNumber {
         this.offsets = []
 
         this.generateDOM(parent_div);
-        this.makePoints();
         this.calculateOffsets();
+        
+        this.animateInterval = null;
+        this.resetPoints();
         setInterval(() => {
-           this.applyOffsets(); 
-        }, this.parameters["REFRESH_PERIOD"]);
+            this.resetPoints();
+        }, 25 * 1000);
     }
 
     /**
@@ -91,6 +94,8 @@ class TextMeltNumber {
     }
 
     makePoints() {
+        this.digitPolyPoints = [];
+        this.distortionExtents = [];
         for (let i = 0; i < this.digString.length; i++) {
             let pointsAndExtentsBackground = makex(this.digString[i], 
                                                    TEXT_WIDTH[this.digString[i]] * this.DIGIT_HEIGHT, 
@@ -168,5 +173,15 @@ class TextMeltNumber {
                 this.polygons[i][j].setAttribute("points", translatePoints(this.digitPolyPoints[i][j]));
             }
         }
+    }
+
+    resetPoints() {
+        if (this.animateInterval !== null) {
+            clearInterval(this.animateInterval);
+        }
+        this.makePoints();
+        this.animateInterval = setInterval(() => {
+            this.applyOffsets(); 
+        }, this.parameters["REFRESH_PERIOD"]);
     }
 }
