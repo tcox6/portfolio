@@ -6,13 +6,11 @@ class TextMeltNumber {
      * Constructor for class.
      * 
      * @param {*} num String of digits to be rendered.
-     * @param {*} gps 3x2 array of conditioned GP objects. If set to null, new GPs will be created.
      * @param {Element} parent_div DOM container for characters
      * @param {*} parameters Object with effect parameters.
      */
     constructor(
         num,
-        gps=null,
         parent_div,
         parameters = {
             "TOTAL_DIGIT_HEIGHT": 100,
@@ -47,11 +45,7 @@ class TextMeltNumber {
         this.svgs = [];
 
         // Store gps or make new
-        if (gps === null) {
-            this.gps = this.makeGP();
-        } else {
-            this.gps = gps;  // Essentially a pointer.
-        }
+        this.gps = this.makeGP();
 
         // Points and distortion extents for polygons
         // These should be nx2 arrays, where n is number of digits.
@@ -118,7 +112,7 @@ class TextMeltNumber {
      * Corresponds to background and foreground GPs for each of `n` digits.
      */
     makeGP() {
-        gps = [];
+        let gps = [];
         for (let i = 0; i < this.digString.length; i++) {
             let backgroundGP = new GP(this.parameters["BACKGROUND_GP_LENGTHSCALE"]);
             let foregroundGP = new GP(this.parameters["FOREGROUND_GP_LENGTHSCALE"]);

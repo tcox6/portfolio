@@ -69,12 +69,7 @@ function generateDOM(data) {
             // Add mark styled using textMelt
             const textMeltContainer = document.createElement("div");
             textMeltContainer.classList.add("textMeltContainer");
-            
-            let gp = (totalClasses > 2) ? textMeltObjects[totalClasses % 2].gps : null;
-            textMeltObjects.push(new TextMeltNumber(num=data[i]["Classes"][j]["Mark"], 
-                                                    gps=gp, 
-                                                    parent_div=textMeltContainer));
-
+            textMeltObjects.push(new TextMeltNumber(num=data[i]["Classes"][j]["Mark"], parent_div=textMeltContainer));
             academicPerformanceItem.appendChild(textMeltContainer);
 
             // Add `academicPerformanceItem` to `rootDiv`
