@@ -19,8 +19,10 @@
     <script src="/footer/load-footer.js" defer></script>
 
     <script src="scripts/game-of-life.js" defer></script>
-    <script src="/scripts/skills.js" defer></script>
+    <script src="/scripts/homepageBubbles.js" defer></script>
     <script src="/scripts/lllmNotice.js" defer></script>
+
+    <script src="scripts/generateAwards.js"></script>
 
     <script src="/scripts/marks.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/loshu/wasm/dist/loshuwasm.js"></script>  <!--Backend library, don't defer.-->
@@ -60,13 +62,12 @@
                 <h1>Academic Performance</h1>
             </div>
             <div>
-                <!--I plan to have a scrollview with melting effects for marks, as well as a histogram of marks.-->
                 <div class="academicPerformanceContainer">
-                    <div class="academicPerformanceSummary niceScrollbar" id="academicPerformanceSummary">
-                        
+                    <div class="academicPerformanceSummary niceScrollbar scrollElement" id="academicPerformanceSummary">
+                        <h2 class="academicPerformanceHeading">Grades</h2>
                     </div>
-                    <div class="academicPerformanceAwardsContainer niceScrollbar">
-                        
+                    <div class="academicPerformanceAwardsContainer niceScrollbar scrollElement" id="academicPerformanceAwardsContainer">
+                        <h2 class="academicPerformanceHeading">Awards</h2>
                     </div>
                 </div>
             </div>
