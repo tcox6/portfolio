@@ -1,0 +1,128 @@
+{
+    "Scholarships": [
+        {
+            "Title": "CSIRO-UTAS CAST Studentship",
+            "Year": "2026",
+            "Organisation": "CSIRO",
+            "OrganisationLogo": "assets/csiroLogo.png",
+            "Description": "TODO",
+            "Media": []
+        },
+        {
+            "Title": "Dean's Summer Research Scholarship",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "TODO",
+            "Media": []
+        },
+        {
+            "Title": "Catalyst Program Scholarship",
+            "Year": "2024",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "TODO",
+            "Media": []
+        },
+        {
+            "Title": "Thomas Crawford University of Tasmania Scholarship",
+            "Year": "2024",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "TODO",
+            "Media": []
+        }
+    ],
+    "Awards": [
+        {
+            "Title": "UTAS Roll of Excellence",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Recognises graduates' outstanding academic performance in a University of Tasmania course, demonstrated through attainment of a GPA of 6.25 or higher.",
+            "Media": ["assets/awardsMedia/rollOfExcellence.jpg"]
+        },
+        {
+            "Title": "BICT Academic Excellence",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Awarded to the student with the highest overall result in the University of Tasmania Bachelor of Information and Communication Technology (including double degrees) in 2026.",
+            "Media": ["assets/awardsMedia/bictAcademicExcellenceCertificate.jpg", "assets/awardsMedia/bictAcademicExcellencePlaque.jpg"]
+        },
+        {
+            "Title": "BICT AI Major Academic Excellence",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Awarded to the student with the highest overall mark across the seven units in the University of Tasmania Bachelor of ICT AI major in 2026.",
+            "Media": ["assets/awardsMedia/aiAcademicExcellenceCertificate.jpg", "assets/awardsMedia/aiAcademicExcellencePlaque.jpg"]
+        },
+        {
+            "Title": "Unit Academic Excellence Award for KIT202",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Awarded to the student with the highest final mark in KIT202 (Web Programming Fundamentals) in 2026.",
+            "Media": ["assets/awardsMedia/kit202cert.jpg"]
+        },
+        {
+            "Title": "Unit Academic Excellence Award for KIT219",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Awarded to the student with the highest final mark in KIT219 (Development Methodologies and User Experience) in 2026.",
+            "Media": ["assets/awardsMedia/kit219cert.jpg"]
+        },
+        {
+            "Title": "ADF Future Innovators Award 2023",
+            "Year": "2023",
+            "Organisation": "Rosny College",
+            "OrganisationLogo": "assets/rosnyLogo.svg",
+            "Description": "TODO",
+            "Media": []
+        },
+        {
+            "Title": "Electronics 3 Subject Award",
+            "Year": "2023",
+            "Organisation": "Rosny College",
+            "OrganisationLogo": "assets/rosnyLogo.svg",
+            "Description": "TODO",
+            "Media": []
+        },
+        {
+            "Title": "Engineering Design 2 Subject Award",
+            "Year": "2023",
+            "Organisation": "Rosny College",
+            "OrganisationLogo": "assets/rosnyLogo.svg",
+            "Description": "TODO",
+            "Media": []
+        }
+    ],
+    "Other": [
+        {
+            "Title": "Top 101 Tertiary Entrance Score",
+            "Year": "2023",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Recognises students with an TES score (ATAR) among the top 101 in Tasmania.",
+            "Media": []
+        },
+        {
+            "Title": "Participant in the UTAS High Achiever Program",
+            "Year": "2023",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "TODO",
+            "Media": []
+        },
+        {
+            "Title": "Duke of Edinburgh Bronze & Silver Awards",
+            "Year": "2022",
+            "Organisation": "Duke of Edinburgh International Award",
+            "OrganisationLogo": "assets/dukeOfEdLogo.svg",
+            "Description": "TODO",
+            "Media": []
+        }
+    ]
+}
