@@ -1,0 +1,79 @@
+function generateAwardsDOM(awards) {
+    const ROOT_DIV = document.getElementById("academicPerformanceAwardsContainer");
+
+    let awardTypes = Object.keys(awards);
+    for (let i = 0; i < awardTypes.length; i++) {
+        // Container for current section
+        const sectionContainer = document.createElement("div");
+
+        // Add section for current awards
+        const sectionHeadingDiv = document.createElement("div");
+        sectionHeadingDiv.classList.add("semesterMarker");
+        const sectionHeading = document.createElement("h2");
+        sectionHeading.innerHTML = awardTypes[i];
+        sectionHeadingDiv.appendChild(sectionHeading);
+        sectionContainer.appendChild(sectionHeadingDiv);
+
+        for (let j = 0; j < awards[awardTypes[i]].length; j++) {
+            let currentAward = awards[awardTypes[i]][j];
+            // Create container for item
+            const awardContainer = document.createElement("div");
+            awardContainer.classList.add("awardContainer");
+
+            // Organisation image
+            const imageContainer = document.createElement("div");
+            imageContainer.classList.add("awardContainerInstitutionLogo");
+            const image = document.createElement("img");
+            image.src = currentAward["OrganisationLogo"];
+
+            imageContainer.appendChild(image);
+            awardContainer.appendChild(imageContainer);
+
+            // Create container for other info
+            const infoContainer = document.createElement("div");
+            infoContainer.classList.add("awardInfo");
+            
+            // Award title
+            const awardTitle = document.createElement("h3");
+            awardTitle.innerHTML = currentAward["Title"];
+            awardTitle.classList.add("awardTitle");
+            infoContainer.appendChild(awardTitle);
+
+            // Organisation and year
+            const awardDetails = document.createElement("p");
+            let detailsString = currentAward["Organisation"] + " • " + currentAward["Year"];
+            awardDetails.innerHTML = detailsString;
+            awardDetails.classList.add("awardDetails");
+            infoContainer.appendChild(awardDetails);
+
+            // Award description
+            const awardDescription = document.createElement("p");
+            awardDescription.innerHTML = currentAward["Description"];
+            awardDescription.classList.add("awardDescription");
+            infoContainer.appendChild(awardDescription);
+
+            awardContainer.appendChild(infoContainer);
+
+            // Images
+            
+
+            sectionContainer.appendChild(awardContainer);
+        }
+
+        ROOT_DIV.appendChild(sectionContainer);
+    }
+}
+
+function initAwards() {
+    fetch('/data/awards.json')
+        .then(response => {
+            return response.json();
+        })
+        .then(data => {
+            generateAwardsDOM(data);
+        })
+}
+
+window.addEventListener("load", (e) => {
+    initAwards(); 
+});
