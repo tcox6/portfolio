@@ -7,6 +7,8 @@ Container for entire timeline.
 */
 .experienceWrapper {
     margin-top: 24px;
+    padding-left: 48px;
+    padding-right: 48px;
 }
 
 /*
@@ -15,7 +17,7 @@ Canvas for rendering timeline stem and branches in background.
 #experienceTimelineCanvas {
     position: absolute;
     width: 100%;
-    z-index: -1;
+    z-index: 1;
 }
 
 /*
@@ -24,6 +26,7 @@ Container for all DOM.
 .experienceContainer {
     display: grid;
     grid-template-columns: 50% 50%;
+    z-index: 2;
 }
 
 /*
@@ -43,11 +46,12 @@ Container for single role.
 DOM element will be injected by JS.
 */
 .experienceContainer .experienceItem {
-    background-color: #DFDACF;
+    background-color: rgb(244, 166, 136);
     border-radius: 4px;
     padding: 16px;
     padding-top: 4px;
     margin-bottom: 12px;
+    z-index: 100;
 }
 
 /*
@@ -93,6 +97,7 @@ Will not be used in mobile layout.
 */
 .experienceContainer #experienceEven {
     margin-right: 64px;
+    z-index: 2;
 }
 
 /*
@@ -101,4 +106,5 @@ Items with odd index.
 */
 .experienceContainer #experienceOdd {
     margin-left: 64px;
+    z-index: 2;
 }

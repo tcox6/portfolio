@@ -205,7 +205,6 @@ function createExperienceTimeline(devlogJSON) {
 
     // Generate HTML for all logs
     const logs = generateHTMLAllItems(devlogJSON);
-    console.log(logs);
 
     // Calculate the maximum gap between the centers of any two logs in the same column
     let pixelsPerDay = calculateMaxPixelsPerDay(logs, devlogJSON);
@@ -222,8 +221,6 @@ function createExperienceTimeline(devlogJSON) {
     for (let i = 0; i < logs.length; i++) {
         // Calculate the extent of the current item along the timeline (pixels)
         let posY = totalHeight * dateDiff(startDate, devlogJSON[i].TimePeriod[0]) / totalDays;
-        // console.log(dateDiff(startDate, devlogJSON[i].TimePeriod[0]));
-        console.log(posY);
 
         // Calculate the y-value of the centre of the current devlog item div, accounting for div height
         ycentres[i] = posY + logs[0].offsetHeight / 2;
@@ -280,7 +277,7 @@ function createExperienceTimeline(devlogJSON) {
     timelinectx.clearRect(0, 0, timelineCanvas.width, timelineCanvas.height);
 
     // Draw the 'stem' of the timeline
-    timelinectx.fillStyle = "#A3968D";
+    timelinectx.fillStyle = "rgb(224, 135, 106)";
     if (!checkMobile()) {
         // Parameters are (x,y,width,height)
         timelinectx.fillRect(timelineCanvas.offsetWidth / 2 - TIMELINE_STEM_WIDTH / 2, ycentres[0] - TIMELINE_STEM_WIDTH/4, TIMELINE_STEM_WIDTH, ycentres[ycentres.length - 1] - ycentres[0] + TIMELINE_STEM_WIDTH);
