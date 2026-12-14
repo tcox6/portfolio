@@ -1,35 +1,27 @@
 /**
- * Renders devlog as a chronological timeline, with temporally-accurate spacing between
- *  devlog entries.
+ * Renders experience as a chronological timeline, with temporally-accurate spacing between
+ *  roles.
  * 
- * The devlog is structured such that each devlog entry gets added to one of two columns,
+ * The timeline is structured such that each role entry gets added to one of two columns,
  *  with a 'stem' separating the two columns. Client-side rendering is used to generate
  *  the DOM structure for the entries themselves, but the stem is rendered on a canvas
  *  element. The stem consists of a vertical line spanning the height of all entries, with
  *  shorter horizontal lines connecting to the entries.
  */
 
-// Get container elements for the devlog
-// Note that the contents of the devlog is broken into two columns.
+// Get container elements for the timeline
+// Note that the contents of the timeline is broken into two columns.
 //   Each column has parent devLogContentsContainer.
-const devLogContentsContainer = document.getElementById("devLogContents"); // Parent container for all devlog entries (and canvas timeline)
-const devlogEven = document.getElementById('devLogEven');                  // Left column of devlog entries
-const devlogOdd = document.getElementById('devLogOdd');                    // Right column of devlog entries
+const devLogContentsContainer = document.getElementById("experienceContainer"); // Parent container for all roles (and canvas timeline)
+const experienceEven = document.getElementById('experienceEven');                  // Left column of roles
+const experienceOdd = document.getElementById('experienceOdd');                    // Right column of roles
 
 // Get canvas element
 // This will be used to render the stem of the timeline.
-const canvas = document.getElementById('devlogTimeline');
-const ctx = canvas.getContext('2d');
+const timelineCanvas = document.getElementById('experienceTimelineCanvas');
+const timelinectx = timelineCanvas.getContext('2d');
 
-// Defines the background colours for the 'author tags' for each devlog item
-// Each team member will have their own colour for their 'author tag' in the devlog
-const NAME_COLOUR_MAP = {
-    "Tim": "#61C9A8",
-    "Vanni": "#CD9FCE",
-    "Ethan": "#F8DE7E"
-}
-
-// Threshold for when devlog should switch to mobile layout
+// Threshold for when layout should switch to mobile layout
 const MOBILE_THRESHOLD_X = 700; // px
 
 // Parameters for the stem of the timeline
@@ -40,7 +32,7 @@ const TIMELINE_STEM_WIDTH = 16; // px
 // ============================================================
 
 /**
- * Checks whether mobile layout should be applied to devlog based on screen width.
+ * Checks whether mobile layout should be applied to timeline based on screen width.
  * 
  * @returns Whether mobile layout is active.
  */
@@ -55,86 +47,68 @@ function checkMobile() {
 }
 
 /**
- * Creates the DOM structure and contents for a single devlog entry (item).
+ * Creates the DOM structure and contents for a single experience entry (item).
  * 
- * @param Devlog JSON devlog entry
- * @returns Root DOM element (container) for devlog item
+ * @param role JSON role entry
+ * @returns Root DOM element (container) for item
 */
-function generateLogHTML(log) {
-    // Create a container for the devlog item
+function generateItemHTML(role) {
+    // Create a container for the item
     const logContainer = document.createElement("div");
-    logContainer.className = "item";
+    logContainer.className = "experienceItem";
 
-    // Create a title for the devlog item and append to the item container
+    // Create a title for the item and append to the item container
     const logTitle = document.createElement("h3");
-    logTitle.innerHTML = log.Title;
+    logTitle.innerHTML = role.Title;
     logContainer.appendChild(logTitle);
 
     // Add the date of the item
     const logDate = document.createElement("p");
-    logDate.innerHTML = log.Date;
-    logDate.className = "itemDate";
+    logDate.innerHTML = role.TimePeriod[0] + " - " + role.TimePeriod[1];
+    logDate.className = "itemPeriod";
     logContainer.appendChild(logDate);
 
-    // Create the list for the devlog activities
+    // Create the list for the description dot-points
     const activitiesList = document.createElement("ul"); // Unordered list element
     const listItems = [];                      // List of list item elements for the list
-    for (let i = 0; i < log.Description.length; i++) {
+    for (let i = 0; i < role.Description.length; i++) {
         // Create list item element and add text to the list item
         listItems[i] = document.createElement("li");
-        listItems[i].innerHTML = log.Description[i];
+        listItems[i].innerHTML = role.Description[i];
         activitiesList.appendChild(listItems[i]);
     }
     logContainer.appendChild(activitiesList);
 
-    // Add a span for each person who were involved in the devlog entry
-    const peopleDiv = document.createElement("div");
-    peopleDiv.className = "peopleDiv";
-    const people = [];
-    for (let p = 0; p < log.People.length; p++) {
-        people[p] = document.createElement("span");
-        people[p].innerHTML = log.People[p];
-        people[p].className = "itemPeopleTag";
-
-        // Set tag background colour
-        // Unique colour for each person
-        people[p].style.backgroundColor = NAME_COLOUR_MAP[log.People[p]];
-
-        peopleDiv.appendChild(people[p]);
-    }
-    logContainer.appendChild(peopleDiv);
-
-    // Return the container div for the devlog entry
+    // Return the container div for the role
     return logContainer;
 }
 
 /**
- * Generates the DOM elements for all devlog entries.
+ * Generates the DOM elements for all role entries.
  * 
- * @param devLog Original devlog in JSON
- * @returns A list of all devlog DOM containers
+ * @param experienceJSON Original JSON
+ * @returns A list of all DOM containers
  */
-function generateHTMLAllLogs(devlog) {
-    const logs = [];
-    for (let i = 0; i < devlog.Entries.length; i++) {
+function generateHTMLAllItems(experienceJSON) {
+    const roles = [];
+    for (let i = 0; i < experienceJSON.length; i++) {
         // Get current log in list of logs
-        let currentLog = devlog.Entries[i];
+        let currentRole = experienceJSON[i];
         
         // Generate HTML for current log
-        const currentLogDOMElement = generateLogHTML(currentLog);
+        const currentRoleDOMElement = generateItemHTML(currentRole);
 
         // Add HTML to the page
-        // TODO: adapt this to support mobile layout
-        logs[i] = currentLogDOMElement;
+        roles[i] = currentRoleDOMElement;
         if (i % 2 == 0 && !checkMobile()) {
-            devlogEven.appendChild(logs[i]); // left
+            experienceEven.appendChild(roles[i]); // Left
         } else {
-            devlogOdd.appendChild(logs[i]); // right
+            experienceOdd.appendChild(roles[i]); // Right
         }
     }
 
-    // Return all devlog DOM containers
-    return logs;
+    // Return all DOM containers
+    return roles;
 }
 
 /**
@@ -148,19 +122,19 @@ function getMarginBottomPx(element) {
 }
 
 /**
- * Iterates through the procedurally-generated DOM elements for the devlog, and calculates
- *  the maximum ratio of pixels to date difference for any two consecutive devlog entries
- *  in the same column (i.e., odd/even column).
+ * Iterates through the procedurally-generated DOM elements for the timeline, and calculates
+ *  the maximum ratio of pixels to date difference for any two consecutive entries in the 
+ *  same column (i.e., odd/even column).
  * 
- * This ratio determines the scaling for the margin that's needed above/below each devlog
+ * This ratio determines the scaling for the margin that's needed above/below each item
  *  in order for the spacing to be temporally-accurate.
  * 
- * @param logElements DOM elements for each log
- * @param logData Original devlog in JSON
- * @returns The maximum ratio between pixels and time elapsed between any two devlog entries
+ * @param roleElements DOM elements for each role
+ * @param roleData Original JSON
+ * @returns The maximum ratio between pixels and time elapsed between any two items
  *  in the same column (as described above).
  */ 
-function calculateMaxPixelsPerDay(logElements, logData) {
+function calculateMaxPixelsPerDay(roleElements, roleData) {
     // Initialise the max to zero; all subsequent ratios are guaranteed to be >= 0
     let maxPixelsPerDay = 0;
 
@@ -171,7 +145,7 @@ function calculateMaxPixelsPerDay(logElements, logData) {
     if (checkMobile()) {
         start = 1;
     }
-    for (let i = start; i < logElements.length; i++) {
+    for (let i = start; i < roleElements.length; i++) {
         // If not mobile, the previous log to compare against will be i -2, else i-1
         let prev = i - 2;
         if (checkMobile()) {
@@ -179,10 +153,10 @@ function calculateMaxPixelsPerDay(logElements, logData) {
         }
 
         // Calculate the gap between the current log and the previous log in the column
-        let gap = (logElements[prev].offsetHeight + logElements[i].offsetHeight) / 2;
+        let gap = (roleElements[prev].offsetHeight + roleElements[i].offsetHeight) / 2;
 
         // Calculate the time difference between the current log and the previous log in the column
-        let daysDiff = dateDiff(logData.Entries[prev].Date, logData.Entries[i].Date);
+        let daysDiff = dateDiff(roleData[prev].TimePeriod[0], roleData[i].TimePeriod[0]);
 
         // Calculate the ratio of pixels to time, and check whether it exceeds the largest ratio
         let pixelsPerDay = gap / daysDiff;
@@ -224,29 +198,32 @@ function dateDiff(dateString1, dateString2) {
  * 
  * @param devlogJSON Original JSON devlog contents
  */
-function createDevlogTimeline(devlogJSON) {
+function createExperienceTimeline(devlogJSON) {
     // Remove existing items
-    devlogEven.innerHTML = "";
-    devlogOdd.innerHTML = "";
+    experienceEven.innerHTML = "";
+    experienceOdd.innerHTML = "";
 
     // Generate HTML for all logs
-    const logs = generateHTMLAllLogs(devlogJSON);
+    const logs = generateHTMLAllItems(devlogJSON);
+    console.log(logs);
 
     // Calculate the maximum gap between the centers of any two logs in the same column
     let pixelsPerDay = calculateMaxPixelsPerDay(logs, devlogJSON);
     
     // Calculate full height of the timeline (px)
-    let totalDays = dateDiff(devlogJSON.Entries[0].Date, devlogJSON.Entries[devlogJSON.Entries.length - 1].Date);
+    let totalDays = dateDiff(devlogJSON[0].TimePeriod[0], devlogJSON[devlogJSON.length - 1].TimePeriod[0]);
     let totalHeight = pixelsPerDay * totalDays;
 
     // Iterate through all log elements and add appropriate bottom margin
-    let startDate = devlogJSON.Entries[0].Date;      // Date of first entry in devlog
+    let startDate = devlogJSON[0].TimePeriod[1];      // Date of first item (most recent item)
     let offsetEven = -logs[0].offsetHeight / 2;  // Offset is the y-value at the bottom of the previous log
     let offsetOdd = offsetEven;                  // Need separate offsets for both columns
     let ycentres = [];                           // The y-values of the center of the devlog items
     for (let i = 0; i < logs.length; i++) {
         // Calculate the extent of the current item along the timeline (pixels)
-        let posY = totalHeight * dateDiff(startDate, devlogJSON.Entries[i].Date) / totalDays;
+        let posY = totalHeight * dateDiff(startDate, devlogJSON[i].TimePeriod[0]) / totalDays;
+        // console.log(dateDiff(startDate, devlogJSON[i].TimePeriod[0]));
+        console.log(posY);
 
         // Calculate the y-value of the centre of the current devlog item div, accounting for div height
         ycentres[i] = posY + logs[0].offsetHeight / 2;
@@ -283,33 +260,33 @@ function createDevlogTimeline(devlogJSON) {
     }
 
     // Set canvas width/height to be the same as the devlog container
-    canvas.style.width = window.getComputedStyle(devLogContentsContainer).width;
-    canvas.style.height = window.getComputedStyle(devLogContentsContainer).height;
-    canvas.width = parseInt(canvas.style.width);
-    canvas.height = parseInt(canvas.style.height);
+    timelineCanvas.style.width = window.getComputedStyle(devLogContentsContainer).width;
+    timelineCanvas.style.height = window.getComputedStyle(devLogContentsContainer).height;
+    timelineCanvas.width = parseInt(timelineCanvas.style.width);
+    timelineCanvas.height = parseInt(timelineCanvas.style.height);
 
     // Scale canvas to prevent it from becoming blurry
     // https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas
     const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-    canvas.style.width = `${rect.width}px`;
-    canvas.style.height = `${rect.height}px`;
+    const rect = timelineCanvas.getBoundingClientRect();
+    timelineCanvas.width = rect.width * dpr;
+    timelineCanvas.height = rect.height * dpr;
+    timelinectx.scale(dpr, dpr);
+    timelineCanvas.style.width = `${rect.width}px`;
+    timelineCanvas.style.height = `${rect.height}px`;
 
 
     // Clear canvas
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    timelinectx.clearRect(0, 0, timelineCanvas.width, timelineCanvas.height);
 
     // Draw the 'stem' of the timeline
-    ctx.fillStyle = "#A3968D";
+    timelinectx.fillStyle = "#A3968D";
     if (!checkMobile()) {
         // Parameters are (x,y,width,height)
-        ctx.fillRect(canvas.offsetWidth / 2 - TIMELINE_STEM_WIDTH / 2, ycentres[0] - TIMELINE_STEM_WIDTH/4, TIMELINE_STEM_WIDTH, ycentres[ycentres.length - 1] - ycentres[0] + TIMELINE_STEM_WIDTH);
+        timelinectx.fillRect(timelineCanvas.offsetWidth / 2 - TIMELINE_STEM_WIDTH / 2, ycentres[0] - TIMELINE_STEM_WIDTH/4, TIMELINE_STEM_WIDTH, ycentres[ycentres.length - 1] - ycentres[0] + TIMELINE_STEM_WIDTH);
     } else {
         // Parameters are (x,y,width,height)
-        ctx.fillRect(0, ycentres[0] - 4, TIMELINE_STEM_WIDTH, ycentres[ycentres.length - 1] - ycentres[0] + TIMELINE_STEM_WIDTH);
+        timelinectx.fillRect(0, ycentres[0] - 4, TIMELINE_STEM_WIDTH, ycentres[ycentres.length - 1] - ycentres[0] + TIMELINE_STEM_WIDTH);
     }
 
     // Draw connecting lines that branch-out from the stalk to devlog items.
@@ -318,12 +295,12 @@ function createDevlogTimeline(devlogJSON) {
     for (let i = 0; i < ycentres.length; i++) {
         if (!checkMobile()) {
             if (i % 2 == 0) {
-                ctx.fillRect(canvas.offsetWidth / 2 - BRANCH_LENGTH, ycentres[i] - 4, BRANCH_LENGTH, TIMELINE_STEM_WIDTH);
+                timelinectx.fillRect(timelineCanvas.offsetWidth / 2 - BRANCH_LENGTH, ycentres[i] - 4, BRANCH_LENGTH, TIMELINE_STEM_WIDTH);
             } else {
-                ctx.fillRect(canvas.offsetWidth / 2, ycentres[i] - 4, BRANCH_LENGTH, TIMELINE_STEM_WIDTH);
+                timelinectx.fillRect(timelineCanvas.offsetWidth / 2, ycentres[i] - 4, BRANCH_LENGTH, TIMELINE_STEM_WIDTH);
             }
         } else {
-            ctx.fillRect(0, ycentres[i] - 4, BRANCH_LENGTH, TIMELINE_STEM_WIDTH);
+            timelinectx.fillRect(0, ycentres[i] - 4, BRANCH_LENGTH, TIMELINE_STEM_WIDTH);
         }
     }
 }
@@ -332,16 +309,16 @@ function createDevlogTimeline(devlogJSON) {
 
 // Get devlog JSON and generate HTML
 // Note that the path is relative to the path of the HTML file
-fetch('./devlog.json')
+fetch('/data/experience.json')
     .then(response => {
         return response.json();
     })
     .then(data => {
         // Render the devlog
-        createDevlogTimeline(data);
+        createExperienceTimeline(data);
 
         // Add an event listener for the window being resized so can re-render timeline stem
         window.addEventListener('resize', () => {
-            createDevlogTimeline(data);
+            createExperienceTimeline(data);
         });
     })

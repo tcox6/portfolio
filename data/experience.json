@@ -1,0 +1,32 @@
+[
+    {
+        "Title": "Student Research Programmer",
+        "Organisation": "CSIRO",
+        "TimePeriod": ["2026-02", "2026-12"],
+        "Description": [
+            "TODO",
+            "TODO",
+            "TODO"
+        ]
+    },
+    {
+        "Title": "Technician",
+        "Organisation": "BSH Electrical",
+        "TimePeriod": ["2025-11", "2026-02"],
+        "Description": [
+            "TODO",
+            "TODO",
+            "TODO"
+        ]
+    },
+    {
+        "Title": "Dean's Summer Research Scholarship",
+        "Organisation": "University of Tasmania",
+        "TimePeriod": ["2024-11", "2025-02"],
+        "Description": [
+            "TODO",
+            "TODO",
+            "TODO"
+        ]
+    }
+]

@@ -1,0 +1,104 @@
+/*
+Styling for experience timeline.
+*/
+
+/*
+Container for entire timeline.
+*/
+.experienceWrapper {
+    margin-top: 24px;
+}
+
+/*
+Canvas for rendering timeline stem and branches in background.
+*/
+#experienceTimelineCanvas {
+    position: absolute;
+    width: 100%;
+    z-index: -1;
+}
+
+/*
+Container for all DOM.
+*/
+.experienceContainer {
+    display: grid;
+    grid-template-columns: 50% 50%;
+}
+
+/*
+Mobile layout.
+Essentially changes number of columns to 1 (but without actually deleting a column).
+media max-width must align with what's defined in JS.
+*/
+@media (max-width: 700px) {
+    .experienceContainer {
+        display: grid;
+        grid-template-columns: 0% 100%;
+    }
+}
+
+/*
+Container for single role.
+DOM element will be injected by JS.
+*/
+.experienceContainer .experienceItem {
+    background-color: #DFDACF;
+    border-radius: 4px;
+    padding: 16px;
+    padding-top: 4px;
+    margin-bottom: 12px;
+}
+
+/*
+List item within role description.
+*/
+.experienceContainer .experienceItem li {
+    font-size: 13px;
+}
+
+/*Force URLs to wrap to fit container.*/
+.experienceContainer .experienceItem li a {
+    /*https://stackoverflow.com/a/10743974*/
+    display: inline-block;
+    word-break: break-word;
+}
+
+/*
+Heading
+*/
+.experienceContainer .experienceItem h3 {
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+/*
+Data.
+*/
+.experienceContainer .experienceItem .experienceItemDate {
+    margin-left: 12px;
+}
+
+/*
+Adds an arrow before date.
+*/
+.experienceContainer .experienceItem .experienceItemDate::before {
+    content: "↪ ";
+}
+
+/*
+Left column of entries.
+Items with even index.
+Will not be used in mobile layout.
+*/
+.experienceContainer #experienceEven {
+    margin-right: 64px;
+}
+
+/*
+Right column of entries.
+Items with odd index.
+*/
+.experienceContainer #experienceOdd {
+    margin-left: 64px;
+}
