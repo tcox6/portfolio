@@ -95,7 +95,7 @@
     align-items: center;
 
     img {
-        width: 112px;
+        width: 72px;
     }
 }
 
@@ -105,8 +105,7 @@
 }
 
 .awardTitle {
-    font-size: 32px;
-    margin-top: 12px;
+    margin-top: 0px;
     margin-bottom: 0px;
 }
 
@@ -119,5 +118,4 @@
 .awardDescription {
     margin-top: 0px;
     margin-bottom: 0px;
-    font-size: 18px;
 }
