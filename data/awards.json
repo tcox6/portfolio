@@ -5,7 +5,7 @@
             "Year": "2026",
             "Organisation": "CSIRO",
             "OrganisationLogo": "assets/csiroLogo.png",
-            "Description": "TODO",
+            "Description": "The CSIRO-UTAS CAST scholarship is awarded to high-achieving UTAS students in the final year of their degree. The scholarship supports students in undertaking a year-long project with the CSIRO within the Centre for Antarctic and Southern Ocean Technology (CAST). Students work two days a week with CSIRO across the year in parallel with their studies. My project focussed on optimising a Monte Carlo tree search algorithm for underwater robotics path-planning.",
             "Media": []
         },
         {
@@ -13,7 +13,7 @@
             "Year": "2026",
             "Organisation": "University of Tasmania",
             "OrganisationLogo": "assets/utasLogo.svg",
-            "Description": "TODO",
+            "Description": "Awarded to support students in undertaking an 8-week research project during the summer break at the University of Tasmania. My project focussed on using machine learning for bioacoustic classification of endemic Tasmanian avian species.",
             "Media": []
         },
         {
@@ -21,7 +21,7 @@
             "Year": "2024",
             "Organisation": "University of Tasmania",
             "OrganisationLogo": "assets/utasLogo.svg",
-            "Description": "TODO",
+            "Description": "Awarded to students who achieve an ATAR of 90 or above and enroll in an offering under the University of Tasmania's College of Science and Engineering.",
             "Media": []
         },
         {
@@ -29,7 +29,7 @@
             "Year": "2024",
             "Organisation": "University of Tasmania",
             "OrganisationLogo": "assets/utasLogo.svg",
-            "Description": "TODO",
+            "Description": "The Thomas Crawford University of Tasmania Scholarship is provided through the generous bequest to the University by the late Thomas A Crawford. Thomas was an American citizen who came to Tasmania in the 1960's to study at the University in Hobart. His gift to the University will provide opportunities for Tasmanian, interstate and other school leavers demonstrating academic excellence and need in Years 11 and 12 to study a diverse range of academic disciplines at the University of Tasmania.",
             "Media": []
         }
     ],
@@ -79,7 +79,7 @@
             "Year": "2023",
             "Organisation": "Rosny College",
             "OrganisationLogo": "assets/rosnyLogo.svg",
-            "Description": "TODO",
+            "Description": "Awarded to a Y11/12 student who demonstrates . I invented a portable wind turbine for my final project in Engineering and Design 2.",
             "Media": []
         },
         {
@@ -87,7 +87,7 @@
             "Year": "2023",
             "Organisation": "Rosny College",
             "OrganisationLogo": "assets/rosnyLogo.svg",
-            "Description": "TODO",
+            "Description": "Awarded to the student with the highest overall marks in Electronics 3.",
             "Media": []
         },
         {
@@ -95,7 +95,7 @@
             "Year": "2023",
             "Organisation": "Rosny College",
             "OrganisationLogo": "assets/rosnyLogo.svg",
-            "Description": "TODO",
+            "Description": "Awarded to the student with the highest overall marks in Engineering Design 2.",
             "Media": []
         }
     ],
@@ -113,7 +113,7 @@
             "Year": "2023",
             "Organisation": "University of Tasmania",
             "OrganisationLogo": "assets/utasLogo.svg",
-            "Description": "TODO",
+            "Description": "The UTAS High Achiever Program allows exceptional high school/college students to take units from the University of Tasmania alongside their normal studies.",
             "Media": []
         },
         {
@@ -121,7 +121,7 @@
             "Year": "2022",
             "Organisation": "Duke of Edinburgh International Award",
             "OrganisationLogo": "assets/dukeOfEdLogo.svg",
-            "Description": "TODO",
+            "Description": "The Duke of Ed is a globally recognised framework that provides a structure to accredit young people through a program of self-directed activities. It supports young people to develop new skills, improve their wellbeing, contribute to their communities and build confidence through real-world experiences.",
             "Media": []
         }
     ]
