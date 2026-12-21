@@ -1,44 +1,8 @@
 /*
-Styling for experience timeline.
-*/
-
-/*
-Container for entire timeline.
-*/
-.experienceWrapper {
-    margin-top: 24px;
-    padding-left: 48px;
-    padding-right: 48px;
-}
-
-/*
-Canvas for rendering timeline stem and branches in background.
-*/
-#experienceTimelineCanvas {
-    position: absolute;
-    width: 100%;
-    z-index: 1;
-}
-
-/*
 Container for all DOM.
 */
 .experienceContainer {
-    display: grid;
-    grid-template-columns: 50% 50%;
-    z-index: 2;
-}
-
-/*
-Mobile layout.
-Essentially changes number of columns to 1 (but without actually deleting a column).
-media max-width must align with what's defined in JS.
-*/
-@media (max-width: 700px) {
-    .experienceContainer {
-        display: grid;
-        grid-template-columns: 0% 100%;
-    }
+    
 }
 
 /*
@@ -88,23 +52,4 @@ Adds an arrow before date.
 */
 .experienceContainer .experienceItem .experienceItemDate::before {
     content: "↪ ";
-}
-
-/*
-Left column of entries.
-Items with even index.
-Will not be used in mobile layout.
-*/
-.experienceContainer #experienceEven {
-    margin-right: 64px;
-    z-index: 2;
-}
-
-/*
-Right column of entries.
-Items with odd index.
-*/
-.experienceContainer #experienceOdd {
-    margin-left: 64px;
-    z-index: 2;
 }
