@@ -8,13 +8,13 @@
 } */
 
 .backgroundPoly {
-    fill: orange;
+    fill: rgb(164, 203, 236);
     stroke: none;
     z-index: 1;
 }
 
 .foregroundPoly {
-    fill: red;
+    fill: rgb(82, 141, 182);
     stroke: none;
     z-index: 2;
 }
