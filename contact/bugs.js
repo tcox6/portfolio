@@ -20,5 +20,5 @@ if (params.has("bugs")) {
     messageLabel.innerHTML = "Please describe the bug.";
 
     // also change the placeholder text
-    formTextArea.placeholder = "Please describe the bug here. It amy help to provide your browser version and system specs.";
+    formTextArea.placeholder = "Please describe the bug here. It may help to provide your browser version and system specs.";
 }
