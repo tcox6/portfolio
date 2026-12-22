@@ -2,7 +2,7 @@
  * Script to generate the unit results scrollview on homepage.
  */
 
-const rootDiv = document.getElementById("academicPerformanceSummaryScroll");
+const rootDiv = document.getElementById("academicPerformanceSummary");
 
 function generateDOM(data) {
     // Iterate over semesters

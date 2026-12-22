@@ -16,14 +16,6 @@
     border-right-style: solid;
 }
 
-#academicPerformanceSummaryScroll {
-    /*
-    Need to restrict height to avoid overflowing parent.
-    Set height to 100% subtract height of heading (composed of font size and margins).
-    */
-    height: calc(100% - 64px - 12px);
-}
-
 .academicPerformanceHeading {
     font-size: 64px;
     text-align: center;

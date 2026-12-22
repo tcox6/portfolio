@@ -8,7 +8,8 @@
     <link rel="stylesheet" href="/defaultStyles/style.css">
     <link rel="stylesheet" href="./academicPerformance.css">
     <link rel="stylesheet" href="/defaultStyles/niceScroll.css">
-    <link rel="stylesheet" href="./experienceTimeline.css">
+    <link rel="stylesheet" href="./experience.css">
+    <link rel="stylesheet" href="./coreSkills.css">
     <link rel="stylesheet" href="/defaultStyles/projectListStyle.css">
     <link rel="stylesheet" href="/defaultStyles/textMelt.css">
     <link rel="stylesheet" href="/defaultStyles/fonts.css">
@@ -27,6 +28,7 @@
 
     <script src="scripts/generateAwards.js" defer></script>
     <script src="scripts/generateExperience.js" defer></script>
+    <script src="scripts/generateSkills.js" defer></script>
 
     <script src="/scripts/marks.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/loshu/wasm/dist/loshuwasm.js"></script>  <!--Backend library, don't defer.-->
@@ -82,10 +84,11 @@
                 <h1>Experience</h1>
             </div>
             <div class="allProjects experienceWrapper">
-                <canvas id="experienceTimelineCanvas"></canvas>
                 <div class="experienceContainer" id="experienceContainer">
-                    <div id="experienceEven"></div>
-					<div id="experienceOdd"></div>
+
+                </div>
+                <div class="areasOfInterest">
+
                 </div>
             </div>
         </div>
@@ -94,7 +97,7 @@
             <div class="sectionHeading">
                 <h1>Skills</h1>
             </div>
-            <div class="allProjects">
+            <div class="allProjects" id="skillsContainer">
                 
             </div>
         </div>
