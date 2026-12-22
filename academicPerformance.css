@@ -138,3 +138,35 @@
 .awardsAttachmentsContainer img:hover {
     cursor: pointer;
 }
+
+.fullsizeImageContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100vw;
+    height: 100vh;
+    z-index: 1001;
+    background-color: rgba(34, 34, 34, 0.9);
+}
+
+.fullsizeImageContainer img {
+    z-index: inherit;
+    height: 90%;
+}
+
+.fullsizeImageContainer .fullsizeImageExit {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    font-size: 64px;
+    padding: 16px;
+    border-radius: 48px;
+    cursor: pointer;
+    border: 3px solid white;
+    color: white;
+}

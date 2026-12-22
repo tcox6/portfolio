@@ -58,6 +58,11 @@ function generateAwardsDOM(awards) {
             for (let k = 0; k < currentAward.Media.length; k++) {
                 const image = document.createElement("img");
                 image.src = currentAward.Media[k].Icon;
+
+                image.addEventListener("click", (e) => {
+                    fullsizeImage(currentAward.Media[k].FullSize)
+                });
+
                 attachmentsContainer.appendChild(image);
             }
             infoContainer.appendChild(attachmentsContainer);
@@ -68,6 +73,32 @@ function generateAwardsDOM(awards) {
 
         ROOT_DIV.appendChild(sectionContainer);
     }
+}
+
+function fullsizeImage(src) {
+    const container = document.createElement("div");
+    container.classList.add("fullsizeImageContainer");
+
+    const img = document.createElement("img");
+    img.classList.add("fullsizeImage");
+    img.src = src;
+    container.appendChild(img);
+
+    const exitButton = document.createElement("i");
+    exitButton.className = "fa-solid fa-xmark fullsizeImageExit";
+    container.appendChild(exitButton);
+
+    document.body.appendChild(container);
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            document.body.removeChild(container);
+        }
+    });
+
+    exitButton.addEventListener("click", (e) => {
+        document.body.removeChild(container);
+    });
 }
 
 function initAwards() {
