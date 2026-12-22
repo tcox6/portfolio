@@ -10,7 +10,7 @@ Container for single role.
 DOM element will be injected by JS.
 */
 .experienceContainer .experienceItem {
-    background-color: rgb(244, 166, 136);
+    /* background-color: rgb(244, 166, 136); */
     border-radius: 4px;
     padding: 16px;
     padding-top: 4px;
@@ -43,13 +43,13 @@ Heading
 /*
 Data.
 */
-.experienceContainer .experienceItem .experienceItemDate {
+.experienceContainer .experienceItem .itemPeriod {
     margin-left: 12px;
 }
 
 /*
 Adds an arrow before date.
 */
-.experienceContainer .experienceItem .experienceItemDate::before {
+.experienceContainer .experienceItem .itemPeriod::before {
     content: "↪ ";
 }
