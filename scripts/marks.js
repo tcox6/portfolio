@@ -69,14 +69,7 @@ function generateDOM(data) {
             // Add mark styled using textMelt
             const textMeltContainer = document.createElement("div");
             textMeltContainer.classList.add("textMeltContainer");
-            textMeltContainer.classList.add("tooltip");
             textMeltObjects.push(new TextMeltNumber(num=data[i]["Classes"][j]["Mark"], parent_div=textMeltContainer));
-            // Tooltip text
-            const textMeltContainerTooltiptext = document.createElement("span");
-            textMeltContainerTooltiptext.classList.add("tooltiptext");
-            textMeltContainerTooltiptext.innerHTML = data[i]["Classes"][j]["Mark"];
-            textMeltContainer.classList.add("tooltip");
-            textMeltContainer.appendChild(textMeltContainerTooltiptext);
             academicPerformanceItem.appendChild(textMeltContainer);
 
             // Add `academicPerformanceItem` to `rootDiv`

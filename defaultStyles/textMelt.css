@@ -18,24 +18,3 @@
     stroke: none;
     z-index: 2;
 }
-
-.tooltip {
-    position: relative;
-    display: inline-block;
-    cursor: pointer;
-}
-
-.tooltiptext {
-    visibility: hidden;
-    background-color: black;
-    color: #fff;
-    text-align: center;
-    border-radius: 6px;
-    padding: 5px 0;
-    position: absolute;
-    z-index: 3;
-}
-
-.tooltip:hover .tooltiptext {
-    visibility: visible;
-}
