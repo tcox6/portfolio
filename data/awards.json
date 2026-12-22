@@ -101,6 +101,38 @@
     ],
     "Other": [
         {
+            "Title": "Creality Cloud Winter-inspired Design Contest 2025 - Runner Up",
+            "Year": "2025",
+            "Organisation": "Creality Cloud",
+            "OrganisationLogo": "assets/crealityCloudLogo.png",
+            "Description": "",
+            "Media": ["assets/awardsMedia/christmasTreePresentPooper.gif", "assets/awardsMedia/christmasTreePresentPooper.jpg"]
+        },
+        {
+            "Title": "Creality Cloud Top 100 Designers 2024",
+            "Year": "2024",
+            "Organisation": "Creality Cloud",
+            "OrganisationLogo": "assets/crealityCloudLogo.png",
+            "Description": "Recognises the top 100 designers on Creality Cloud in 2024, based on aggregate likes, downloads, etc.",
+            "Media": ["assets/awardsMedia/ccMedal.jpg", "assets/awardsMedia/ccTop100.jpg"]
+        },
+        {
+            "Title": "Creality Easter Design Contest 2024 - 2nd Place",
+            "Year": "2024",
+            "Organisation": "Creality Cloud",
+            "OrganisationLogo": "assets/crealityCloudLogo.png",
+            "Description": "",
+            "Media": ["assets/awardsMedia/ccEasterDesignContest.jpg", "assets/awardsMedia/mechanicalEasterEgg.gif", "assets/awardsMedia/mechanicalEasterEgg.PNG"]
+        },
+        {
+            "Title": "Creality Cloud Christmas Design Contest 2023 - Runner Up",
+            "Year": "2023",
+            "Organisation": "Creality Cloud",
+            "OrganisationLogo": "assets/crealityCloudLogo.png",
+            "Description": "",
+            "Media": ["assets/awardsMedia/christmasTreeSecretStasher.gif", "assets/awardsMedia/christmasTreeSecretStasher.jpg"]
+        },
+        {
             "Title": "Top 101 Tertiary Entrance Score",
             "Year": "2023",
             "Organisation": "University of Tasmania",
