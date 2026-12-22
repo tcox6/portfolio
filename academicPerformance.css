@@ -42,13 +42,15 @@
 }
 
 .academicPerformanceItem {
-    border-radius: 12px;
+    /* border-radius: 12px; */
     display: flex;
     margin-bottom: 12px;
     overflow-x: hidden;
     max-height: calc(4 * 18px + 16px + 12);
     overflow-y: hidden;
     /* scroll-snap-align: end; */
+
+    border-bottom: 1px solid black;
 }
 
 .utasLogoContainer {
@@ -64,8 +66,8 @@
 }
 
 .academicPerformanceItemInfo {
-    min-width: 12vw;
-    max-width: 12vw;
+    min-width: 60%;
+    max-width: 60%;
 }
 
 .academicPerformanceItemInfoUnitTitle {
@@ -101,7 +103,7 @@
 
 .awardInfo {
     margin-left: 24px;
-    max-width: 60%;
+    margin-right: 64px;
 }
 
 .awardTitle {
@@ -118,4 +120,21 @@
 .awardDescription {
     margin-top: 0px;
     margin-bottom: 0px;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.awardsAttachmentsContainer {
+    margin-top: 12px;
+    display: flex;
+}
+
+.awardsAttachmentsContainer img {
+    height: 64px;
+    border-radius: 12px;
+    margin-right: 12px;
+}
+
+.awardsAttachmentsContainer img:hover {
+    cursor: pointer;
 }

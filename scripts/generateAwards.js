@@ -52,11 +52,17 @@ function generateAwardsDOM(awards) {
             awardDescription.classList.add("awardDescription");
             infoContainer.appendChild(awardDescription);
 
-            awardContainer.appendChild(infoContainer);
-
             // Images
-            
+            const attachmentsContainer = document.createElement("div");
+            attachmentsContainer.classList.add("awardsAttachmentsContainer");
+            for (let k = 0; k < currentAward.Media.length; k++) {
+                const image = document.createElement("img");
+                image.src = currentAward.Media[k];
+                attachmentsContainer.appendChild(image);
+            }
+            infoContainer.appendChild(attachmentsContainer);
 
+            awardContainer.appendChild(infoContainer);
             sectionContainer.appendChild(awardContainer);
         }
 
