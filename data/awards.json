@@ -40,7 +40,9 @@
             "Organisation": "University of Tasmania",
             "OrganisationLogo": "assets/utasLogo.svg",
             "Description": "Recognises graduates' outstanding academic performance in a University of Tasmania course, demonstrated through attainment of a GPA of 6.25 or higher.",
-            "Media": ["assets/awardsMedia/rollOfExcellence.jpg"]
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/rollOfExcellence.jpg", "FullSize": "assets/awardsMedia/rollOfExcellence.jpg"}
+            ]
         },
         {
             "Title": "BICT Academic Excellence",
@@ -48,7 +50,10 @@
             "Organisation": "University of Tasmania",
             "OrganisationLogo": "assets/utasLogo.svg",
             "Description": "Awarded to the student with the highest overall result in the University of Tasmania Bachelor of Information and Communication Technology (including double degrees) in 2026.",
-            "Media": ["assets/awardsMedia/bictAcademicExcellenceCertificate.jpg", "assets/awardsMedia/bictAcademicExcellencePlaque.jpg"]
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/bictAcademicExcellenceCertificate.jpg", "FullSize": "assets/awardsMedia/bictAcademicExcellenceCertificate.jpg"},
+                {"Icon":"assets/awardsMedia/icons_128/bictAcademicExcellencePlaque.jpg", "FullSize": "assets/awardsMedia/bictAcademicExcellencePlaque.jpg"}
+            ]
         },
         {
             "Title": "BICT AI Major Academic Excellence",
@@ -56,7 +61,10 @@
             "Organisation": "University of Tasmania",
             "OrganisationLogo": "assets/utasLogo.svg",
             "Description": "Awarded to the student with the highest overall mark across the seven units in the University of Tasmania Bachelor of ICT AI major in 2026.",
-            "Media": ["assets/awardsMedia/aiAcademicExcellenceCertificate.jpg", "assets/awardsMedia/aiAcademicExcellencePlaque.jpg"]
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/aiAcademicExcellenceCertificate.jpg", "FullSize": "assets/awardsMedia/aiAcademicExcellenceCertificate.jpg"},
+                {"Icon":"assets/awardsMedia/icons_128/aiAcademicExcellencePlaque.jpg", "FullSize": "assets/awardsMedia/aiAcademicExcellencePlaque.jpg"}
+            ]
         },
         {
             "Title": "Unit Academic Excellence Award for KIT202",
@@ -64,7 +72,9 @@
             "Organisation": "University of Tasmania",
             "OrganisationLogo": "assets/utasLogo.svg",
             "Description": "Awarded to the student with the highest final mark in KIT202 (Web Programming Fundamentals) in 2026.",
-            "Media": ["assets/awardsMedia/kit202cert.jpg"]
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/kit202cert.jpg", "FullSize": "assets/awardsMedia/kit202cert.jpg"}
+            ]
         },
         {
             "Title": "Unit Academic Excellence Award for KIT219",
@@ -72,7 +82,9 @@
             "Organisation": "University of Tasmania",
             "OrganisationLogo": "assets/utasLogo.svg",
             "Description": "Awarded to the student with the highest final mark in KIT219 (Development Methodologies and User Experience) in 2026.",
-            "Media": ["assets/awardsMedia/kit219cert.jpg"]
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/kit219cert.jpg", "FullSize": "assets/awardsMedia/kit219cert.jpg"}
+            ]
         },
         {
             "Title": "ADF Future Innovators Award 2023",
@@ -106,7 +118,10 @@
             "Organisation": "Creality Cloud",
             "OrganisationLogo": "assets/crealityCloudLogo.png",
             "Description": "",
-            "Media": ["assets/awardsMedia/christmasTreePresentPooper.gif", "assets/awardsMedia/christmasTreePresentPooper.jpg"]
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreePresentPooper.gif", "FullSize": "assets/awardsMedia/christmasTreePresentPooper.gif"},
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreePresentPooper.jpg", "FullSize": "assets/awardsMedia/christmasTreePresentPooper.jpg"}
+            ]
         },
         {
             "Title": "Creality Cloud Top 100 Designers 2024",
@@ -114,7 +129,10 @@
             "Organisation": "Creality Cloud",
             "OrganisationLogo": "assets/crealityCloudLogo.png",
             "Description": "Recognises the top 100 designers on Creality Cloud in 2024, based on aggregate likes, downloads, etc.",
-            "Media": ["assets/awardsMedia/ccMedal.jpg", "assets/awardsMedia/ccTop100.jpg"]
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/ccMedal.jpg", "FullSize": "assets/awardsMedia/ccMedal.jpg"},
+                {"Icon":"assets/awardsMedia/icons_128/ccTop100.jpg", "FullSize": "assets/awardsMedia/ccTop100.jpg"}
+            ]
         },
         {
             "Title": "Creality Easter Design Contest 2024 - 2nd Place",
@@ -122,7 +140,11 @@
             "Organisation": "Creality Cloud",
             "OrganisationLogo": "assets/crealityCloudLogo.png",
             "Description": "",
-            "Media": ["assets/awardsMedia/ccEasterDesignContest.jpg", "assets/awardsMedia/mechanicalEasterEgg.gif", "assets/awardsMedia/mechanicalEasterEgg.PNG"]
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/ccEasterDesignContest.jpg", "FullSize": "assets/awardsMedia/ccEasterDesignContest.jpg"},
+                {"Icon":"assets/awardsMedia/icons_128/mechanicalEasterEgg.gif", "FullSize": "assets/awardsMedia/mechanicalEasterEgg.gif"},
+                {"Icon":"assets/awardsMedia/icons_128/mechanicalEasterEgg.PNG", "FullSize": "assets/awardsMedia/mechanicalEasterEgg.PNG"}
+            ]
         },
         {
             "Title": "Creality Cloud Christmas Design Contest 2023 - Runner Up",
@@ -130,7 +152,10 @@
             "Organisation": "Creality Cloud",
             "OrganisationLogo": "assets/crealityCloudLogo.png",
             "Description": "",
-            "Media": ["assets/awardsMedia/christmasTreeSecretStasher.gif", "assets/awardsMedia/christmasTreeSecretStasher.jpg"]
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreeSecretStasher.gif", "FullSize": "assets/awardsMedia/christmasTreeSecretStasher.gif"},
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreeSecretStasher.jpg", "FullSize": "assets/awardsMedia/christmasTreeSecretStasher.jpg"}
+            ]
         },
         {
             "Title": "Top 101 Tertiary Entrance Score",

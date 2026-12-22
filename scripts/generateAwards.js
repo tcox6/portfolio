@@ -57,7 +57,7 @@ function generateAwardsDOM(awards) {
             attachmentsContainer.classList.add("awardsAttachmentsContainer");
             for (let k = 0; k < currentAward.Media.length; k++) {
                 const image = document.createElement("img");
-                image.src = currentAward.Media[k];
+                image.src = currentAward.Media[k].Icon;
                 attachmentsContainer.appendChild(image);
             }
             infoContainer.appendChild(attachmentsContainer);
