@@ -1,0 +1,9 @@
+#skillsContainer {
+    display: grid;
+    grid-template-columns: auto auto auto;
+}
+
+#skillsContainer p {
+    text-align: center;
+    font-style: italic;
+}
