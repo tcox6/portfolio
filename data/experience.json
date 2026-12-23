@@ -1,32 +1,41 @@
 [
     {
+        "Title": "Education Officer",
+        "Organisation": "Programming Club (UTAS)",
+        "Logo": "/assets/programmingClubLogo.svg",
+        "TimePeriod": ["2026-11", "2027-12"],
+        "Description": [
+            
+        ]
+    },
+    {
         "Title": "Student Research Programmer",
         "Organisation": "CSIRO",
+        "Logo": "/assets/csiroLogo.png",
         "TimePeriod": ["2026-02", "2026-12"],
         "Description": [
-            "TODO",
-            "TODO",
-            "TODO"
+            "Optimised a Monte Carlo Tree Search (MCTS) implementation for autonomous underwater robotics navigation, achieving a 95% reduction in runtime.",
+            "Modified and evaluated Gaussian process implementations for streamed data, and applied information-theoretic techniques to support planning under uncertainty.",
+            "Implemented a vectorized computation of posterior moments for truncated multivariate normal distributions, reducing runtime for this component by approximately 50%."
         ]
     },
     {
         "Title": "Technician",
         "Organisation": "BSH Electrical",
+        "Logo": "/assets/bshLogo.svg",
         "TimePeriod": ["2025-11", "2026-02"],
         "Description": [
-            "TODO",
-            "TODO",
-            "TODO"
+            "Worked on a large-scale electronic security system upgrade.",
+            "Performed data entry, including IP camera configuration, desktop PC setup, access control system data entry, and digital map configuration, as well as other administrative tasks."
         ]
     },
     {
         "Title": "Dean's Summer Research Scholarship",
         "Organisation": "University of Tasmania",
+        "Logo": "/assets/utasLogo.svg",
         "TimePeriod": ["2024-11", "2025-02"],
         "Description": [
-            "TODO",
-            "TODO",
-            "TODO"
-        ]
+            "Contributed to a research project aiming to develop acoustic classifiers for Tasmanian endemic species.",
+            "Evaluated the effectiveness of binary relevance for multiclass classification, documented the ML pipeline used by AviaNZ, and evaluated the efficacy of AviaNZ for avian acoustic classification."        ]
     }
 ]

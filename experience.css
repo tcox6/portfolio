@@ -9,24 +9,48 @@ Container for all DOM.
 Container for single role.
 DOM element will be injected by JS.
 */
-.experienceContainer .experienceItem {
+.experienceItem {
     /* background-color: rgb(244, 166, 136); */
     border-radius: 4px;
     padding: 16px;
     padding-top: 4px;
     margin-bottom: 12px;
     z-index: 100;
+    display: flex;
+}
+
+/*Black top border for all first child.*/
+/* .experienceItem:not(:first-child) {
+    border-top: 1px solid black;
+} */
+
+.experienceLogoContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.experienceLogoContainer img {
+    height: 64px;
+}
+
+.experienceDetailsContainer {
+    margin-left: 24px;
+}
+
+.experienceDetailsContainer ul {
+    margin-top: 0px;
 }
 
 /*
 List item within role description.
 */
-.experienceContainer .experienceItem li {
-    font-size: 13px;
+.experienceDetailsContainer li {
+    font-size: 18px;
 }
 
 /*Force URLs to wrap to fit container.*/
-.experienceContainer .experienceItem li a {
+.experienceDetailsContainer li a {
     /*https://stackoverflow.com/a/10743974*/
     display: inline-block;
     word-break: break-word;
@@ -35,21 +59,24 @@ List item within role description.
 /*
 Heading
 */
-.experienceContainer .experienceItem h3 {
+.experienceDetailsContainer h3 {
     margin-top: 4px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
+    font-size: 32px;
 }
 
 /*
 Data.
 */
-.experienceContainer .experienceItem .itemPeriod {
+.experienceDetailsContainer .itemPeriod {
     margin-left: 12px;
+    margin-top: 0px;
+    margin-bottom: 4px;
 }
 
 /*
 Adds an arrow before date.
 */
-.experienceContainer .experienceItem .itemPeriod::before {
+.experienceDetailsContainer .itemPeriod::before {
     content: "↪ ";
 }
