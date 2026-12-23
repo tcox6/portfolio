@@ -56,14 +56,28 @@ function generateAwardsDOM(awards) {
             const attachmentsContainer = document.createElement("div");
             attachmentsContainer.classList.add("awardsAttachmentsContainer");
             for (let k = 0; k < currentAward.Media.length; k++) {
+                const container = document.createElement("div");
+                container.classList.add("imageIconContainer");
+
+                // Image
                 const image = document.createElement("img");
                 image.src = currentAward.Media[k].Icon;
-
                 image.addEventListener("click", (e) => {
                     fullsizeImage(currentAward.Media[k].FullSize)
                 });
+                container.appendChild(image);
 
-                attachmentsContainer.appendChild(image);
+                // Background (displayed on hover)
+                const background = document.createElement("i");
+                background.classList.add("imageIconHoverBackground");
+                background.classList.add("fa-solid");  // Requires Font Awesome
+                background.classList.add("fa-circle-plus");  // Requires Font Awesome
+                background.addEventListener("click", (e) => {
+                    fullsizeImage(currentAward.Media[k].FullSize)
+                });
+                container.appendChild(background);
+
+                attachmentsContainer.appendChild(container);
             }
             infoContainer.appendChild(attachmentsContainer);
 
@@ -75,6 +89,7 @@ function generateAwardsDOM(awards) {
     }
 }
 
+// TODO: Consider refactoring this into its own file to be used elsewhere
 function fullsizeImage(src) {
     const container = document.createElement("div");
     container.classList.add("fullsizeImageContainer");
@@ -85,7 +100,7 @@ function fullsizeImage(src) {
     container.appendChild(img);
 
     const exitButton = document.createElement("i");
-    exitButton.className = "fa-solid fa-xmark fullsizeImageExit";
+    exitButton.className = "fa-solid fa-xmark fullsizeImageExit";  // Requires awesomefonts
     container.appendChild(exitButton);
 
     document.body.appendChild(container);

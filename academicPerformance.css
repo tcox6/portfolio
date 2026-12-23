@@ -129,14 +129,55 @@
     display: flex;
 }
 
-.awardsAttachmentsContainer img {
-    height: 64px;
-    border-radius: 12px;
+.awardsAttachmentsContainer .imageIconContainer {
+    position: relative;
     margin-right: 12px;
 }
 
-.awardsAttachmentsContainer img:hover {
+.awardsAttachmentsContainer .imageIconContainer img {
+    height: 64px;
+    border-radius: 12px;
+}
+
+.awardsAttachmentsContainer .imageIconContainer img:hover {
     cursor: pointer;
+}
+
+.awardsAttachmentsContainer .imageIconContainer .imageIconHoverBackground {
+    /*Display on top of image.*/
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+
+    /*Align plus icon in centre.*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    font-size: 32px;
+    background-color: rgba(34, 34, 34, 0.9);
+    border-radius: 12px;
+    cursor: pointer;
+    
+    /*Hide by default*/
+    visibility: hidden;
+}
+
+/*
+Hover on image will display overlay.
+The '+' combinator ensures that rules are applied only to the next .imageIconHoverBackground.
+*/
+.awardsAttachmentsContainer .imageIconContainer img:hover + .imageIconHoverBackground {
+    visibility: visible;
+}
+
+/*Once overlay displayed, hover will not register for image, so need to detect hover on overlay.*/
+.awardsAttachmentsContainer .imageIconContainer .imageIconHoverBackground:hover {
+    visibility: visible;
 }
 
 .fullsizeImageContainer {
