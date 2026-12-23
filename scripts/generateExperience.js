@@ -24,6 +24,12 @@ function generateExperienceDOM(experienceData) {
         title.innerHTML = experienceData[i].Title;
         detailsContainer.appendChild(title);
 
+        // Add organisation
+        const organisation = document.createElement("p");
+        organisation.innerHTML = experienceData[i].Organisation;
+        organisation.classList.add("experienceOrganisation");
+        detailsContainer.appendChild(organisation);
+
         // Add the period of employment
         const period = document.createElement("p");
         period.innerHTML = experienceData[i].TimePeriod[0] + " - " + experienceData[i].TimePeriod[1];

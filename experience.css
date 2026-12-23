@@ -1,8 +1,15 @@
-/*
-Container for all DOM.
-*/
+.experienceWrapper {
+    display: flex;
+}
+
 .experienceContainer {
-    
+    flex: 0.8;
+}
+
+.areasOfInterest {
+    flex: 0.2;
+    border-left: 1px solid black;
+    padding-left: 24px;
 }
 
 /*
@@ -46,7 +53,7 @@ DOM element will be injected by JS.
 List item within role description.
 */
 .experienceDetailsContainer li {
-    font-size: 18px;
+    font-size: 16px;
 }
 
 /*Force URLs to wrap to fit container.*/
@@ -65,13 +72,22 @@ Heading
     font-size: 32px;
 }
 
+/*Associated organisation*/
+.experienceOrganisation {
+    margin-top: 0px;
+    margin-bottom: 4px;
+    font-size: 18px;
+    font-style: italic;
+}
+
 /*
-Data.
+Date.
 */
 .experienceDetailsContainer .itemPeriod {
     margin-left: 12px;
     margin-top: 0px;
     margin-bottom: 4px;
+    font-size: 16px;
 }
 
 /*
