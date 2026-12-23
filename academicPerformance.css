@@ -50,7 +50,7 @@
     overflow-y: hidden;
     /* scroll-snap-align: end; */
 
-    border-bottom: 1px solid black;
+    border-bottom: 1px solid #e0876a;
 }
 
 .utasLogoContainer {
@@ -72,7 +72,7 @@
 
 .academicPerformanceItemInfoUnitTitle {
     margin-bottom: 4px;
-    max-width: 70%;
+    max-width: 95%;
 }
 
 .academicPerformanceItemInfoCreditPoints {

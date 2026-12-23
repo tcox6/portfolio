@@ -1,5 +1,8 @@
 .experienceWrapper {
     display: flex;
+    margin-left: 12px;
+    margin-top: 12px;
+    height: 512px;
 }
 
 .experienceContainer {
@@ -8,7 +11,7 @@
 
 .areasOfInterest {
     flex: 0.2;
-    border-left: 1px solid black;
+    border-left: 1px solid #e0876a;
     padding-left: 24px;
 }
 
@@ -54,6 +57,7 @@ List item within role description.
 */
 .experienceDetailsContainer li {
     font-size: 16px;
+    max-width: 90%;
 }
 
 /*Force URLs to wrap to fit container.*/
