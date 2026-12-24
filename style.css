@@ -82,20 +82,55 @@
         margin-left: 2vw;
     }
 
-.atAGlance li {
-    font-size: 22px;
-}
-
-.atAGlance div {
-    padding-left: 36px;
-    padding-bottom: 12px;
-    width: 60%;
-}
-
-.atAGlance div p {
+/*Container for all 'at a glance' contents within the shaded white div.*/
+.atAGlance {
+    display: flex;
+    height: 384px;
+    padding: 24px;
     font-size: 18px;
-    text-align: justify;
-    text-justify: inter-word;
+
+    p {
+        text-align: justify;
+        text-justify: inter-word;
+    }
+}
+
+/*Left.*/
+.atAGlance .blurb {
+    flex: 0.7;
+    padding-right: 24px;
+}
+
+.atAGlance .blurb li {
+    font-weight: bold;
+}
+
+/*Right*/
+.atAGlance .resume {
+    flex: 0.3;
+    border-left: 1px solid #e0876a;
+    padding-left: 24px;
+}
+
+/*
+Project list styling sets this to display:none by default since is only used in mobile display.
+This rule overrides this behaviour.
+*/
+.overrideStupidRulesAndMakeMeVisible {
+    display: block !important;
+}
+
+.partialhr {
+    margin-left: 0px !important;
+    width: 36px !important;
+}
+
+/*Headings at left and right*/
+.atAGlance h2 {
+    text-align: center;
+    font-size: 54px;
+    margin-top: 0px;
+    margin-bottom: 12px;
 }
 
 .moreProjects {

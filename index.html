@@ -22,6 +22,8 @@
     <script src="/header/load-header.js" defer></script>
     <script src="/footer/load-footer.js" defer></script>
 
+    <script src="/scripts/downloadButton.js"></script>
+
     <script src="scripts/game-of-life.js" defer></script>
     <script src="/scripts/homepageBubbles.js" defer></script>
     <script src="/scripts/lllmNotice.js" defer></script>
@@ -68,15 +70,40 @@
                 <h1>At a Glance</h1>
             </div>
             <div class="allProjects atAGlance">
-                <ul>
-                    <li>#1 BICT Graduate (UTAS, 2026).</li>
-                    <li>7.00 GPA with final marks of 90+ in 19 units and 95+ in 7 units.</li>
-                    <li>Former intern at CSIRO focussing on algorithm optimisation.</li>
-                </ul>
-                <div>
-                    <p>I am a high-achieving computer science (BICT) graduate of the University of Tasmania, where I am also studying a Bachelor of Philosophy. I finished my BICT aged 19, at which point I had completed 30 units spanning AI, DSA, operations research, statistics, computer graphics, cybersecurity, and more. I was recognised as the highest-achieving BICT graduate of 2026 (based on WAM). In 2026 I held an studentship with the CSIRO where I optimised a BA-guided implementation of MCTS for underwater robotics path-planning, delivering a 95% improvement in overall runtime. I also completed two undergraduate research projects at UTAS in <a href="/projects/allProjects/ecoacoustics/">machine learning</a> and <a href="/projects/allProjects/generalisedCoordinateLearning/">reinforcement learning</a>. I am a strong technical communicator, enjoy solving complex problems, and value continuous learning.</p>
+                <div class="blurb niceScrollbar scrollElement">
+                    <h2>About Me</h2>
+                    <p>Quick stats:</p>
+                    <ul>
+                        <li>#1 BICT Graduate (UTAS, 2026).</li>
+                        <li>7.00 GPA with final marks of 90+ in 19 units and 95+ in 7 units.</li>
+                        <li>Former intern at CSIRO focussing on algorithm optimisation.</li>
+                    </ul>
+                    <hr class="overrideStupidRulesAndMakeMeVisible partialhr">
+                    <p>I have recently graduated from the University of Tasmania with a Bachelor of ICT (major in Artificial Intelligence), and am currently studying a Bachelor of Philosophy. As the recipient of the Thomas Crawford Scholarship, Catalyst Program Scholarship, and a former UTAS High Achiever Program participant, I strive to challenge myself, enjoy solving complex problems, and am a strong technical communicator.</p>
 
-                    <p>If you have an opportunity that might interest me, please feel free to <a href="/contact/">contact me</a>.</p>
+                    <p>At age 19, I completed my BICT while also halfway through the Bachelor of Philosophy. I was recognised as the #1 BICT graduate of 2026, based on WAM. To date, I have achieved a perfect GPA (7.00), including final scores of 90+ in 19 units and 95+ in seven units. I achieved a perfect 100 in <a href="/projects/allProjects/MinionsProceduralAnimation/">KIT307</a>, 97s in KIT317 and KIT101, a 96 in KIT318, and 95s in KIT108, KIT111, and KIT205. I have studied across all of the UTAS BICT majors, and have also completed six mathematics electives, including first-year engineering maths, as well as operations research and statistics at a second and third-year level. I always seek to challenge myself in my elective space, and therefore my academic results reflect a strong performance across a challenge set of electives.</p>
+
+                    <p>I participated in two undergraduate research projects at UTAS: the Dean's Summer Research Scholarship (DSRS), and a separate one-semester project. My project for the DSRS focussed on <a href="/projects/allProjects/ecoacoustics/">acoustic avian classification</a> with machine learning, where my work involved evaluating the efficacy of binary relevance for multiclass classification, and implementing data pre-processing scripts (among other activities). The second project was notably more ambitious and largely self-directed: we attempted to design a <a href="/projects/allProjects/generalisedCoordinateLearning/">novel RL algorithm</a> for goal-independent navigation in an obstructed environment.</p>
+
+                    <p>In 2026, I held a studentship with the CSIRO, where I optimised a BA-guided implementation of MCTS for online planning in underwater robotics. Throughout this project, I did a lot of work with statistical machine learning (especially Gaussian processes), and various numerical algorithms. I achieved an overall speedup of 95%.</p>
+
+                    <p>I am interested in opportunities that involve challenging technical problems and that facilitate continuous learning, especially in research-adjacent areas. Broadly, I am interested in traditional AI (e.g., planning algorithms), machine learning, reinforcement learning, and DSA. I detest 'vibe coding'. If you have an opportunity that aligns with these criteria, please feel free to <a href="/contact/">contact me</a>.</p>
+                </div>
+                <div class="resume">
+                    <h2>Resume</h2>
+                    <p>You can download my resume using the button below. Please not that some information has been redacted to protect my privacy. For an unredacted version, please <a href="/contact/">contact me</a> using a legitimate business email address.</p>
+
+                    <div class="downloadContainer" id="downloadButton">
+                        <div class="downloadContainerCentre">
+                            <i class="fa-solid fa-download downloadIcon"></i>
+                            <div class="downloadText">
+                                <span>Download</span>
+                            </div>
+                        </div>
+                    </div>
+                    <script defer>
+                        downloadButton("downloadButton", "/assets/resumeTimCoxPartiallyRedacted.pdf");
+                    </script>
                 </div>
             </div>
         </div>
@@ -103,11 +130,11 @@
             </div>
             <div class="allProjects experienceWrapper">
                 <div class="experienceContainer niceScrollbar scrollElement" id="experienceContainer">
-
+                    <h2>Professional Experience</h2>
                 </div>
                 <div class="areasOfInterest">
                     <h2>Areas of Interest</h2>
-                    <p>I am interested in all areas of computer science, however the following are of particular interest to me:</p>
+                    <p>I am interested in most areas of computer science, however the following are of particular interest to me:</p>
                     <ul>
                         <li>Programming and Software Development</li>
                         <li>Scientific Programming and Development</li>
