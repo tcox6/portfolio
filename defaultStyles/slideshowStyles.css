@@ -1,13 +1,15 @@
 .slideshowContainer {
-    margin: auto;
-    max-width: 60%;
+    margin: 0px;
+    width: 100%;
+    line-height: 0;
 
-    background-color: rgba(34, 34, 34, 0.9);
+    background-color: rgba(0, 0, 0, 0);
 }
 
     .slideshowImage {
         max-width: 100%;
         margin: 0px;
+        padding: 0px;
     }
 
     .slideshowDescription {
@@ -16,6 +18,9 @@
         margin: 0px;
 
         height: 3lh;
+        line-height: 1;
+
+        background-color: #e0876a;
     }
 
     .slideshowControls {
@@ -24,6 +29,8 @@
         width: 100%;
 
         margin: 0px;
+
+        background-color: #e0876a;
     }
 
         .slideshowControls img {
