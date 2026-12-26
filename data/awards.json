@@ -113,6 +113,17 @@
     ],
     "Other": [
         {
+            "Title": "Thingiverse Winter Party Challenge - Third Place",
+            "Year": "2026",
+            "Organisation": "Thingiverse",
+            "OrganisationLogo": "assets/thingiverseLogo.svg",
+            "Description": "",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreePresentPooper.gif", "FullSize": "assets/awardsMedia/christmasTreePresentPooper.gif"},
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreePresentPooper.jpg", "FullSize": "assets/awardsMedia/christmasTreePresentPooper.jpg"}
+            ]
+        },
+        {
             "Title": "Creality Cloud Winter-inspired Design Contest 2025 - Runner Up",
             "Year": "2025",
             "Organisation": "Creality Cloud",
