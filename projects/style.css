@@ -1,7 +1,7 @@
-@keyframes headingFlyIn {
+/* @keyframes headingFlyIn {
     from {margin-left: -100vw}
     to {margin-left: 32px}
-}
+} */
 
 .heading {
     margin-left: 32px;
@@ -12,9 +12,9 @@
     padding: 0px;
     padding-right: 12px;
 
-    animation-name: headingFlyIn;
+    /* animation-name: headingFlyIn;
     animation-duration: 1s;
-    animation-fill-mode: forwards;
+    animation-fill-mode: forwards; */
     display: flex;
 }
     .blurb {
@@ -41,10 +41,10 @@
         display: none;
     }
 
-@keyframes projectsHeadingFlyIn {
+/* @keyframes projectsHeadingFlyIn {
     from {margin-left: 100vw}
     to {margin-left: 240px}
-}
+} */
 
 .allProjectsHeading {
     color: #FBEFCC;;
@@ -77,9 +77,9 @@
     }
 
 .sectionContainer {
-    animation-name: projectsHeadingFlyIn;
+    /* animation-name: projectsHeadingFlyIn;
     animation-duration: 1s;
-    animation-fill-mode: forwards;
+    animation-fill-mode: forwards; */
     margin-left: 240px;
     margin-right: 120px;
     max-width: 1800px;
@@ -92,10 +92,10 @@
     font-size: large;
 }
 @media(max-width: 1200px) {
-    @keyframes projectsHeadingFlyIn {
+    /* @keyframes projectsHeadingFlyIn {
         from {margin-left: 100vw}
         to {margin-left: 32px}
-    }
+    } */
 
     .allProjectsHeading h1 {
         font-size: 48px;
