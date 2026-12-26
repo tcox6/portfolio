@@ -4,9 +4,11 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Chess - Tim's Portfolio</title>
+        <link rel="stylesheet" href="/defaultStyles/fonts.css">
         <link rel="stylesheet" href="/defaultStyles/style.css">
         <link rel="stylesheet" href="/defaultStyles/projectDescriptionStyles.css">
         <link rel="stylesheet" href="/defaultStyles/slideshowStyles.css">
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script> <!--mathjax-->
         <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
     </head>
     <body>
@@ -17,115 +19,167 @@
 
             <div class="backgroundContainer">
                 <div class="background">
-                    <h1>Chess Emulator with MiniMax Algorithm</h1>
-                    <p>This was my final project for KIT101 (Programming Fundamentals), so was one of my first major projects (though has since been almost completely rewritten). I remember that the teaching staff explicitly warned the class against choosing to implement a chess emulator, which, naturally, was the reason I chose to pursue it. I implemented the emulator with a GUI created using the Java swing graphics library, though user interaction was mostly facilitated via a CLI. The project also featured a MiniMax bot (though this wasn't <i>quite</i> working when I submitted it for KIT101), serialisation for saving and loading games, and HTML documentation that was accessible via the GUI (though opened in a separate browser). A later addition to the project was multithreading to speed-up execution of the MiniMax algorithm.</p>
-                    <p>One of the biggest challenges I had while developing the emulator was designing an algorithm that could generate valid moves for any given piece. To do this, abstractly, each unique piece was implemented as a subclass of a generic superclass. The superclass contained a method for generating valid moves given a piece's movement directions and maximum movement scaling (i.e., the scalar multiplier of a movement direction that would result in the piece's largest allowable movement). The individual subclasses each contained fields for the pieces' movement directions (an (x,y) tuple), and the maximum movement scaling. Aside from special cases for pawns (the subclass for which contained an override instance method for generating valid moves), this algorithm worked for all pieces. For example, the movement directions for a queen would be [(0, 1), (1,1), (1, 0),...] and its maximum movement scaling would be 8. For a knight, its movement directions would be [(2,1), (2, -1), (-2,1),...] and its maximum movement scaling would be 1 (i.e., its movement directions would map directly to the allowable moves). When generating valid moves, the algorithm would simply use a nested loop to iterate through to the maximum movement scaling for each movement direction, as per the pseudocode below (where (x<sub>0</sub>, y<sub>0</sub>) refers to the piece's board position):</p>
-                    <div class="singleImageContainer" style="text-align: center;">
-                        <img class="singleImage" src="./assets/pseudocode.jpg" alt="Pseudocode for my chess move-generation algorithm.">
-                    </div>
-                    <p>A major part of the project was the MiniMax bot. The MiniMax algorithm executes a brute-force shallow exploration of the game tree and selects moves by assuming that both players are playing optimally. Once the game tree has been computed, the algorithm will assign a score to the leaf nodes (based on the bot's total piece value, in my case), and then backtrack through the tree to find the optimal move for the game state at the root node. For the purposes of backtracking, the opposition player is considered the 'minimiser' (because it wants to minimise the bot's score), and the bot is the 'maximiser'. When backtracking, the algorithm selects the highest-value node at odd levels of the tree, and the lowest-value node at even levels (i.e., it assumes that the opposition is playing optimally). By backtracking through the game tree using this rule, the algorithm can compute an 'optimal' move.</p>
-                    <p>To consolidate an understanding of MiniMax, consider the following noughts and crosses example. For this example, the bot has next go and is playing as 'X', and the opposition is 'O'. Also, scores are as follows: 0 if no result, -1 if opposition wins, and 1 if the bot wins. More complicated heuristics are needed for games where a complete game tree cannot be computed.</p>
-                    <div class="slideshowContainer">
-                        <img src="./assets/minimaxDemo/Slide1.JPG" alt="" id="minimaxImage" class="slideshowImage">
-                        <p class="slideshowDescription" id="minimaxDescription">NULL</p>
-                        <div class="slideshowControls" id="slideshowControls">
-                            <div class="slideshowControlBack" id="minimaxBack">
-                                <img src="/assets/arrow-back.svg" alt="Back.">
-                                <p style="float: right; color: white;">Back</p>
-                            </div>
-                            <div class="slideshowControlForward" id="minimaxForward">
-                                <img src="/assets/arrow-forward.svg" alt="Forward.">
-                                <p style="float: left; color: white;">Forward</p>
+                    <div class="textContainer">
+                        <h1>Chess Emulator with MiniMax Algorithm</h1>
+
+                        <h2>About</h2>
+
+                        <p>This was my final project for KIT101 (Programming Fundamentals), and was one of my first major projects. The KIT101 teaching staff explicitly warned the class against implementing a chess emulator due to its complexity, so naturally, I chose to implement a chess emulator. To visualise the gameboard, I created a GUI using the Java swing graphics library, though user interactions were mostly facilitated via a CLI. The project also featured a MiniMax bot (though this wasn't <i>quite</i> working at the time of submission for KIT101), serialisation for saving and loading games, and HTML documentation that was accessible via the GUI (though opened in a separate browser). A later addition to the project was multithreading to speed-up execution of the MiniMax algorithm.</p>
+
+                        <h2>How it Works</h2>
+
+                        <p>One of the biggest challenges I had while developing the emulator was designing an algorithm that could generate valid moves for any given piece. I wanted a simple function capable of generating valid moves for any given piece type (e.g., rook, knight, etc.). I settled on the following approach:</p>
+
+                        <ol>
+                            	<li>
+                                    For each piece, define allowed movement vectors \(\mathbf{\Theta}=\{\Theta_i \}_i,\Theta_i\in\mathbb{R}^2\), and maximum movement extent, \(L\).
+
+                                    <ol>
+                                        <li>
+                                            	For example, a rook would have \(\mathbf{\Theta}=\{[1,0],[0,1],[-1,0],[0,-1]\}\), and \(L=8\) (assuming an \(8\times8\) board).
+                                        </li>
+                                    </ol>
+                                
+                                </li>
+
+                                <li>
+                                    	On an infinite and unobstructed playing board, the set of all allowable moves for any given piece can be found using the Cartesian product between \(\mathbf{\Theta}\) and \(A=\{x\in\mathbb{Z}:0 \leq x \leq L\}\). (Multiplying the elements of the tuples for each item in the resultant Cartesian product yields the valid offset positions for the piece.)
+                                </li>
+                        </ol>
+
+                        <p>Excluding move validation, pseudocode for this algorithm is shown below (where \((x_0,y_0)\) refers to the piece's initial position on the board). The algorithm works for all pieces except for pawns, which were handled separately due to heterogeneous behaviours. (The algorithm even works for knights, where \(\mathbf{\Theta}=\{(2,1),(2,-1),(-2,1),...\}\), and \(L=1\); movement vectors map directly to the allowable moves.)</p>
+
+                        <div class="singleImageContainer" style="text-align: center;">
+                            <img class="singleImage" src="./assets/pseudocode.jpg" alt="Pseudocode for my chess move-generation algorithm.">
+                        </div>
+                        <h2>MiniMax Algorithm</h2>
+
+                        <p>A major part of the project was a MiniMax adversarial bot. The MiniMax algorithm recursively simulates a shallow enumeration of all possible moves for both players, forming a shallow game tree. The algorithm selects optimal moves by examining the final scores of the game states corresponding to the leaf nodes of the game tree (the final states in the playout enumeration). In my implementation, each piece was assigned a static value, and the value of a game state was computed as the sum of the bot's pieces' values less the total value of the opposition's pieces. (More advanced implementations would use various heuristics to assign dynamic values to pieces. I experiment with some, but to no observable effect.)</p>
+
+                        <p>The MiniMax algorithm is applicable in zero-sum games, and assumes that both players play optimally. The algorithm starts by computing the scores for all leaf nodes in the game tree, and then backtracks through the tree, computing scores for each of the game states at each level of the tree. For levels at which it is the bot's turn to play, the score of any given game states is the <i>maximum</i> score if its children; the algorithm assumes that the bot will play optimally, and hence choose the move that yields the best score. Similarly, at levels where it is the opposition's turn to move, the algorithm assigns scores using the <i>minimum</i> score of the node's children. </p>
+
+                        <p>In essence, the algorithm undertakes a brute-force enumeration of all possible playout scenarios between the bot and the opposition, up to a given depth. It then assumes that both players will play optimally at each decision point, and uses these predicted moves to backtrack through the tree to find a optimal move at the current game state.</p>
+
+                        <p>Consider the following noughts and crosses example. The bot has next go and is playing as \(X\), and the opposition is \(O\). Scores are as follows: 0 if no result, -1 if the opposition wins, and 1 if the bot wins. More complicated heuristics are needed for games where a complete game tree cannot be enumerated (as is the case in chess).</p>
+
+                        <div class="slideshowContainer">
+                            <img src="./assets/minimaxDemo/Slide1.JPG" alt="" id="minimaxImage" class="slideshowImage">
+                            <p class="slideshowDescription" id="minimaxDescription">NULL</p>
+                            <div class="slideshowControls" id="slideshowControls">
+                                <div class="slideshowControlBack" id="minimaxBack">
+                                    <img src="/assets/arrow-back.svg" alt="Back.">
+                                    <p style="float: right; color: white;">Back</p>
+                                </div>
+                                <div class="slideshowControlForward" id="minimaxForward">
+                                    <img src="/assets/arrow-forward.svg" alt="Forward.">
+                                    <p style="float: left; color: white;">Forward</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <!--SET SLIDESHOW SOURCES AND DESCRIPTIONS-->
-                    <script src="/scripts/slideshow.js"></script>
-                    <script>
-                        var slideshowImages = [
-                            "./assets/minimaxDemo/Slide1.JPG",
-                            "./assets/minimaxDemo/Slide2.JPG",
-                            "./assets/minimaxDemo/Slide3.JPG",
-                            "./assets/minimaxDemo/Slide4.JPG",
-                            "./assets/minimaxDemo/Slide5.JPG",
-                            "./assets/minimaxDemo/Slide6.JPG",
-                            "./assets/minimaxDemo/Slide7.JPG",
-                            "./assets/minimaxDemo/Slide8.JPG",
-                            "./assets/minimaxDemo/Slide9.JPG",
-                            "./assets/minimaxDemo/Slide10.JPG",
-                            "./assets/minimaxDemo/Slide11.JPG",
-                            "./assets/minimaxDemo/Slide12.JPG"
-                        ];
-                        var slideshowDescriptions = [
-                            "Conceptually, the first step is to construct a game tree.",
-                            "We start with the initial game state as the root. At this point, it is the bot's turn.",
-                            "We generate all possible moves from the root state. At each of these new game states, it is now the opposition's turn.",
-                            "For each previous game state, generate all possible new game states.",
-                            "We have now reached a terminal state across all leaf nodes, so we stop exploring. In most applications, we cannot compute a complete exploration, so we need to define a maximum exploration depth.",
-                            "Now we assign a score to each of our terminal/leaf states.",
-                            "The scores indicate the resultant benefit to the bot as a result of its previous turn.",
-                            "We now apply the MiniMax algorithm and backtrack through the tree to find the bot's best move at the root game state.",
-                            "It is the maximiser's (bot's) turn at the third level of the tree. For each node at this level, we calculate the maximum score of the node's child game states.",
-                            "Next, it is the minimiser's turn (opposition's turn). We calculate the minimum score for each node's children. Remember that the minimiser will always aim for a low-score game state.",
-                            "At the root game state, it is the maximiser's turn. Evidently, the best move it can make will only yield a draw.",
-                            "Note that even though some leaf nodes had scores of 1, the minimiser should never allow these game states to eventuate, hence the expected yield of the maximiser's best move being 0."
-                        ];
-                        slideshow(slideshowImages, slideshowDescriptions, "minimaxImage", "minimaxDescription", "minimaxBack", "minimaxForward");
-                    </script>
-                    <br>
-                    <p>Note that, as implemented, the MiniMax algorithm doesn't explicitly build a game tree. It is included for conceptualisation purposes only.</p>
-                    <p>I added alpha-beta pruning to reduce the algorithm's search space. Alpha-beta pruning works by pruning branches of the game tree that will never be eventuate if both players are playing optimally. Consider the example below. Note that the example is illustrative only, and its steps are not representative of how the algorithm would be implemented.</p>
-                    <div class="slideshowContainer">
-                        <img src="./assets/minimaxDemo/Slide1.JPG" alt="" id="alphabetaImage" class="slideshowImage">
-                        <p class="slideshowDescription" id="alphabetaDescription">NULL</p>
-                        <div class="slideshowControls" id="slideshowControls">
-                            <div class="slideshowControlBack" id="alphabetaBack">
-                                <img src="/assets/arrow-back.svg" alt="Back.">
-                                <p style="float: right; color: white;">Back</p>
-                            </div>
-                            <div class="slideshowControlForward" id="alphabetaForward">
-                                <img src="/assets/arrow-forward.svg" alt="Forward.">
-                                <p style="float: left; color: white;">Forward</p>
+                        <!--SET SLIDESHOW SOURCES AND DESCRIPTIONS-->
+                        <script src="/scripts/slideshow.js"></script>
+                        <script>
+                            var slideshowImages = [
+                                "./assets/minimaxDemo/Slide1.png",
+                                "./assets/minimaxDemo/Slide2.png",
+                                "./assets/minimaxDemo/Slide3.png",
+                                "./assets/minimaxDemo/Slide4.png",
+                                "./assets/minimaxDemo/Slide5.png",
+                                "./assets/minimaxDemo/Slide6.png",
+                                "./assets/minimaxDemo/Slide7.png",
+                                "./assets/minimaxDemo/Slide8.png",
+                                "./assets/minimaxDemo/Slide9.png",
+                                "./assets/minimaxDemo/Slide10.png",
+                                "./assets/minimaxDemo/Slide11.png",
+                                "./assets/minimaxDemo/Slide12.png"
+                            ];
+                            var slideshowDescriptions = [
+                                "We start by constructing a game tree (though in practice this tree isn't usually explicitly created; the structure arises through recursive exploration of the game).",
+                                "We start with the initial game state as the root. At this point, it is the bot's turn.",
+                                "We generate all possible moves from the root state. At each of these new game states, it is now the opposition's turn.",
+                                "For each previous game state, generate all possible new game states.",
+                                "We have now reached a terminal state across all leaf nodes, so we stop exploring. In most applications, we cannot compute a complete exploration, so we need to define a maximum exploration depth.",
+                                "Now we assign a score to each of our terminal/leaf states.",
+                                "The scores indicate the resultant benefit to the bot as a result of its previous turn.",
+                                "We now apply the MiniMax algorithm and backtrack through the tree to find the bot's best move at the root game state.",
+                                "It is the maximiser's (bot's) turn at the third level of the tree. For each node at this level, we calculate the maximum score of the node's child game states.",
+                                "Next, it is the minimiser's turn (opposition's turn). We calculate the minimum score for each node's children. Remember that the minimiser will always aim for a low-score game state.",
+                                "At the root game state, it is the maximiser's turn. Evidently, the best move it can make will only yield a draw.",
+                                "Note that even though some leaf nodes had scores of 1, the minimiser should never allow these game states to eventuate, hence the expected yield of the maximiser's best move being 0."
+                            ];
+                            slideshow(slideshowImages, slideshowDescriptions, "minimaxImage", "minimaxDescription", "minimaxBack", "minimaxForward");
+                        </script>
+
+                        <br>
+
+                        <p>Note that, as implemented in this project, MiniMax does not explicitly build a game tree. The tree is included in this visualisation for conceptualisation purposes only, however all computations are performed using a simple recursive enumeration.</p>
+
+                        <p>(Side note: For a better explanation of MiniMax than what I can provide, see Chapter 2 of Randomized Algorithms by Motwani and Raghaven. MiniMax itself is a deterministic algorithm, however it has applications in the analysis of randomised algorithms.)</p>
+
+                        <h2>Alpha-beta Pruning</h2>
+                        
+                        <p>I added alpha-beta pruning to reduce the algorithm's search space (because otherwise it is incredibly slow and inefficient). Alpha-beta pruning prunes branches of the game tree that will never be eventuate if both players are playing optimally. Consider the example below. Note that the example is illustrative only, and its steps are not representative of how the algorithm would be implemented in practice.</p>
+
+                        <div class="slideshowContainer">
+                            <img src="./assets/minimaxDemo/Slide1.JPG" alt="" id="alphabetaImage" class="slideshowImage">
+                            <p class="slideshowDescription" id="alphabetaDescription">NULL</p>
+                            <div class="slideshowControls" id="slideshowControls">
+                                <div class="slideshowControlBack" id="alphabetaBack">
+                                    <img src="/assets/arrow-back.svg" alt="Back.">
+                                    <p style="float: right; color: white;">Back</p>
+                                </div>
+                                <div class="slideshowControlForward" id="alphabetaForward">
+                                    <img src="/assets/arrow-forward.svg" alt="Forward.">
+                                    <p style="float: left; color: white;">Forward</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <!--SET SLIDESHOW SOURCES AND DESCRIPTIONS-->
-                    <script src="/scripts/slideshow.js"></script>
-                    <script>
-                        var slideshowImages = [
-                            "./assets/alphabetaDemo/Slide1.JPG",
-                            "./assets/alphabetaDemo/Slide2.JPG",
-                            "./assets/alphabetaDemo/Slide3.JPG",
-                            "./assets/alphabetaDemo/Slide4.JPG",
-                            "./assets/alphabetaDemo/Slide5.JPG",
-                            "./assets/alphabetaDemo/Slide6.JPG",
-                            "./assets/alphabetaDemo/Slide7.JPG",
-                            "./assets/alphabetaDemo/Slide8.JPG"
-                        ];
-                        var slideshowDescriptions = [
-                            "As with our conceptual understanding of the unoptimized MiniMax algorithm, we start by building a game tree.",
-                            "Note that the game tree hasn't been fully explored yet. Also note that the scores are not reflective of the pictured game states.",
-                            "As usual, we determine the minimiser's best scores for the game states at the penultimate level of the tree.",
-                            "For the leftmost node at this level, we can apply MiniMax as usual.",
-                            "The second node's game tree has not been fully expanded. However, we know that the minimiser's best move is guaranteed to yield a score less-than or equal to 1.",
-                            "Similarly, regardless of what the unevaluated child game states are, the expected score will be less-than or equal to -7.",
-                            "Now we continue MiniMax to determine the bot's best move.",
-                            "The maximiser's best move has an expected yield of 2. (The other two options cannot yield more than 2.)"
-                        ];
-                        slideshow(slideshowImages, slideshowDescriptions, "alphabetaImage", "alphabetaDescription", "alphabetaBack", "alphabetaForward");
-                    </script>
-                    <p>I also implemented a crude multithreaded implementation of the algorithm, which yielded a drastic speed-up. The next step might be to compute an explicit game tree, which could be reused across consecutive turns.</p>
-                    <p>Additionally, as a debugging feature, I included a visualisation of the MiniMax algorithm's calculated optimal gameplay:</p>
-                    <div style="width: 60%; margin-left: 20%;">
-                        <div style="position: relative; padding-top: 56.25%;">
-                            <iframe
-                                src="https://customer-ain7slg8si2sx3xd.cloudflarestream.com/3fdca52496b1398ae6584ff57e7cd6e2/iframe?poster=https%3A%2F%2Fcustomer-ain7slg8si2sx3xd.cloudflarestream.com%2F3fdca52496b1398ae6584ff57e7cd6e2%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600"
-                                loading="lazy"
-                                style="border: none; position: absolute; top: 0; left: 0; height: 100%; width: 100%;"
-                                allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-                                allowfullscreen="true"
-                            ></iframe>
+                        <!--SET SLIDESHOW SOURCES AND DESCRIPTIONS-->
+                        <script src="/scripts/slideshow.js"></script>
+                        <script>
+                            var slideshowImages = [
+                                "./assets/alphabetaDemo/Slide1.png",
+                                "./assets/alphabetaDemo/Slide2.png",
+                                "./assets/alphabetaDemo/Slide3.png",
+                                "./assets/alphabetaDemo/Slide4.png",
+                                "./assets/alphabetaDemo/Slide5.png",
+                                "./assets/alphabetaDemo/Slide6.png",
+                                "./assets/alphabetaDemo/Slide7.png",
+                                "./assets/alphabetaDemo/Slide8.png"
+                            ];
+                            var slideshowDescriptions = [
+                                "As with our conceptual understanding of the unoptimized MiniMax algorithm, we start by building a game tree.",
+                                "Note that the game tree hasn't been fully explored yet. Also note that the scores are not reflective of the pictured game states.",
+                                "As usual, we determine the minimiser's best scores for the game states at the penultimate level of the tree.",
+                                "For the leftmost node at this level, we can apply MiniMax as usual.",
+                                "The second node's game tree has not been fully expanded. However, we know that the minimiser's best move is guaranteed to yield a score less-than or equal to 1.",
+                                "Similarly, regardless of what the unevaluated child game states are, the expected score will be less-than or equal to -7.",
+                                "Now we continue MiniMax to determine the bot's best move.",
+                                "The maximiser's best move has an expected yield of 2. (The other two options cannot yield more than 2.)"
+                            ];
+                            slideshow(slideshowImages, slideshowDescriptions, "alphabetaImage", "alphabetaDescription", "alphabetaBack", "alphabetaForward");
+                        </script>
+                        <h2>Additional Features</h2>
+
+                        <p>I also implemented a crude multithreaded implementation of the algorithm, which yielded a drastic speed-up. The next step might be to store an explicit game tree, which could be reused across consecutive turns. However, MiniMax itself is inherently slow. A much faster alternative is Monte Carlo tree search (MCTS), which uses heuristics to choose areas of the game tree to explore in greater depth, therefore avoiding wasting computation on unpromising moves.</p>
+
+                        <p>Additionally, as a debugging feature, I included a visualisation of the MiniMax algorithm's calculated optimal gameplay, as demonstrated in the video below.</p>
+
+                        <div style="width: 100%;">
+                            <div style="position: relative; padding-top: 56.25%;">
+                                <iframe
+                                    src="https://customer-ain7slg8si2sx3xd.cloudflarestream.com/3fdca52496b1398ae6584ff57e7cd6e2/iframe?poster=https%3A%2F%2Fcustomer-ain7slg8si2sx3xd.cloudflarestream.com%2F3fdca52496b1398ae6584ff57e7cd6e2%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600"
+                                    loading="lazy"
+                                    style="border: none; position: absolute; top: 0; left: 0; height: 100%; width: 100%;"
+                                    allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+                                    allowfullscreen="true"
+                                ></iframe>
+                            </div>
                         </div>
+
+                        <hr>
+                        
+                        <p>This project piqued my interest in planning algorithms, even before I knew that I could slap the much-coveted 'AI' label on it. During my final year of university, I was fortunate enough to undertake a project with the CSIRO that focussed on optimising a MCTS algorithm for underwater robotics navigation. Though the projects were in different domains, I like to think that this chess emulator is what started it all…</p>
                     </div>
                 </div>
             </div>
