@@ -210,4 +210,5 @@ The '+' combinator ensures that rules are applied only to the next .imageIconHov
     cursor: pointer;
     border: 3px solid white;
     color: white;
+    z-index: 1002;
 }
