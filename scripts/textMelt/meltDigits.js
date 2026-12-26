@@ -327,7 +327,7 @@ function make4(width, height) {
     }
 
     // Bottom bit
-    for (let x = 0; x <= width - LEFT_OFFSET_X - LINE_WIDTH; x++) {
+    for (let x = 0; x <= width - LEFT_OFFSET_X - LINE_WIDTH + 1; x++) {
         points.push([x, height - BOTTOM_OFFSET_Y]);
         distortionExtents.push(0.6);
     }
