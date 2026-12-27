@@ -25,6 +25,22 @@
                         
                         <p>Once I'd written a script to obtain and format the data, all I had to do was regurgitate that data into the Canva design. Thankfully, Canva allows designs to be exported as PowerPoint files, which was perfect for me since PowerPoint files are merely uncompressed ZIP files, the contents of which can be extracted and edited. The main layout of a PowerPoint slide is stored in a single XML file, and paths to any embedded images are stored in a separate XML file. The structure of these XML files is quite complicated, so instead of trying to understand it, I decided to simply add unique placeholder strings which could easily be replaced by the real stats. For example, the string ***BATTER1*** would be replaced with the name of the highest-scoring batter. I created a template PowerPoint file using these placeholder strings, and designed the script to simply open the XML styling file and replace the placeholder text.</p>
                         <p>The project threw-up some surprising complications, mostly with two-day games. For example follow-ons were difficult to handle, and it was often difficult to algorithmically determine which of the two batting/bowling innings should be considered for the purposes of evaluating best performances. If a batting innings was split across two consecutive weeks, then wrap should only consider performances from the most recent week, but this is difficult to account for from the data alone, and often required human judgement. Unregistered players were also an issue since their names simply do not appear in the game's metadata.</p>
+                        <p>Here's a list of some of the fun edge-cases I have come-up against:</p>
+                        <ul>
+                            <li>Two day games:
+                                <ul>
+                                    <li>Multiple innings per team - identifying which innings to use.</li>
+                                    <li>Follow-ons.</li>
+                                </ul>
+                            </li>
+                            <li>Super overs in T2O competitions.</li>
+                            <li>In the underage competitions, a single club can have multiple teams. These teams playing one-another is a painful edge case.</li>
+                            <li>Unregistered players (no associated name in scorecard).</li>
+                            <li>Players are listed by last name in the infographics, sometimes with a first name initial when multiple people share a last name. I had to add a database of shared last names to know when to use people's first initial. (I even had a case where two people in a team shared initials, though I gave-up on handling this automatically.)</li>
+                            <li>Multiple games per week for a single team necessitates measures to ensure that different filenames are used for the associated infographics.</li>
+                            <li>When there are less-than three wicket-tacking bowlers or run-scoring batters, some name slots on the infographics must be left empty.</li>
+                            <li>The mens and womens teams have different sponsors, necessitating two different template PPT files.</li>
+                        </ul>
                         <p>A current limitation of the script is that it is limited to one slide per PowerPoint file (adding more slides looked too complicated). Therefore, if multiple scorecard URLs are inputted, the script will produce as many PowerPoint files.</p>
                         
                         <p>Example 'wraps':</p>
@@ -39,6 +55,8 @@
                                 <img src="./assets/example3.jpg" alt="Example 'wrap'." style="width:100%">
                             </div>
                         </div>
+                        <hr>
+                        <p>In the 2026/27 season, I added functionality to automatically produce milestone infographics. When a batter makes 50 or a bowler takes 5-fa, the script produces an additional PowerPoint slide with the player's stats and associated game information (i.e., grade, round, etc.). Adding a photo of the player to this slide is still done manually, however automated population of their stats drastically speeds-up the process.</p>
                     </div>
                 </div>
             </div>
