@@ -1,7 +1,7 @@
 const canvas = document.getElementById('gameOfLifeCanvas');
 const ctx = canvas.getContext('2d');
 
-const mainContent = document.getElementById('mainContent');
+const mainContent = document.body;
 
 // define parameters
 const CELL_SIZE = 40; // px

@@ -1,9 +1,9 @@
-.backgroundContainer {
-    display: flex;
-    justify-content: center;
-}
+/*
+Contains styles for project write-ups used across the site.
+*/
 
-.background {
+/*Encompasses the entire space between header and footer (full window width).*/
+.articleBackground {
     padding: 12px 0px;
     width: 100%;
     background-image: linear-gradient(90deg,
@@ -12,16 +12,19 @@
         rgba(255, 255, 255, 0.9) calc(50% + 360px + 48px), 
         rgba(255, 255, 255, 0) 100%
     );
+    /*Center article.*/
     display: flex;
     justify-content: center;
 }
 
-.textContainer {
+/*Project write-up contents - centred.*/
+article {
+    /*Article width should align with the linear-gradient background image specified for .articleBackground.*/
     max-width: 720px;
     text-align: left;
 }
 
-.textContainer p {
+article p {
     font-size: 17px;
     line-height: 1.5;
     margin: 0px;
@@ -30,44 +33,47 @@
     text-justify: inter-word;
 }
 
-.textContainer .footnote {
+article .footnote {
     font-size: 15px;
 }
 
-.textContainer hr {
+article hr {
     border-top: 1px solid #e0876a;
 }
 
-.textContainer h1 {
+article h1 {
     text-align: center;
 }
 
 /*A row of three images.*/
-.textContainer .imageRow {
+article .imageRow {
   display: flex;
 }
 
-.textContainer .imageRow .imageColumn {
+article .imageRow .imageColumn {
   flex: 33.33%;  /*Take-up a third of the space.*/
   padding: 5px;
 }
 
 /*Single image*/
-.textContainer .singleImageContainer {
+article .singleImageContainer {
   text-align: center;
 }
 
-.textContainer .singleImageContainer .singleImage {
+article .singleImageContainer .singleImage {
     max-width: 70%;
     max-height: 50vh;
 }
 /*Tall images should take-up more of the screen.*/
-.textContainer .singleImageContainer .singleImageTall {
+article .singleImageContainer .singleImageTall {
     width: 100%;
 }
 
-@media(max-width: 720px) {
-    .textContainer {
+/*Threshold for mobile layout determined by width of article plus 24px padding on either side.*/
+@media(max-width: calc(720px + 2 * 24px)) {
+    /*By default, article has no padding. 
+    When the screen size gets smaller than the article width itself, add some padding to aid readability.*/
+    article {
         padding: 24px;
     }
 }

@@ -6,58 +6,54 @@
 		<title>pycast - Tim's Portfolio</title>
 		<link rel="stylesheet" href="/defaultStyles/fonts.css">
 		<link rel="stylesheet" href="/defaultStyles/style.css">
-		<link rel="stylesheet" href="/defaultStyles/projectDescriptionStyles.css">
+		<link rel="stylesheet" href="/defaultStyles/article.css">
 		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script> <!--mathjax-->	
 		<link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
 	</head>
 	<body>
-		<div class="mainContent" id="mainContent">
-			<!--LOAD HEADER-->
-			<div id="header"></div>
-			<script src="/header/load-header.js"></script>
+		<!--LOAD HEADER-->
+		<div id="header"></div>
+		<script src="/header/load-header.js"></script>
 
-			<div class="backgroundContainer">
-				<div class="background">
-					<div class="textContainer">
-						<h1>pycast: Efficient Analytical Raycasting Engine for Python</h1>
-						<p>pycast is an efficient raycasting engine written in Cython. It supports parallelised computations of intersections between linear line segments and rays, suitable for 2D games or RL environments.</p>
+		<div class="articleBackground">
+			<article>
+				<h1>pycast: Efficient Analytical Raycasting Engine for Python</h1>
+				<p>pycast is an efficient raycasting engine written in Cython. It supports parallelised computations of intersections between linear line segments and rays, suitable for 2D games or RL environments.</p>
 
-						<p>It computes intersections between linear line segments and raycast vectors analytically (i.e., \(O(1)\) time), and owing to its use of Cython, is extremely efficient. pycast uses Cython's <code>prange</code> functionality to automatically bypass Python's GIL and utilise multithreaded processing.</p>
+				<p>It computes intersections between linear line segments and raycast vectors analytically (i.e., \(O(1)\) time), and owing to its use of Cython, is extremely efficient. pycast uses Cython's <code>prange</code> functionality to automatically bypass Python's GIL and utilise multithreaded processing.</p>
 
-						<p>pycast is designed specifically for 2D environments where obstacles can be represented by linear line segments, and I do not believe that there is an equivalent existing Python library for this purpose.</p>
-						
-						<div>
-                            <div style="position: relative; padding-top: 100%;">
-                                <iframe
-                                    src="https://customer-ain7slg8si2sx3xd.cloudflarestream.com/a0933f3000b6c8402f162c63edbed291/iframe?poster=https%3A%2F%2Fcustomer-ain7slg8si2sx3xd.cloudflarestream.com%2Fa0933f3000b6c8402f162c63edbed291%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600"
-                                    loading="lazy"
-                                    style="border: none; position: absolute; top: 0; left: 0; height: 100%; width: 100%;"
-                                    allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-                                    allowfullscreen="true"
-                                ></iframe>
-                            </div>
-                        </div>
-						<hr>
-						<p>I have used pycast in my <a href="/projects/allProjects/tankTroubleRL/">Tank Trouble RL</a> project. In recording shown below, all collisions between maze borders, projectiles, and tanks are all calculated using pycast.</p>
-						<div>
-                            <div style="position: relative; padding-top: 100%;">
-                                <iframe
-                                    src="https://customer-ain7slg8si2sx3xd.cloudflarestream.com/4a4c81eaa205fb77f9a41465aab4448b/iframe?poster=https%3A%2F%2Fcustomer-ain7slg8si2sx3xd.cloudflarestream.com%2F4a4c81eaa205fb77f9a41465aab4448b%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600"
-                                    loading="lazy"
-                                    style="border: none; position: absolute; top: 0; left: 0; height: 100%; width: 100%;"
-                                    allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-                                    allowfullscreen="true"
-                                ></iframe>
-                            </div>
-                        </div>
+				<p>pycast is designed specifically for 2D environments where obstacles can be represented by linear line segments, and I do not believe that there is an equivalent existing Python library for this purpose.</p>
+				
+				<div>
+					<div style="position: relative; padding-top: 100%;">
+						<iframe
+							src="https://customer-ain7slg8si2sx3xd.cloudflarestream.com/a0933f3000b6c8402f162c63edbed291/iframe?poster=https%3A%2F%2Fcustomer-ain7slg8si2sx3xd.cloudflarestream.com%2Fa0933f3000b6c8402f162c63edbed291%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600"
+							loading="lazy"
+							style="border: none; position: absolute; top: 0; left: 0; height: 100%; width: 100%;"
+							allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+							allowfullscreen="true"
+						></iframe>
 					</div>
 				</div>
-			</div>
-
-			<!--LOAD FOOTER-->
-			<div id="footer"></div>
-			<script src="/footer/load-footer.js"></script>
+				<hr>
+				<p>I have used pycast in my <a href="/projects/allProjects/tankTroubleRL/">Tank Trouble RL</a> project. In recording shown below, all collisions between maze borders, projectiles, and tanks are all calculated using pycast.</p>
+				<div>
+					<div style="position: relative; padding-top: 100%;">
+						<iframe
+							src="https://customer-ain7slg8si2sx3xd.cloudflarestream.com/4a4c81eaa205fb77f9a41465aab4448b/iframe?poster=https%3A%2F%2Fcustomer-ain7slg8si2sx3xd.cloudflarestream.com%2F4a4c81eaa205fb77f9a41465aab4448b%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600"
+							loading="lazy"
+							style="border: none; position: absolute; top: 0; left: 0; height: 100%; width: 100%;"
+							allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+							allowfullscreen="true"
+						></iframe>
+					</div>
+				</div>
+			</article>
 		</div>
+
+		<!--LOAD FOOTER-->
+		<div id="footer"></div>
+		<script src="/footer/load-footer.js"></script>
 
 		<!--LOAD GAME OF LIFE BACKGROUND-->
 		<canvas id="gameOfLifeCanvas"></canvas>

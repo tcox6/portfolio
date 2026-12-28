@@ -6,32 +6,28 @@
         <title>ML for Ecoacoustic Classification - Tim's Portfolio</title>
         <link rel="stylesheet" href="/defaultStyles/fonts.css">
         <link rel="stylesheet" href="/defaultStyles/style.css">
-        <link rel="stylesheet" href="/defaultStyles/projectDescriptionStyles.css">
+        <link rel="stylesheet" href="/defaultStyles/article.css">
         <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
     </head>
     <body>
-        <div class="mainContent" id="mainContent">
-            <!--LOAD HEADER-->
-            <div id="header"></div>
-            <script src="/header/load-header.js"></script>
+        <!--LOAD HEADER-->
+        <div id="header"></div>
+        <script src="/header/load-header.js"></script>
 
-            <div class="backgroundContainer">
-                <div class="background">
-                    <div class="textContainer">
-                        <h1>Ecoacoustic classification with Machine Learning</h1>
-                        <p>At the end of my first year at UTAS, I was fortunate to have the opportunity to participate in the Dean's Summer Research Program. The project that I worked on aimed to build an IoT ecoacoustics monitoring system, and my work focussed on investigating the efficacy of the binary relevance technique for multi-label classification, and assessing the adequacy of the initial training data that been acquired for the project. The project involved training machine learning models (CNNs) on acoustic recordings, and I developed Python scripts to process and collate JSON label files, as well as automate the extraction of individual call segments from long WAV files.</p>
-                        <p>The project was a great introduction to research, including the literature review process, research undertaking, and findings reporting (which I completed as a formal report with elements of a scientific paper, rather than a complete paper). Additionally, the experience of training and testing real-world machine learning models was incredibly valuable, and set the foundations for many of my subsequent projects.</p>
-                        <div class="singleImageContainer" style="text-align: center;">
-                            <img class="singleImage" src="./assets/EcoacousticsThumbail.jpg" alt="Thumbnail for this project.">
-                        </div>
-                    </div>
+        <div class="articleBackground">
+            <article>
+                <h1>Ecoacoustic classification with Machine Learning</h1>
+                <p>At the end of my first year at UTAS, I was fortunate to have the opportunity to participate in the Dean's Summer Research Program. The project that I worked on aimed to build an IoT ecoacoustics monitoring system, and my work focussed on investigating the efficacy of the binary relevance technique for multi-label classification, and assessing the adequacy of the initial training data that been acquired for the project. The project involved training machine learning models (CNNs) on acoustic recordings, and I developed Python scripts to process and collate JSON label files, as well as automate the extraction of individual call segments from long WAV files.</p>
+                <p>The project was a great introduction to research, including the literature review process, research undertaking, and findings reporting (which I completed as a formal report with elements of a scientific paper, rather than a complete paper). Additionally, the experience of training and testing real-world machine learning models was incredibly valuable, and set the foundations for many of my subsequent projects.</p>
+                <div class="singleImageContainer" style="text-align: center;">
+                    <img class="singleImage" src="./assets/EcoacousticsThumbail.jpg" alt="Thumbnail for this project.">
                 </div>
-            </div>
-        
-            <!--LOAD FOOTER-->
-            <div id="footer"></div>
-            <script src="/footer/load-footer.js"></script>
+            </article>
         </div>
+    
+        <!--LOAD FOOTER-->
+        <div id="footer"></div>
+        <script src="/footer/load-footer.js"></script>
 
         <!--LOAD GAME OF LIFE BACKGROUND-->
         <canvas id="gameOfLifeCanvas"></canvas>
