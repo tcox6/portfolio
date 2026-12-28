@@ -1,4 +1,10 @@
 /**
+ * IMPORTANT: This is the old code for rendering experience on a timeline (homepage).
+ * It will need to be adapted for rendering projects.
+ */
+
+
+/**
  * Renders experience as a chronological timeline, with temporally-accurate spacing between
  *  roles.
  * 
