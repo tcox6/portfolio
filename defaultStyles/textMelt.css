@@ -8,13 +8,13 @@
 } */
 
 .backgroundPoly {
-    fill: rgb(164, 203, 236);
+    fill: rgb(244, 166, 136);
     stroke: none;
     z-index: 1;
 }
 
 .foregroundPoly {
-    fill: rgb(82, 141, 182);
+    fill: #ef6a3e;
     stroke: none;
     z-index: 2;
 }
