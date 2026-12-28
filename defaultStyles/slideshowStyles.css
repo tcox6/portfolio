@@ -15,7 +15,7 @@
     .slideshowDescription {
         color: white;
         padding: 12px;
-        margin: 0px;
+        margin: 0px !important; /*TODO: Try to remove !important*/
 
         height: 3lh;
         line-height: 1;
