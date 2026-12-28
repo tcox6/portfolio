@@ -154,7 +154,8 @@
             "Media": [
                 {"Icon":"assets/awardsMedia/icons_128/ccEasterDesignContest.jpg", "FullSize": "assets/awardsMedia/ccEasterDesignContest.jpg"},
                 {"Icon":"assets/awardsMedia/icons_128/mechanicalEasterEgg.gif", "FullSize": "assets/awardsMedia/mechanicalEasterEgg.gif"},
-                {"Icon":"assets/awardsMedia/icons_128/mechanicalEasterEgg.PNG", "FullSize": "assets/awardsMedia/mechanicalEasterEgg.PNG"}
+                {"Icon":"assets/awardsMedia/icons_128/mechanicalEasterEgg.PNG", "FullSize": "assets/awardsMedia/mechanicalEasterEgg.PNG"},
+                {"Icon":"assets/awardsMedia/icons_128/mechanicalEasterEggSecondPlace.jpg", "FullSize": "assets/awardsMedia/mechanicalEasterEggSecondPlace.PNG"}
             ]
         },
         {
