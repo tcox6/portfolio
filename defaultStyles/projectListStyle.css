@@ -1,3 +1,6 @@
+/*Styles for the project titles, blurbs, images, etc.
+i.e. stuff that is generated via client-side rendering.*/
+
 .sectionContainer {
     margin: 0px;
     margin-bottom: 64px;
