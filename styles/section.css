@@ -1,0 +1,75 @@
+/*Styles for the sections used on the homepage and projects list page.*/
+
+/*Invisible container for the section for centring.*/
+.sectionContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 6vw;
+}
+.sectionContainer.sectionContainerNoTopMargin {
+    margin-top: 0px;
+}
+
+/*Section contains heading (black box) and contents (white box).*/
+.section {
+    width: 70%;
+    padding: 0px;
+}
+/*Off-centre section*/
+.section.offCentreSection {
+    padding-right: 12%;
+}
+
+/*Black box containing heading and blurb.*/
+.section .heading {
+    color: #FBEFCC;;
+    background-color: rgba(34, 34, 34, 0.9);
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+/*'Projects' text in black box.*/
+.section .heading h1 {
+    font-size: 72px;
+    color: #FBEFCC;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 24px;
+}
+
+/*Blurb.*/
+.section .heading p {
+    font-size: 20px;
+    color: white;
+    margin-left: 30px;
+    margin-right: 24px;
+}
+
+/*Used to separate heading and blurb.*/
+.section .heading hr {
+    background-color: #FBEFCC;
+    width: 48px;
+    border: none;
+    margin-left: 24px;
+    height: 2px;
+}
+
+.section .contents {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+
+@media(max-width: 800px) {
+    .sectionContainer {
+        padding: 24px;
+    }
+
+    .section .heading h1 {
+        font-size: 48px;
+    }
+
+    .section.offCentreSection {
+        padding-right: 0px;
+    }
+}

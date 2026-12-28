@@ -1,8 +1,5 @@
 .academicPerformanceContainer {
-    display: flex;
     height: 768px;
-
-    padding: 24px;
 }
 
 .academicPerformanceSummary {

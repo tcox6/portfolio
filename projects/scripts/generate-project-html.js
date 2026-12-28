@@ -125,9 +125,10 @@ fetch('/projects/allProjects/projects.json')
                         projectDiv.appendChild(projectImageDiv);
                         projectDiv.appendChild(projectBlurbDiv);
                     }
+                    // hr used in mobile layout
                     const hr = document.createElement("hr");
+                    projectDiv.appendChild(hr);
                     document.getElementById("allProjects").appendChild(projectDiv);
-                    document.getElementById("allProjects").appendChild(hr);
 
                     projectCount++;
                 }

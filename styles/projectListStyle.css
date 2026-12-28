@@ -1,132 +1,115 @@
 /*Styles for the project titles, blurbs, images, etc.
 i.e. stuff that is generated via client-side rendering.*/
 
-.sectionContainer {
+.project {
+    padding: 0x;
     margin: 0px;
-    margin-bottom: 64px;
-    padding: 0px;
-    margin-left: 240px;
-    margin-right: 120px;
-    max-width: 1800px;
-    background-color: rgba(255, 255, 255, 0.8);
+    display: grid;
+}
+.project:nth-child(even  of div) {
+    grid-template-columns: 30% 70%;
+}
+.project:nth-child(odd of div) {
+    grid-template-columns: 70% 30%;
+
+    .projectImage {
+        margin-left: auto; 
+        margin-right: 0;
+    }
+}
+.allProjectsContainer hr {
+    width: 50%;
+    display: none;
+    border: 0;
+    background-color: #e0876a;
+    color: #e0876a;
+    border-top: 1px solid #e0876a;
+}
+.project .projectImage {
+    display: inline-block;
+    width: 80%;
+    height: 80%;
+    padding: 48px;
+    max-height: 512px;
+    max-width: 512px;
+    aspect-ratio: 1 / 1;
 }
 
-    .allProjects hr {
-        width: 50%;
-        display: none;
-        border: 0;
-        background-color: #e0876a;
-        color: #e0876a;
-        border-top: 1px solid #e0876a;
-    }
-    .project {
-        padding: 0x;
-        margin: 0px;
-        display: grid;
-    }
-    .project:nth-child(even  of div) {
-        grid-template-columns: 30% 70%;
-    }
-    .project:nth-child(odd of div) {
-        grid-template-columns: 70% 30%;
+/* .project .projectImage:hover {
+    cursor: pointer;
+} */
+.project .projectImage iframe {
+    /*Note that this is actually wrapped in a parent div with display: flex (done in JS).*/
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 16px;
+    margin: 0px;
+    padding: 0px;
+}
 
-        .projectImage {
-            margin-left: auto; 
-            margin-right: 0;
-        }
-    }
-        .project .projectImage {
-            display: inline-block;
-            width: 80%;
-            height: 80%;
-            padding: 48px;
-            max-height: 512px;
-            max-width: 512px;
-            aspect-ratio: 1 / 1;
-        }
+.project .projectImage img {
+    border-radius: 16px;
+    width: 100%;
+    margin: 0px;
+}
 
-        /* .project .projectImage:hover {
-            cursor: pointer;
-        } */
-            .project .projectImage iframe {
-                /*Note that this is actually wrapped in a parent div with display: flex (done in JS).*/
-                width: 100%;
-                aspect-ratio: 1;
-                border-radius: 16px;
-                margin: 0px;
-                padding: 0px;
-            }
-            
-            .project .projectImage img {
-                border-radius: 16px;
-                width: 100%;
-                margin: 0px;
-            }
+@keyframes projectImageHoverAnimation {
+    from {scale: 1;}
+    to {scale: 1.05;}
+}
+.project .projectImage img:hover {
+    animation-name: projectImageHoverAnimation;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+}
+.project .projectImage iframe:hover {
+    animation-name: projectImageHoverAnimation;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+}
 
-            @keyframes projectImageHoverAnimation {
-                from {scale: 1;}
-                to {scale: 1.05;}
-            }
-            .project .projectImage img:hover {
-                animation-name: projectImageHoverAnimation;
-                animation-duration: 0.5s;
-                animation-fill-mode: forwards;
-            }
-            .project .projectImage iframe:hover {
-                animation-name: projectImageHoverAnimation;
-                animation-duration: 0.5s;
-                animation-fill-mode: forwards;
-            }
+.project .projectBlurb {
+    width: calc(100% - 154px);
+    vertical-align: top;
+    padding: 64px;
+}
 
-        .project .projectBlurb {
-            width: calc(100% - 154px);
-            vertical-align: top;
-            padding: 64px;
+.project .projectBlurb p {
+    font-size: 18px;
+    line-height: 1.5;
+}
 
-            p {
-                font-size: 18px;
-                line-height: 1.5;
-            }
-        }
+.project .projectBlurb .tagContainer {
+    margin-bottom: 24px;
+}
 
-        .project .projectBlurb .tagContainer {
-            margin-bottom: 24px;
-        }
+.project .projectBlurb .tagContainer span {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 4px;
+    margin-right: 4px;
+    /*Background colour is set in generate-project-html.js script.*/
+}
 
-        .project .projectBlurb .tagContainer span {
-            padding-top: 6px;
-            padding-bottom: 6px;
-            padding-left: 10px;
-            padding-right: 10px;
-            border-radius: 4px;
-            margin-right: 4px;
-            /*Background colour is set in generate-project-html.js script.*/
-        }
+.project h2 {
+    font-size: 4vh;
+    margin-top: 4px;
+    margin-bottom: 16px;
+}
 
-        .project h2 {
-            font-size: 4vh;
-            margin-top: 4px;
-            margin-bottom: 16px;
-        }
-
-        /* .project p {
-            
-        } */
+/* .project p {
+    
+} */
 
 @media(max-width: 1200px) {
-    .sectionContainer {
-        margin: 0px;
-        padding: 0px;
-        margin-left: 32px;
-        margin-right: 32px;
-    }
-
-    .allProjects hr {
+    .allProjectsContainer hr {
         display: block;
     }
 
     /*Do not display the final hr element as it does not separate anything.*/
-    .allProjects hr:last-child {
+    .allProjectsContainer hr:last-child {
         display: none;
     }
 

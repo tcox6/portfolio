@@ -66,27 +66,9 @@
         color: white;
     }
 
-
-
-.sectionHeading {
-    color: #FBEFCC;;
-    background-color: rgba(34, 34, 34, 0.9);
-    padding-top: 16px;
-    padding-bottom: 16px;
-}
-    .sectionHeading h1 {
-        font-size: 72px;
-        color: #FBEFCC;
-        margin-top: 0px;
-        margin-bottom: 0px;
-        margin-left: 2vw;
-    }
-
 /*Container for all 'at a glance' contents within the shaded white div.*/
 .atAGlance {
-    display: flex;
     height: 384px;
-    padding: 24px;
     font-size: 18px;
 
     p {
@@ -186,6 +168,12 @@ This rule overrides this behaviour.
     }
 }
 
+.homepageSectionContents {
+    padding: 24px;
+    padding-bottom: 12px;
+    display: flex;
+}
+
 @keyframes rotateCross {
     0% {
         rotate: 0deg;
@@ -253,8 +241,6 @@ This rule overrides this behaviour.
 
     .atAGlance div {
         width: 100%;
-        padding-left: 24px;
-        padding-right: 24px;
         /*https://stackoverflow.com/a/16907625*/
         box-sizing: border-box;
     }

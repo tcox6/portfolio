@@ -1,52 +1,10 @@
 /*Styles for /projects/index.html.
 Does not include styles for the project previews themselves (i.e., the bits generated via client-side rendering).*/
 
-/*Black box containing heading and blurb.*/
-.allProjectsHeadingContainer {
-    color: #FBEFCC;;
-    background-color: rgba(34, 34, 34, 0.9);
-    padding-top: 16px;
-    padding-bottom: 16px;
-    margin-top: 6vw;
-}
-
-/*'Projects' text in black box.*/
-.allProjectsHeadingContainer h1 {
-    font-size: 72px;
-    color: #FBEFCC;
-    margin-top: 0px;
-    margin-bottom: 0px;
-    margin-left: 24px;
-}
-
-/*Blurb.*/
-.allProjectsHeadingContainer p {
-    font-size: 20px;
-    color: white;
-    margin-left: 30px;
-    margin-right: 24px;
-}
-
-/*The little line underneath the large 'Projects' heading.*/
-.allProjectsHeadingContainer hr {
-    background-color: #FBEFCC;
-    width: 48px;
-    border: none;
-    margin-left: 24px;
-    height: 2px;
-}
-
 /*The message that is sometimes added to the bottom of the page informing the reader that the projects list may be out-of-date.*/
 .projectsMsg {
     background-color: #F55C7A;
     padding-left: 24px;
 
     font-size: large;
-}
-
-
-@media(max-width: 1200px) {
-    .allProjectsHeadingContainer h1 {
-        font-size: 48px;
-    }
 }
