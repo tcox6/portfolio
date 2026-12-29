@@ -54,28 +54,12 @@ function generateAwardsDOM(awards, targetDiv) {
             const attachmentsContainer = document.createElement("div");
             attachmentsContainer.classList.add("awardsAttachmentsContainer");
             for (let k = 0; k < currentAward.Media.length; k++) {
-                const container = document.createElement("div");
-                container.classList.add("imageIconContainer");
+                const img = document.createElement("img");
+                img.setAttribute("lowres", currentAward.Media[k].Icon);
+                img.setAttribute("highres", currentAward.Media[k].FullSize);
+                attachmentsContainer.appendChild(img);
 
-                // Image
-                const image = document.createElement("img");
-                image.src = currentAward.Media[k].Icon;
-                image.addEventListener("click", (e) => {
-                    fullsizeImage(currentAward.Media[k].FullSize)
-                });
-                container.appendChild(image);
-
-                // Background (displayed on hover)
-                const background = document.createElement("i");
-                background.classList.add("imageIconHoverBackground");
-                background.classList.add("fa-solid");  // Requires Font Awesome
-                background.classList.add("fa-circle-plus");  // Requires Font Awesome
-                background.addEventListener("click", (e) => {
-                    fullsizeImage(currentAward.Media[k].FullSize)
-                });
-                container.appendChild(background);
-
-                attachmentsContainer.appendChild(container);
+                enlargeImage(img);
             }
             infoContainer.appendChild(attachmentsContainer);
 
@@ -85,33 +69,6 @@ function generateAwardsDOM(awards, targetDiv) {
 
         targetDiv.appendChild(sectionContainer);
     }
-}
-
-// TODO: Consider refactoring this into its own file to be used elsewhere
-function fullsizeImage(src) {
-    const container = document.createElement("div");
-    container.classList.add("fullsizeImageContainer");
-
-    const img = document.createElement("img");
-    img.classList.add("fullsizeImage");
-    img.src = src;
-    container.appendChild(img);
-
-    const exitButton = document.createElement("i");
-    exitButton.className = "fa-solid fa-xmark fullsizeImageExit";  // Requires awesomefonts
-    container.appendChild(exitButton);
-
-    document.body.appendChild(container);
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-            document.body.removeChild(container);
-        }
-    });
-
-    exitButton.addEventListener("click", (e) => {
-        document.body.removeChild(container);
-    });
 }
 
 function initAwards() {

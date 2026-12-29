@@ -1,0 +1,69 @@
+/**Function to add enlargement capabilities to any given image. */
+function enlargeImage(imgDOM) {
+    // Create icon DOM
+    const iconContainer = document.createElement("div");
+    iconContainer.classList.add("enlargeImageIconContainer");
+
+    // -> Image icon
+    const imageIcon = document.createElement("img");
+    imageIcon.src = imgDOM.getAttribute("lowres");
+    imageIcon.classList.add("enlargeImageIcon");
+    iconContainer.appendChild(imageIcon);
+
+    // -> Background (displayed on hover)
+    const iconBackground = document.createElement("i");
+    iconBackground.classList.add("enlargeImageIconBackground");
+    iconBackground.classList.add("fa-solid");  // Requires Font Awesome
+    iconBackground.classList.add("fa-circle-plus");  // Requires Font Awesome
+    iconContainer.appendChild(iconBackground);
+
+    // Replace the existing image with this DOM, retaining class lists
+    imgDOM.classList.forEach(c => {
+        iconContainer.classList.add(c);
+    });
+    imgDOM.replaceWith(iconContainer);
+
+    // Create the fullsize image and background (initially hidden)
+    const fullsizeImageContainer = document.createElement("div");
+    fullsizeImageContainer.classList.add("fullsizeImageContainer");
+    fullsizeImageContainer.style.display = "none";
+
+    // -> Image
+    const fullsizeImage = document.createElement("img");
+    fullsizeImage.classList.add("fullsizeImage");
+    fullsizeImage.src = imgDOM.getAttribute("highres");
+    fullsizeImageContainer.appendChild(fullsizeImage);
+
+    // -> Exit button
+    const exitButton = document.createElement("i");
+    exitButton.className = "fa-solid fa-xmark fullsizeImageExit";  // Requires awesomefonts
+    fullsizeImageContainer.appendChild(exitButton);
+    document.body.appendChild(fullsizeImageContainer);
+
+    // Event listeners to enter fullscreen
+    imageIcon.addEventListener("click", (e) => {
+        fullsizeImageContainer.style.display = "block";
+    });
+    iconBackground.addEventListener("click", (e) => {
+        fullsizeImageContainer.style.display = "block";
+    });
+
+    // Event listeners to exit full screen
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            fullsizeImageContainer.style.display = "none";
+        }
+    });
+    exitButton.addEventListener("click", (e) => {
+        fullsizeImageContainer.style.display = "none";
+    });
+}
+
+function applyToAllQualified() {
+    // Each element with class targetEnlargeImage must have attributes 'lowres' and 'highres'
+    // corresponding to icon src and full-res src.
+    const elements = document.getElementsByClassName("targetEnlargeImage");
+    elements.forEach(element => {
+        enlargeImage(element);
+    });
+}
