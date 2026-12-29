@@ -97,3 +97,9 @@ Adds an arrow before date.
 .experienceDetailsContainer .itemPeriod::before {
     content: "↪ ";
 }
+
+@media(max-width: 1800px) { 
+    .areasOfInterest {
+        border: none;
+    }
+}

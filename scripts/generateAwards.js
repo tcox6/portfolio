@@ -1,6 +1,4 @@
-function generateAwardsDOM(awards) {
-    const ROOT_DIV = document.getElementById("academicPerformanceAwardsContainer");
-
+function generateAwardsDOM(awards, targetDiv) {
     let awardTypes = Object.keys(awards);
     for (let i = 0; i < awardTypes.length; i++) {
         // Container for current section
@@ -85,7 +83,7 @@ function generateAwardsDOM(awards) {
             sectionContainer.appendChild(awardContainer);
         }
 
-        ROOT_DIV.appendChild(sectionContainer);
+        targetDiv.appendChild(sectionContainer);
     }
 }
 
@@ -122,7 +120,11 @@ function initAwards() {
             return response.json();
         })
         .then(data => {
-            generateAwardsDOM(data);
+            // Separate containers for mobile and desktop layout
+            const container = document.getElementById("academicPerformanceAwardsContainer");
+            const containerMobile = document.getElementById("academicPerformanceAwardsContainerMobile");
+            generateAwardsDOM(data, container);
+            generateAwardsDOM(data, containerMobile);
         })
 }
 

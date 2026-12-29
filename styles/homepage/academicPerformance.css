@@ -2,6 +2,10 @@
     height: 768px;
 }
 
+.sectionContainer.awardsSectionContainerMobile {
+    display: none;
+}
+
 .academicPerformanceSummary {
     flex: 0.4;
     height: 100%;
@@ -11,6 +15,10 @@
     border-right-color: #e0876a;
     border-right-width: 1px;
     border-right-style: solid;
+}
+
+.contentsAwardsMobile {
+    padding-right: 0px;
 }
 
 .semesterMarker {
@@ -74,6 +82,10 @@
 .academicPerformanceAwardsContainer {
     flex: 0.6;
     padding-left: 24px;
+}
+
+#academicPerformanceAwardsContainerMobile {
+    height: 100%;
 }
 
 .awardContainer {
@@ -202,4 +214,11 @@ The '+' combinator ensures that rules are applied only to the next .imageIconHov
     border: 3px solid white;
     color: white;
     z-index: 1002;
+}
+
+@media(max-width: 1800px) { 
+    /*Make the separate awards section visible in mobile layout.*/
+    .sectionContainer.awardsSectionContainerMobile {
+        display: flex; /*flex is specified in .sectionContainer*/
+    }
 }

@@ -4,7 +4,8 @@
     min-height: 100vh;
 }
 
-/*Section contents should be padded on homepage, but this behaviour is not defined in global styles.*/
+/*Section contents should be padded on homepage, 
+but this behaviour is not defined in global styles.*/
 .homepageSectionContents {
     padding: 24px;
     padding-bottom: 12px;
@@ -60,15 +61,17 @@
     padding-bottom: 16px;
     margin-bottom: 96px;
 }
-    .moreProjects h3 {
-        font-size: 36px;
-        margin-top: 0px;
-        margin-bottom: 0px;
-        margin-left: 24px;
-    }
-        .moreProjects h3 a {
-            color: white;
-        }
+
+.moreProjects h3 {
+    font-size: 36px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 24px;
+}
+
+.moreProjects h3 a {
+    color: white;
+}
 
 .llmNotice {
     position: fixed;
@@ -118,10 +121,21 @@
     }
 }
 
+/*Threshold for section mobile layout.*/
 @media(max-width: 1800px) { 
-    /* .homepageSectionContents {
+    .atAGlance {
+        padding: 12px 24px;
+    }
+    .atAGlance .resume {
+        border: none;
+        padding: 0px;
+        /*Ordinarily, we would like to hide the second div.
+        However, in this case it makes sense to keep it where it is.*/
+        /* display: none; */
+    }
+    .homepageSectionContents {
         display: block;
-    } */
+    }
 
     .moreProjects h3 {
         font-size: 34px;
