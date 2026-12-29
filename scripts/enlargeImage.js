@@ -42,10 +42,10 @@ function enlargeImage(imgDOM) {
 
     // Event listeners to enter fullscreen
     imageIcon.addEventListener("click", (e) => {
-        fullsizeImageContainer.style.display = "block";
+        fullsizeImageContainer.style.display = "flex";
     });
     iconBackground.addEventListener("click", (e) => {
-        fullsizeImageContainer.style.display = "block";
+        fullsizeImageContainer.style.display = "flex";
     });
 
     // Event listeners to exit full screen
@@ -63,7 +63,7 @@ function applyToAllQualified() {
     // Each element with class targetEnlargeImage must have attributes 'lowres' and 'highres'
     // corresponding to icon src and full-res src.
     const elements = document.getElementsByClassName("targetEnlargeImage");
-    elements.forEach(element => {
-        enlargeImage(element);
-    });
+    for (let i = 0; i < elements.length; i++) {
+        enlargeImage(elements[i]);
+    }
 }

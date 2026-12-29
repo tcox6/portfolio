@@ -58,12 +58,16 @@ article .imageRow .imageColumn {
   padding: 5px;
 }
 
+article .imageRow .imageColumn img {
+    width: 100%;
+}
+
 /*Single image*/
 article .singleImageContainer {
   text-align: center;
 }
 
-article .singleImageContainer .singleImage {
+article .singleImageContainer .singleImage img {
     max-width: 70%;
     max-height: 50vh;
 }
