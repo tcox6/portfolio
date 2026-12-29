@@ -13,29 +13,23 @@
     border-right-style: solid;
 }
 
-.academicPerformanceHeading {
-    font-size: 54px;
-    text-align: center;
-    margin-top: 0px;
-    margin-bottom: 12px;
-}
-
 .semesterMarker {
     position: sticky;
     z-index: 2;
     top: 0;
+}
 
-    h2 {
-        margin: 0px;
-        background-color: #e0876a;
-        padding-left: 18px;
-        padding-right: 18px;
-        padding-top: 8px;
-        padding-bottom: 8px;
-        border-radius: 6px;
+.semesterMarker h2 {
+    margin: 0px;
+    background-color: #e0876a;
+    padding-left: 18px;
+    padding-right: 18px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    border-radius: 6px;
+    font-size: 24px;
 
-        width: fit-content;
-    }
+    width: fit-content;
 }
 
 .academicPerformanceItem {

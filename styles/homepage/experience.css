@@ -2,13 +2,6 @@
     height: 512px;
 }
 
-.experienceWrapper h2 {
-    text-align: center;
-    font-size: 54px;
-    margin-top: 0px;
-    margin-bottom: 12px;
-}
-
 .experienceContainer {
     flex: 0.7;
 }
