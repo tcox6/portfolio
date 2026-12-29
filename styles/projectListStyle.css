@@ -2,9 +2,7 @@
 i.e. stuff that is generated via client-side rendering.*/
 
 .project {
-    padding: 0x;
-    margin: 0px;
-    display: grid;
+    display: flex;
 }
 .project:nth-child(even  of div) {
     grid-template-columns: 30% 70%;
@@ -26,21 +24,23 @@ i.e. stuff that is generated via client-side rendering.*/
     border-top: 1px solid #e0876a;
 }
 .project .projectImage {
-    display: inline-block;
-    width: 80%;
-    height: 80%;
-    padding: 48px;
-    max-height: 512px;
-    max-width: 512px;
-    aspect-ratio: 1 / 1;
+    flex: 0.3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
 }
 
 /* .project .projectImage:hover {
     cursor: pointer;
 } */
+.project .projectImage .iframeWrapper {
+    width: 75%;
+    /*Don't use height as it depends on the contents of the project blurb
+    and therefore could be inconsistent.*/
+}
 .project .projectImage iframe {
-    /*Note that this is actually wrapped in a parent div with display: flex (done in JS).*/
-    width: 100%;
+    border: none;
     aspect-ratio: 1;
     border-radius: 16px;
     margin: 0px;
@@ -49,7 +49,7 @@ i.e. stuff that is generated via client-side rendering.*/
 
 .project .projectImage img {
     border-radius: 16px;
-    width: 100%;
+    width: 75%;
     margin: 0px;
 }
 
@@ -69,7 +69,7 @@ i.e. stuff that is generated via client-side rendering.*/
 }
 
 .project .projectBlurb {
-    width: calc(100% - 154px);
+    flex: 0.7;
     vertical-align: top;
     padding: 64px;
 }
@@ -77,6 +77,8 @@ i.e. stuff that is generated via client-side rendering.*/
 .project .projectBlurb p {
     font-size: 18px;
     line-height: 1.5;
+    text-align: justify;
+    text-justify: inter-word;
 }
 
 .project .projectBlurb .tagContainer {
@@ -102,6 +104,24 @@ i.e. stuff that is generated via client-side rendering.*/
 /* .project p {
     
 } */
+
+@media(max-width: 1600px) {
+    .project .projectImage {
+        flex: 0.5;
+    }
+
+    .project .projectImage img {
+        width: 100%;
+    }
+
+    .project .projectImage .iframeWrapper {
+        width: 100%;
+    }
+
+    .project .projectBlurb {
+        flex: 0.5;
+    }
+}
 
 @media(max-width: 1200px) {
     .allProjectsContainer hr {
