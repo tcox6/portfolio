@@ -76,9 +76,9 @@ The '+' combinator ensures that rules are applied only to the next .imageIconHov
     position: absolute;
     top: 32px;
     right: 32px;
-    font-size: 64px;
-    padding: 16px;
-    border-radius: 48px;
+    font-size: 32px;
+    padding: 8px;
+    border-radius: 24px;
     cursor: pointer;
     border: 3px solid white;
     color: white;

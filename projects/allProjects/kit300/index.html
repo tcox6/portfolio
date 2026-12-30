@@ -4,10 +4,17 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>UTAS Capstone Project - Tim's Portfolio</title>
+        <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
         <link rel="stylesheet" href="/styles/fonts.css">
 		<link rel="stylesheet" href="/styles/style.css">
 		<link rel="stylesheet" href="/styles/article.css">
-		<link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+        <link rel="stylesheet" href="/styles/enlargeImage.css">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+		<script src="/scripts/enlargeImage.js"></script>
+        <script src="/scripts/enlargeImageAuto.js" defer></script>
+
         <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script> <!--mathjax-->
 	</head>
 	<body>
@@ -26,7 +33,13 @@
                 <p>This page describes some aspects of the project that I worked on (and moreover, the parts that I found the most interesting). In general, I tried to focus on some of the more technical aspects of the project.</p>
 
                 <div class="singleImageContainer">
-                    <img src="./assets/env.jpg" alt="Screenshot of the environment in Isaac Lab." class="singleImage">
+                    <img 
+                        src="./assets/env.jpg" 
+                        alt="Screenshot of the environment in Isaac Lab." 
+                        class="singleImage targetEnlargeImage"
+                        lowres="./assets/env.jpg" 
+                        highres="./assets/env.jpg"
+                    >
                 </div>
 
                 <h2>Intelligent Reactive Navigation</h2>
@@ -40,7 +53,13 @@
                 <p>Obstacle boundaries were defined as a set of linear line segments in the XZ plane (i.e., ground plane), and collision prediction was implemented by calculating the intersection between any of these lines and a sensor ray representing the automaton's current position and heading. The sensor ray was implemented as a linear line in the XZ plane, and therefore collision prediction was computed as the intersection between two linear line segments. Further, because the automatons are not infinitesimally small points, and have acceleration restrictions, collision predictions were computed using a 'navigational boundary' offset from the obstacle's bounding lines by a small distance. For example, if an obstacle's bounding lines approximate a circle, then its navigational boundary would approximate a concentric circle centred on the original bounding lines. An example of this for a rectangular obstacle is shown below. In essence, the navigational boundary prevents the automatons from colliding with obstacles while attempting navigating around them.</p>
 
                 <div class="singleImageContainer">
-                    <img src="./assets/navBoundaries.jpg" alt="Diagram showing an obstacle's physical and navigational boundaries. " class="singleImage">
+                    <img 
+                        src="./assets/navBoundaries.jpg" 
+                        alt="Diagram showing an obstacle's physical and navigational boundaries." 
+                        class="singleImage targetEnlargeImage"
+                        lowres="./assets/navBoundaries.jpg" 
+                        highres="./assets/navBoundaries.jpg"
+                    >
                 </div>
 
                 <h3>Obstacle Navigation Algorithm</h3>
@@ -48,7 +67,13 @@
                 <p>For the obstacle navigation algorithm itself, I considered four distinct navigational algorithms: Boids rules, hard-coded behaviour, forcefields, and graph-based shortest-path navigation. I chose to pursue the latter option as it satisfied all of my navigational scenarios (shown in the figure below; scenario A, B, C, and D, respectively). In all cases, the automatons should attempt to navigate around the obstacle while retaining their current heading. The simplest case involves the automaton navigating around a small obstacle in open terrain, such as a tree stump, haybale, or boulder. The second involves the automaton navigating through an opening in a line of obstacles (e.g., an open gate within a fence). The third scenario requires that the automaton steer away from a row of obstacles when a gap either does not exist, or is too far from the automaton's position for it to be aware of the gap. The fourth scenario involves the automaton navigating through rows of obstacles (e.g., orchard rows).</p>
 
                 <div class="singleImageContainer">
-                    <img src="./assets/navScenarios.png" alt="Navigational scenarios for the environment's animal automatons. The automaton must be able to navigate in each of these scenarios: (a) obstacle-avoidance, (b) navigation through a gate, (c) navigation to avoid a fence (where an opening is not visible), and (d) through orchard rows. Note that the candidate obstacle-avoidance paths are examples only, and multiple paths may be valid. " class="singleImage">
+                    <img 
+                        src="./assets/navScenarios.png" 
+                        alt="Navigational scenarios for the environment's animal automatons. The automaton must be able to navigate in each of these scenarios: (a) obstacle-avoidance, (b) navigation through a gate, (c) navigation to avoid a fence (where an opening is not visible), and (d) through orchard rows. Note that the candidate obstacle-avoidance paths are examples only, and multiple paths may be valid. " 
+                        class="singleImage targetEnlargeImage"
+                        lowres="./assets/navScenarios.png" 
+                        highres="./assets/navScenarios.png"
+                    >
                 </div>
 
                 <p>Using graph-based navigation, upon predicting a collision with an obstacle, the automaton was programmed to follow a path determined by traditional graph-based shortest-path navigation. A visibility graph was constructed by generating a finite set of reference points close to the automaton's current position. In a visibility graph, edges exist between vertices if and only if a visible connection exists between them. In this case, a visible connection would exist between vertices if the path between them did not intersect with an obstacle's bounding or navigational lines. Once computed, let this graph be \(G\), with the vertex representing the automaton's starting position labelled \(V_0\).</p>
@@ -64,7 +89,13 @@
                 <p>An example of a navigational scenario solved using a visibility graph is shown below:</p>
 
                 <div class="singleImageContainer">
-                    <img src="./assets/navigationExample.png" alt="Example of using the graph-based navigational algorithm." class="singleImage">
+                    <img 
+                        src="./assets/navigationExample.png" 
+                        alt="Example of using the graph-based navigational algorithm." 
+                        class="singleImage targetEnlargeImage"
+                        lowres="./assets/navigationExample.jpg" 
+                        highres="./assets/navigationExample.jpg"
+                    >
                 </div>
 
                 <p>The shortest path through \(G\) was computed using Dijkstra's algorithm using the Euclidean distance between the positions represented by its vertices as edge lengths. Dijkstra's algorithm was chosen for its simple implementation (compared to other shortest path algorithms), since this expedited the implementation of a proof-of-concept obstacle navigation algorithm. Parameters for the graph's density and extent (i.e., span distance within the environment) were added to the configuration file.</p>
@@ -85,7 +116,13 @@
                 <p>The procedural terrain generation worked very well in isolation, but in our experience, Isaac Lab doesn't allow things to 'just work'. When we tried to integrate this feature into Isaac Lab, we encountered issues when cloning GPy objects (which Isaac Lab does automatically for attributes of <code>DirectRLEnvCfg</code> objects for the purposes of environment vectorization). GPy, the library we used for the GP implementation, automatically constructs a large computational graph to compute gradients, which exceeds Python's recursion limit when Isaac Lab attempts to clone its objects, and we needed to store a copy of the GPy model as an attribute of the <code>DirectRLEnvCfg</code> instance for the purposes of the <code>get_z</code> function. Ultimately, we fixed this error by implementing a function to destroy the GP object before cloning, as well as a second function to recreate and recondition the GP after cloning. A simpler solution may have been to increase Python's recursion limit to a more reasonable amount, though this would have required an additional step in the installation process (which was already somewhat involved).</p>
 
                 <div class="singleImageContainer">
-                    <img src="./assets/proceduralTerrain.jpg" alt="Picture of example procedural terrain" class="singleImage">
+                    <img 
+                        src="./assets/proceduralTerrain.jpg" 
+                        alt="Picture of example procedural terrain" 
+                        class="singleImage targetEnlargeImage"
+                        lowres="./assets/proceduralTerrain.jpg" 
+                        highres="./assets/proceduralTerrain.jpg"
+                    >
                 </div>
 
                 <h2>Derivative Technology: pycast</h2>
@@ -97,13 +134,25 @@
                 <p>I plan to release pycast as an open-source package sometime in the future - watch <a href="/projects/allProjects/pycast/">this space</a>.</p>
 
                 <div class="singleImageContainer">
-                    <img class="singleImage" src="./assets/pycast.png" alt="Project Poster">
+                    <img 
+                        class="singleImage targetEnlargeImage" 
+                        src="./assets/pycast.png" 
+                        alt="Project Poster"
+                        lowres="./assets/pycast.png" 
+                        highres="./assets/pycast.png"
+                        >
                 </div>
 
                 <h2>Poster</h2>
                 <p>I also designed the poster for our project:</p>
                 <div class="singleImageContainer">
-                    <img class="singleImageTall" src="/kit300expo/poster.jpg" alt="Project Poster">
+                    <img 
+                        class="singleImageTall targetEnlargeImage" 
+                        src="/kit300expo/poster.jpg" 
+                        alt="Project Poster"
+                        lowres="/kit300expo/poster.jpg" 
+                        highres="/kit300expo/poster.jpg"
+                    >
                 </div>
             </article>
         </div>

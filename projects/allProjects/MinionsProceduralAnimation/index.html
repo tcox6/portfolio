@@ -4,10 +4,18 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Procedural Minions Animation - Tim's Portfolio</title>
+		<link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
 		<link rel="stylesheet" href="/styles/fonts.css">
 		<link rel="stylesheet" href="/styles/style.css">
 		<link rel="stylesheet" href="/styles/article.css">
-		<link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+		<link rel="stylesheet" href="/styles/article.css">
+        <link rel="stylesheet" href="/styles/enlargeImage.css">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+		<script src="/scripts/enlargeImage.js"></script>
+        <script src="/scripts/enlargeImageAuto.js" defer></script>
+
 		<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script> <!--mathjax-->
 	</head>
 	<body>
@@ -41,7 +49,13 @@
 				<p>This parameterised procedurally-generated key was produced for another KIT307 assignment. There was a little more to the assignment, however this was my favourite part due to the sheer challenge and complexity. We were given a picture of a key (referred to as the 'Ye Olde Key'), and instructed to write code to procedurally generate a mesh matching this picture, with adjustable parameters for physical attributes. This was perhaps my favourite assignment from my degree.</p>
 				<p>I would like to note that I did not use LLMs for this assignment (they were allowed, but I opted to problem-solve everything myself). There's nothing more satisfying then persevering through a challenge!</p>
 				<div class="singleImageContainer">
-					<img class="singleImage" src="./assets/key.jpg" alt="Ye Olde Key - Procedurally Generated.">
+					<img 
+						class="singleImage targetEnlargeImage" 
+						src="./assets/key.jpg" 
+						alt="Ye Olde Key - Procedurally Generated."
+						lowres="./assets/key.jpg" 
+                        highres="./assets/key.jpg"
+					>
 				</div>
 				<hr>
 				<p class="footnote">My final grade in KIT307 was a perfect 100.</p>

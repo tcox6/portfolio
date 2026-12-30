@@ -4,12 +4,19 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Chess - Tim's Portfolio</title>
+        <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
         <link rel="stylesheet" href="/styles/fonts.css">
         <link rel="stylesheet" href="/styles/style.css">
         <link rel="stylesheet" href="/styles/article.css">
         <link rel="stylesheet" href="/styles/slideshowStyles.css">
+        <link rel="stylesheet" href="/styles/enlargeImage.css">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+        
         <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script> <!--mathjax-->
-        <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+
+        <script src="/scripts/enlargeImage.js"></script>
+        <script src="/scripts/enlargeImageAuto.js" defer></script>
     </head>
     <body>
         <!--LOAD HEADER-->
@@ -48,7 +55,13 @@
                 <p>Excluding move validation, pseudocode for this algorithm is shown below (where \((x_0,y_0)\) refers to the piece's initial position on the board). The algorithm works for all pieces except for pawns, which were handled separately due to heterogeneous behaviours. (The algorithm even works for knights, where \(\mathbf{\Theta}=\{(2,1),(2,-1),(-2,1),...\}\), and \(L=1\); movement vectors map directly to the allowable moves.)</p>
 
                 <div class="singleImageContainer" style="text-align: center;">
-                    <img class="singleImage" src="./assets/pseudocode.jpg" alt="Pseudocode for my chess move-generation algorithm.">
+                    <img 
+                        class="singleImage targetEnlargeImage" 
+                        src="./assets/pseudocode.jpg" 
+                        alt="Pseudocode for my chess move-generation algorithm." 
+                        lowres="./assets/pseudocode.jpg" 
+                        highres="./assets/pseudocode.jpg"
+                    >
                 </div>
                 <h2>MiniMax Algorithm</h2>
 
@@ -61,7 +74,7 @@
                 <p>Consider the following noughts and crosses example. The bot has next go and is playing as \(X\), and the opposition is \(O\). Scores are as follows: 0 if no result, -1 if the opposition wins, and 1 if the bot wins. More complicated heuristics are needed for games where a complete game tree cannot be enumerated (as is the case in chess).</p>
 
                 <div class="slideshowContainer">
-                    <img src="./assets/minimaxDemo/Slide1.JPG" alt="" id="minimaxImage" class="slideshowImage">
+                    <img src="./assets/minimaxDemo/Slide1.png" alt="" id="minimaxImage" class="slideshowImage">
                     <p class="slideshowDescription" id="minimaxDescription">NULL</p>
                     <div class="slideshowControls" id="slideshowControls">
                         <div class="slideshowControlBack" id="minimaxBack">
@@ -119,7 +132,7 @@
                 <p>I added alpha-beta pruning to reduce the algorithm's search space (because otherwise it is incredibly slow and inefficient). Alpha-beta pruning prunes branches of the game tree that will never be eventuate if both players are playing optimally. Consider the example below. Note that the example is illustrative only, and its steps are not representative of how the algorithm would be implemented in practice.</p>
 
                 <div class="slideshowContainer">
-                    <img src="./assets/minimaxDemo/Slide1.JPG" alt="" id="alphabetaImage" class="slideshowImage">
+                    <img src="./assets/minimaxDemo/Slide1.png" alt="" id="alphabetaImage" class="slideshowImage">
                     <p class="slideshowDescription" id="alphabetaDescription">NULL</p>
                     <div class="slideshowControls" id="slideshowControls">
                         <div class="slideshowControlBack" id="alphabetaBack">

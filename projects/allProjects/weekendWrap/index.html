@@ -4,10 +4,16 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Automated Graphical Cricket Summaries - Tim's Portfolio</title>
+        <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
         <link rel="stylesheet" href="/styles/fonts.css">
         <link rel="stylesheet" href="/styles/style.css">
         <link rel="stylesheet" href="/styles/article.css">
-        <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+        <link rel="stylesheet" href="/styles/enlargeImage.css">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+		<script src="/scripts/enlargeImage.js"></script>
+        <script src="/scripts/enlargeImageAuto.js" defer></script>
     </head>
     <body>
         <!--LOAD HEADER-->
@@ -44,13 +50,31 @@
                 <p>Example 'wraps':</p>
                 <div class="imageRow">
                     <div class="imageColumn">
-                        <img src="./assets/example1.jpg" alt="Example 'wrap'." style="width:100%">
+                        <img 
+                            src="./assets/example1.jpg" 
+                            alt="Example 'wrap'." 
+                            class="targetEnlargeImage"
+                            lowres="./assets/example1.jpg" 
+                            highres="./assets/example1.jpg"
+                        >
                     </div>
                     <div class="imageColumn">
-                        <img src="./assets/example2.jpg" alt="Example 'wrap'." style="width:100%">
+                        <img 
+                            src="./assets/example2.jpg" 
+                            alt="Example 'wrap'." 
+                            class="targetEnlargeImage"
+                            lowres="./assets/example2.jpg" 
+                            highres="./assets/example2.jpg"
+                        >
                     </div>
                     <div class="imageColumn">
-                        <img src="./assets/example3.jpg" alt="Example 'wrap'." style="width:100%">
+                        <img 
+                            src="./assets/example3.jpg" 
+                            alt="Example 'wrap'." 
+                            class="targetEnlargeImage"
+                            lowres="./assets/example3.jpg" 
+                            highres="./assets/example3.jpg"
+                        >
                     </div>
                 </div>
                 <hr>

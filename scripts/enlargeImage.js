@@ -21,6 +21,9 @@ function enlargeImage(imgDOM) {
     imgDOM.classList.forEach(c => {
         iconContainer.classList.add(c);
     });
+    // Also retain alt text
+    let alt = imgDOM.getAttribute("alt");
+    imageIcon.setAttribute("alt", alt);
     imgDOM.replaceWith(iconContainer);
 
     // Create the fullsize image and background (initially hidden)
@@ -32,6 +35,7 @@ function enlargeImage(imgDOM) {
     const fullsizeImage = document.createElement("img");
     fullsizeImage.classList.add("fullsizeImage");
     fullsizeImage.src = imgDOM.getAttribute("highres");
+    fullsizeImage.setAttribute("alt", alt);
     fullsizeImageContainer.appendChild(fullsizeImage);
 
     // -> Exit button
