@@ -1,21 +1,22 @@
 {
     "Projects": [
         {
-            "Title": "Questacon Puzzle Solver",
+            "Title": "Mini Projects",
             "Blurb": [
-                "Solves the Questacon hex puzzle (i.e., 'snakes') using heuristic-based brute-force search. The aim of the solver was to show that there are no solutions for some of Questacon's starting setups (due to missing pieces)."
+                "A collection of small projects I've worked on over the years...",
+                "Includes a solver for a Questaconn puzzle, a bespoke TODO app, a 3D printed lumbar support system, a custom procedural rendering for my LinkedIn banner, Leetcode solutions, and more."
             ],
-            "ThumbnailType": "Video",
-            "ThumbnailLink": "https://customer-ain7slg8si2sx3xd.cloudflarestream.com/d428ba578319f8ab95ed03dbda2b0c39/iframe?poster=https%3A%2F%2Fcustomer-ain7slg8si2sx3xd.cloudflarestream.com%2Fd428ba578319f8ab95ed03dbda2b0c39%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false&muted=true&letterboxColor=transparent&loop=true&autoplay=true",
-            "Link":"/projects/allProjects/hexPuzzle",
+            "ThumbnailType": "Static Image",
+            "ThumbnailLink": "/projects/allProjects/miniProjects/assets/thumbnail.jpg",
+            "Link":"/projects/allProjects/miniProjects",
             "Featured": false,
             "Hidden": false,
-            "Tags": ["Python", "Algorithms"],
+            "Tags": [],
             "Year": "2026"
         },
 
         {
-            "Title": "pycast",
+            "Title": "Tank Trouble RL",
             "Blurb": [
                 "TODO"
             ],
@@ -24,7 +25,49 @@
             "Link":"TODO",
             "Featured": false,
             "Hidden": true,
-            "Tags": [],
+            "Tags": ["RL", "Python"],
+            "Year": "2026"
+        },
+
+        {
+            "Title": "TextMelt Effect - JavaScript Melting Animation",
+            "Blurb": [
+                "TODO"
+            ],
+            "ThumbnailType": "Static Image",
+            "ThumbnailLink": "/projects/allProjects/textMelt/assets/textMeltThumbnailCompressed.jpg",
+            "Link":"/projects/allProjects/textMelt/",
+            "Featured": false,
+            "Hidden": false,
+            "Tags": ["Gaussian Processes", "JavaScript"],
+            "Year": "2026"
+        },
+
+        {
+            "Title": "University Timetabling Optimisation",
+            "Blurb": [
+                "TODO"
+            ],
+            "ThumbnailType": "Static Image",
+            "ThumbnailLink": "/projects/allProjects/timetableOptimisation/assets/thumbnail.jpg",
+            "Link":"/projects/allProjects/timetableOptimisation/",
+            "Featured": false,
+            "Hidden": false,
+            "Tags": ["MATLAB", "Genetic Algorithms"],
+            "Year": "2026"
+        },
+
+        {
+            "Title": "pycast",
+            "Blurb": [
+                "pycast is an efficient raycasting engine written in Cython. It supports parallelised computations of intersections between linear line segments and rays, suitable for 2D games or RL environments."
+            ],
+            "ThumbnailType": "Video",
+            "ThumbnailLink": "https://customer-ain7slg8si2sx3xd.cloudflarestream.com/a0933f3000b6c8402f162c63edbed291/iframe?poster=https%3A%2F%2Fcustomer-ain7slg8si2sx3xd.cloudflarestream.com%2Fa0933f3000b6c8402f162c63edbed291%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false&muted=true&letterboxColor=transparent&loop=true&autoplay=true",
+            "Link":"/projects/allProjects/pycast/",
+            "Featured": false,
+            "Hidden": false,
+            "Tags": ["Python", "Cython"],
             "Year": "2026"
         },
 
@@ -146,7 +189,7 @@
         {
             "Title": "createt Designs",
             "Blurb": [
-                "3D printing has been a hobby of mine for the past few years. I publish my designs under the online alter ego 'createt', and have amassed over 150,000 views, over 10,000 downloads, and thousands of 'likes'. I specialise in making unique novelty items, especially those with mechanical components."
+                "3D printing has been a hobby of mine for the past few years. I publish my designs under the online alter ego 'createt', and have amassed hundreds of thousands of views, over 30,000 downloads, and thousands of 'likes'. I specialise in making unique novelty items, especially those with mechanical components."
             ],
             "ThumbnailType": "Video",
             "ThumbnailLink": "https://customer-ain7slg8si2sx3xd.cloudflarestream.com/65d74d7326ef6b473477056acccba31b/iframe?loop=true&autoplay=true&poster=https%3A%2F%2Fcustomer-ain7slg8si2sx3xd.cloudflarestream.com%2F65d74d7326ef6b473477056acccba31b%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600&controls=false&muted=true&letterboxColor=transparent",
@@ -205,20 +248,6 @@
                 "TODO"
             ],
             "ThumbnailType": "Static Image",
-            "ThumbnailLink": "TODO",
-            "Link":"TODO",
-            "Featured": false,
-            "Hidden": true,
-            "Tags": [],
-            "Year": "2026"
-        },
-
-        {
-            "Title": "Tank Trouble RL",
-            "Blurb": [
-                "TODO"
-            ],
-            "ThumbnailType": "Video",
             "ThumbnailLink": "TODO",
             "Link":"TODO",
             "Featured": false,
