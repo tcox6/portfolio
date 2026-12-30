@@ -61,6 +61,14 @@ function enlargeImage(imgDOM) {
     exitButton.addEventListener("click", (e) => {
         fullsizeImageContainer.style.display = "none";
     });
+    fullsizeImageContainer.addEventListener("click", (e) => {
+        fullsizeImageContainer.style.display = "none";
+    });
+    // Need to prevent clicks on full size image from being propagated to background
+    // and triggering full size exit
+    fullsizeImage.addEventListener("click", (e) => {
+        e.stopPropagation();
+    })
 }
 
 function applyToAllQualified() {
