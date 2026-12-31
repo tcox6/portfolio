@@ -27,59 +27,23 @@
                 <h1>Mini projects</h1>
                 <p>A collection of small projects I've worked on over the years...</p>
 
-                <h2>Procedural Christmas Tree Mesh</h2>
-                <p>I stumbled across a Christmas tree design online that someone had made with AI (pictured below, tagged 'original'). I do some <a href="/projects/allProjects/createt/">CAD modelling as a hobby</a>, and I thought that it'd be fun to try to mimic the design.</p>
-
-                <p>The trickiest part was the organic curves, which I don't know how to do in my preferred CAD software, Fusion 360. Therefore, I decided to generate these curves procedurally using the techniques taught in <a href="/projects/allProjects/MinionsProceduralAnimation/">KIT307</a>...and it came out great (sort of)! I wrote a parameterised script to generate and export a mesh of each section, and then joined them together in Fusion.</p>
-
-                <p>As it turned out, the wavy curves weren't too difficult. The cone-shaped curves on the side are another story though. I modelled these with quadratics, and was able to easily deduce a parameterised system of linear equations to solve for the coefficients. I initially attempted manual Gauss-Jordan reduction on the system, which wasn't a problem until I played with the intersection points to get a nice organic curve, which made everything quite complicated. I've included a screenshot of the parameterised solution to the coefficients (very much done by a computer, not me) - it's probably one of the longest equations I've ever used.</p>
-
-                <div class="singleImageContainer">
-                    <img 
-                        class="singleImage targetEnlargeImage" 
-                        src="./assets/painfulMath2.webp" 
-                        alt="Solution to parameterised equations forming the shape of the tree's curves." 
-                        lowres="./assets/painfulMath2.webp" 
-                        highres="./assets/painfulMath2.webp"
-                    >
-                </div>
-                <div class="imageRow">
-                    <div class="imageColumn">
-                        <img 
-                            class="targetEnlargeImage" 
-                            src="./assets/originalChristmasTree.webp" 
-                            alt="Original model that I tried to mimic." 
-                            lowres="./assets/originalChristmasTree.webp" 
-                            highres="./assets/originalChristmasTree.webp"
-                        >
-                    </div>
-                    <div class="imageColumn">
-                        <img 
-                            class="targetEnlargeImage" 
-                            src="./assets/myAttempt.webp" 
-                            alt="My attempt at the tree with curvy parts generated procedurally." 
-                            lowres="./assets/myAttempt.webp" 
-                            highres="./assets/myAttempt.webp"
-                        >
-                    </div>
-                    <div class="imageColumn">
-                        <img 
-                            class="targetEnlargeImage" 
-                            src="./assets/myAttemptPrinted.webp" 
-                            alt="3D printed tree." 
-                            lowres="./assets/myAttemptPrinted.webp" 
-                            highres="./assets/myAttemptPrinted.webp"
-                        >
-                    </div>
-                </div>
-
-                <p>I have published the model <a href="https://www.crealitycloud.com/model-detail/christmas-tree-secret-stasher-curvy-edition?profileId=694c049c25219f927b646394">here</a>.</p>
+                <h2>Contents</h2>
+                <ol>
+                    <li><a href="#todoApp">Custom TODO App</a></li>
+                    <li><a href="#proceduralChristmasTree">Procedural Christmas Tree</a></li>
+                    <li><a href="#qustacon">Quastacon Puzzle Solver</a></li>
+                    <li><a href="#linkedinBanner">LinkedIn Banner</a></li>
+                    <li><a href="#lumbar">Bespoke Lumbar Support System</a></li>
+                    <li><a href="#leetcode">Leetcode</a></li>
+                    <li><a href="#aoc">Advent of Code</a></li>
+                    <li><a href="#openSource">Open Source Contributions</a></li>
+                </ol>
 
                 <hr>
-                <h2>Custom TODO App</h2>
+                <h2 id="todoApp">Custom TODO App</h2>
                 <div class="singleImageContainer">
                     <img 
-                        class="singleImage targetEnlargeImage" 
+                        class="singleImageWide targetEnlargeImage" 
                         src="./assets/todoApp.jpg" 
                         alt="Screenshot of my TODO App." 
                         lowres="./assets/todoApp.jpg" 
@@ -112,10 +76,78 @@
 
                 <p>Ultimately, the app proved to be very useful and light years better than the previous software I was using.</p>
 
-                <p>You can try-out the app at the following link: <a href="./TODOApp/">TODOApp</a>. All data is stored locally in your browser.</p>
+                <p>You can try-out the app at the following link: <a href="./TODOApp/TODO-App/">TODOApp</a>. All data is stored locally in your browser.</p>
 
                 <hr>
-                <h2>Questacon Hex Puzzle Solver</h2>
+                <h2 id="proceduralChristmasTree">Procedural Christmas Tree Mesh</h2>
+                <div class="singleImageContainer">
+                    <img 
+                        class="singleImageWide targetEnlargeImage" 
+                        src="./assets/proceduralChristmasTreeBanner.jpg" 
+                        alt="Meaningless banner for the section." 
+                        lowres="./assets/proceduralChristmasTreeBanner.jpg" 
+                        highres="./assets/proceduralChristmasTreeBanner.jpg"
+                    >
+                </div>
+                <p>I stumbled across a Christmas tree design online that someone had made with AI (pictured below, tagged 'original'). I do some <a href="/projects/allProjects/createt/">CAD modelling as a hobby</a>, and I thought that it'd be fun to try to mimic the design.</p>
+
+                <div class="singleImageContainer">
+					<img
+						class="singleImageSmall targetEnlargeImage" 
+						src="./assets/originalChristmasTree.webp" 
+						alt="Example starting state and solution."
+						lowres="./assets/originalChristmasTree.webp" 
+                        highres="./assets/originalChristmasTree.webp"
+					>
+				</div>
+
+                <p>The trickiest part was the organic curves, which I don't know how to do in my preferred CAD software, Fusion 360. Therefore, I decided to generate these curves procedurally using the techniques taught in <a href="/projects/allProjects/MinionsProceduralAnimation/">KIT307</a>...and it came out great (sort of)! I wrote a parameterised script to generate and export a mesh of each section, and then joined them together in Fusion.</p>
+
+                <p>As it turned out, the wavy curves weren't too difficult. The cone-shaped curves on the side are another story though. I modelled these with quadratics, and was able to easily deduce a parameterised system of linear equations to solve for the coefficients. I initially attempted manual Gauss-Jordan reduction on the system, which wasn't a problem until I played with the intersection points to get a nice organic curve, which made everything quite complicated. I've included a screenshot of the parameterised solution to the coefficients (very much done by a computer, not me) - it's probably one of the longest equations I've ever used.</p>
+
+                <div class="singleImageContainer">
+                    <img 
+                        class="singleImage targetEnlargeImage" 
+                        src="./assets/painfulMath2.webp" 
+                        alt="Solution to parameterised equations forming the shape of the tree's curves." 
+                        lowres="./assets/painfulMath2.webp" 
+                        highres="./assets/painfulMath2.webp"
+                    >
+                </div>
+                <div class="imageRow">
+                    <div class="imageColumnHalf">
+                        <img 
+                            class="targetEnlargeImage" 
+                            src="./assets/proceduralChristmasTree3-4.png" 
+                            alt="Render of the Christmas tree." 
+                            lowres="./assets/proceduralChristmasTree3-4.png" 
+                            highres="./assets/proceduralChristmasTree3-4.png"
+                        >
+                    </div>
+                    <div class="imageColumnHalf">
+                        <img 
+                            class="targetEnlargeImage" 
+                            src="./assets/myAttemptPrinted.webp" 
+                            alt="My attempt at the tree with curvy parts generated procedurally." 
+                            lowres="./assets/myAttemptPrinted.webp" 
+                            highres="./assets/myAttemptPrinted.webp"
+                        >
+                    </div>
+                </div>
+
+                <p>I have published the model <a href="https://www.crealitycloud.com/model-detail/christmas-tree-secret-stasher-curvy-edition?profileId=694c049c25219f927b646394">here</a>.</p>
+
+                <hr>
+                <h2 id="qustacon">Questacon Hex Puzzle Solver</h2>
+                <div class="singleImageContainer">
+                    <img 
+                        class="singleImageWide targetEnlargeImage" 
+                        src="./assets/questaconBanner.jpg" 
+                        alt="Meaningless banner for the section." 
+                        lowres="./assets/questaconBanner.jpg" 
+                        highres="./assets/questaconBanner.jpg"
+                    >
+                </div>
                 <h3>Background</h3>
 				<p>The <a href="https://www.questacon.edu.au/">Questacon</a> hex puzzle consists of a hexagonal grid with playing pieces of six different colours. Given a starting state consisting of pairs of homogeneous (i.e., same colour) playing pieces, the player must add additional pieces to the grid such that if the set of all playing pieces were partitioned into colour-homogeneous subsets, then each subset would form a fully-connected network. A simple example is shown below:</p>
 
@@ -128,7 +160,6 @@
                         highres="/projects/allProjects/hexPuzzle/assets/example.jpg"
 					>
 				</div>
-                <br>
 
 				<p>The aim of the solver was to show that there are no solutions for some of Questacon's starting setups (due to missing pieces). I submitted my findings to Questacon, who acknowledge the mistake (probably not their fault; the exhibition was in a public library after all), and sent new pieces to the exhibition.</p>
 
@@ -152,17 +183,17 @@
 				<p>(By my own admission, the source code for this project isn't very good [very much hacked together], and therefore probably isn't representative of the quality of code that I'd usually write.)</p>
 
                 <hr>
-                <h2>LinkedIn Banner</h2>
+                <h2 id="linkedinBanner">LinkedIn Banner</h2>
                 <div class="singleImageContainer">
 					<img
-						class="singleImage targetEnlargeImage" 
+						class="singleImageWide targetEnlargeImage" 
 						src="./assets/linkedinBanner.png" 
 						alt="My LinkedIn banner."
 						lowres="./assets/linkedinBanner.png" 
                         highres="./assets/linkedinBanner.png"
 					>
 				</div>
-                <br>
+
                 <p>The background for my <a href="http://127.0.0.1:5500/assets/linkedinLogo.png">LinkedIn</a> banner was generated procedurally using a <a href="/projects/allProjects/meshRenderer/">custom rendering engine</a>, written in Python. The program creates a randomly populated grid of squares as a mesh, which is then deformed using the Gaussian process terrain generation technique that I developed for my <a href="/projects/allProjects/kit300/">capstone project</a>. Finally, the deformed mesh is passed to a rendering engine which produces the bitmap image that is used as the background for the banner.</p>
 
                 <p>The algorithm that I developed for creating a square with rounded corners as a mesh works as follows:</p>
@@ -173,17 +204,17 @@
                 </ol>
 
                 <hr>
-                <h2>3D Printed Lumbar Support System</h2>
+                <h2 id="lumbar">3D Printed Lumbar Support System</h2>
                 <div class="singleImageContainer">
 					<img
-						class="singleImage targetEnlargeImage" 
-						src="./assets/LumbarSupport.webp" 
+						class="singleImageWide targetEnlargeImage" 
+						src="./assets/LumbarSupport.jpg" 
 						alt="Lumbar support system."
-						lowres="./assets/LumbarSupport.webp" 
-                        highres="./assets/LumbarSupport.webp"
+						lowres="./assets/LumbarSupport.jpg" 
+                        highres="./assets/LumbarSupport.jpg"
 					>
 				</div>
-                <br>
+                
                 <p>My desk chair lacks proper lumbar support, a deficiency I've lamented for years. With ample time on my hands in the 2026 break, I decided to design a 3D printed spring-loaded lumbar support system. The challenge was that my chair is decidedly...<i>organic</i>, and doesn't have appear to have a single easily measurable contour, making the attachment of custom add-ons somewhat difficult. Ultimately, this was the project's undoing - no matter what I tried, the attachment always fell.</p>
 
                 <p>My final (unsuccessful) design had the support system attach to a support beam at the base of the chair. However, this beam was curved in three dimensions, making the design of an attachment very difficult. To complicate matters, I did not want to damage the chair, which ruled-out using bolts. I eventually settled on a clamp-like design, however without being able to exert a clamping force directly on the beam, it would easily slide off. (Note that the pictured system is not quite the final version; the final version had prongs to grip the front-end of the beam, though these proved likewise ineffective.)</p>
@@ -191,11 +222,29 @@
                 <p>The lumbar support system itself was quite simple: a spring-loaded cantilever designed to push into the mesh backing of the chair. I had intended to attach a proper lumbar contact cushion to this cantilever, but the design never progressed this far.</p>
 
                 <hr>
-                <h2>LeetCode</h2>
+                <h2 id="leetcode">LeetCode</h2>
+                <div class="singleImageContainer">
+                    <img 
+                        class="singleImageWide targetEnlargeImage" 
+                        src="./assets/leetcodeBanner.jpg" 
+                        alt="Meaningless banner for the section." 
+                        lowres="./assets/leetcodeBanner.jpg" 
+                        highres="./assets/leetcodeBanner.jpg"
+                    >
+                </div>
                 <p>I am currently working on compiling all of my LeetCode solutions into a repository. Until then, here is a link to my LeetCode profile: <a href="https://leetcode.com/u/Tim22-e/">https://leetcode.com/u/Tim22-e/</a>.</p>
 
                 <hr>
-                <h2>Advent of Code 2026</h2>
+                <h2 id="aoc">Advent of Code 2026</h2>
+                <div class="singleImageContainer">
+                    <img 
+                        class="singleImageWide targetEnlargeImage" 
+                        src="./assets/aocBanner.jpg" 
+                        alt="Meaningless banner for the section." 
+                        lowres="./assets/aocBanner.jpg" 
+                        highres="./assets/aocBanner.jpg"
+                    >
+                </div>
                 <p>As of writing, I still haven't finished Advent of Code 2026 (at the time, I was too busy revamping this Portfolio). However, I would like to share a couple of my solutions nonetheless.</p>
 
                 <p>My Advent of Code 2026 GitHub repository: <a href="https://github.com/tcox6/adventOfCode2026">https://github.com/tcox6/adventOfCode2026</a>.</p>
@@ -261,7 +310,16 @@
                 <p><strong>Code:</strong> <a href="https://github.com/tcox6/adventOfCode2026/blob/main/day6.py">https://github.com/tcox6/adventOfCode2026/blob/main/day6.py</a></p>
 
                 <hr>
-                <h2>Open Source Contributions</h2>
+                <h2 id="openSource">Open Source Contributions</h2>
+                <div class="singleImageContainer">
+                    <img 
+                        class="singleImageWide targetEnlargeImage" 
+                        src="./assets/opensourceBanner.jpg" 
+                        alt="Meaningless banner for the section." 
+                        lowres="./assets/opensourceBanner.jpg" 
+                        highres="./assets/opensourceBanner.jpg"
+                    >
+                </div>
                 <p>My open source contributions are listed below. This list will (hopefully) be updated periodically.</p>
 
                 <h3>Loshu.js</h3>

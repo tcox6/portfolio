@@ -58,6 +58,11 @@ article .imageRow .imageColumn {
   padding: 5px;
 }
 
+article .imageRow .imageColumnHalf {
+  flex: 33.33%;  /*Take-up half of the space.*/
+  padding: 5px;
+}
+
 article .imageRow .imageColumn {
     width: 100%;
 }
@@ -67,6 +72,7 @@ article .singleImageContainer {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-bottom: 12px;
 }
 
 article .singleImageContainer .singleImage {
@@ -74,14 +80,38 @@ article .singleImageContainer .singleImage {
     max-height: 50vh;
 }
 /*Tall images should take-up more of the screen.*/
-article .singleImageContainer .singleImageTall {
+article .singleImageContainer .singleImageWide {
     width: 100%;
+}
+article .singleImageContainer .singleImageSmall {
+    width: 50%;
+}
+
+
+article .warning {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background-color: #DB6156;
+    color: white;
+}
+
+article .warning i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    margin-right: 12px;
+}
+
+article .warning p {
+    margin: 0px;
 }
 
 img {
     max-width: 100%;
     max-height: 100%;
-    border-radius: 12px;
+    border-radius: 8px;
     /*Without display: block, parent div is slightly taller than image.*/
     display: block;
 }
