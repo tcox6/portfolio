@@ -1,0 +1,3 @@
+[submodule "projects/allProjects/miniProjects/TODOApp/TODO-App"]
+	path = projects/allProjects/miniProjects/TODOApp/TODO-App
+	url = https://github.com/tcox6/TODO-App.git
