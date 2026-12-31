@@ -31,17 +31,30 @@ function enlargeImage(imgDOM) {
     fullsizeImageContainer.classList.add("fullsizeImageContainer");
     fullsizeImageContainer.style.display = "none";
 
+    // Create a container for the image and caption
+    const imageAndCaption = document.createElement("div");
+    imageAndCaption.classList.add("imageAndCaption");
+
     // -> Image
     const fullsizeImage = document.createElement("img");
     fullsizeImage.classList.add("fullsizeImage");
     fullsizeImage.src = imgDOM.getAttribute("highres");
     fullsizeImage.setAttribute("alt", alt);
-    fullsizeImageContainer.appendChild(fullsizeImage);
+    // Ensure load visible images before full size alternatives
+    fullsizeImage.setAttribute("fetchpriority", "low"); 
+    imageAndCaption.appendChild(fullsizeImage);
+
+    // -> Caption
+    const caption = document.createElement("p");
+    caption.innerHTML = alt;
+    imageAndCaption.appendChild(caption);
 
     // -> Exit button
     const exitButton = document.createElement("i");
     exitButton.className = "fa-solid fa-xmark fullsizeImageExit";  // Requires awesomefonts
     fullsizeImageContainer.appendChild(exitButton);
+
+    fullsizeImageContainer.appendChild(imageAndCaption);
     document.body.appendChild(fullsizeImageContainer);
 
     // Event listeners to enter fullscreen

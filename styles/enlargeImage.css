@@ -66,10 +66,22 @@ The '+' combinator ensures that rules are applied only to the next .imageIconHov
     background-color: rgba(34, 34, 34, 0.9);
 }
 
-.fullsizeImageContainer img {
+.fullsizeImageContainer .imageAndCaption {
     z-index: inherit;
-    max-height: 80%;
-    max-width: 80%;
+    width: fit-content;
+    height: fit-content;
+}
+
+.fullsizeImageContainer .imageAndCaption img {
+    z-index: inherit;
+    max-width: 80vh;
+    max-height: 80vh;
+}
+
+.fullsizeImageContainer .imageAndCaption p {
+    z-index: inherit;
+    color: white;
+    font-size: 24px;
 }
 
 .fullsizeImageContainer .fullsizeImageExit {
