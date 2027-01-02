@@ -47,14 +47,15 @@
         {
             "Title": "University Timetabling Optimisation",
             "Blurb": [
-                "TODO"
+                "An exploration of genetic algorithms for timetabling optimisation. Experimented with binary and integer encodings, mutation functions, and GA variants. Applied the algorithm to a large real-world dataset.",
+                "System implemented in MATLAB using the Parallel Computing Toolbox, and a GUI developed using the MATLAB app designer toolbox paired with a custom web app."
             ],
             "ThumbnailType": "Static Image",
             "ThumbnailLink": "/projects/allProjects/timetableOptimisation/assets/thumbnail.jpg",
             "Link":"/projects/allProjects/timetableOptimisation/",
             "Featured": false,
             "Hidden": false,
-            "Tags": ["MATLAB", "Genetic Algorithms"],
+            "Tags": ["MATLAB", "Genetic Algorithms", "GUIs"],
             "Year": "2026"
         },
 
