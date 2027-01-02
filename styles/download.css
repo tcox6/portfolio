@@ -1,0 +1,23 @@
+.downloadContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 30px;
+    width: fit-content;
+
+    cursor: pointer;
+
+    background-color: #e0876a;
+    color: white;
+
+    font-size: 24px;
+}
+
+.downloadContainer:hover {
+    background-color: #ef6a3e;
+}
+
+.downloadContainerCentre {
+    display: flex;
+}

@@ -1,0 +1,25 @@
+/*Global styles across the site.*/
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family:ProximaNova, Arial;
+}
+
+html {
+    background-color: #e0876a;
+}
+
+#gameOfLifeCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: -2;
+}
+
+a {
+    color: #e0876a;
+}

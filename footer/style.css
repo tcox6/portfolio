@@ -23,6 +23,24 @@ footer hr {
     width: 60%;
 }
 
+.footerSocialsContainer {
+    display: flex;
+    justify-content: center;
+}
+
+.footerSocials {
+    width: fit-content;
+    padding-left: 32px;
+    padding-right: 32px;
+    img {
+        height: 32px;
+    }
+}
+
+/* .footerSocials:not(:first-child) {
+    border-left: 2px solid white;
+} */
+
 @media(max-width: 1200px) {
     .footerContents {
         width: 100%;

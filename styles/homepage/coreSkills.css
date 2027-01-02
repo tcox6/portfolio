@@ -1,0 +1,15 @@
+#skillsContainer {
+    display: grid;
+    grid-template-columns: auto auto auto;
+}
+
+#skillsContainer p {
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 0px;
+}
+
+/*Ensure that there is a gap between bottom row and bottom of container.*/
+#skillsContainer p:last-child {
+    margin-bottom: 16px;
+}

@@ -3,30 +3,34 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>About</title>
-        <link rel="stylesheet" href="/about/style.css">
-        <link rel="stylesheet" href="/defaultStyles/style.css">
-        <link rel="stylesheet" href="/defaultStyles/fonts.css">
+        <title>My Stance on LLMs - Tim's Portfolio</title>
+        <link rel="stylesheet" href="/styles/fonts.css">
+        <link rel="stylesheet" href="/styles/style.css">
+        <link rel="stylesheet" href="/styles/article.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
         <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
         <link rel="stylesheet" href="./style.css">
     </head>
     <body>
-        <div class="mainContent" id="mainContent">
-            <!--LOAD HEADER-->
-            <div id="header"></div>
-            <script src="/header/load-header.js"></script>
+        <!--LOAD HEADER-->
+        <div id="header"></div>
+        <script src="/header/load-header.js"></script>
 
-            <div class="background">
-                <h1>LLM Policy</h1>
+        <div class="articleBackground">
+            <article>
+                <h1>My Stance on LLMs and Generative AI</h1>
                 <p>I generally try to avoid using generative AI (large language models; LLMs) in my personal projects. Sure, they can be useful for <i>some</i> tasks, but I find that I never learn much from using them, and I usually prefer to figure things out for myself. After all, the purpose of these personal projects is to learn and gain experience, and I can't do that if I'm relying on LLMs to 'think' for me like some delusional vibe coder.</p>
+                
+                <p>Personally, I believe that good work inherently takes time. It takes time to acquaint oneself with a problem. It takes time to iteratively refine a solution. It takes time to achieve perfection. By trying to take the easy route and jumping to an LLM, we deprive ourselves the opportunity to build an intimate understanding of the problem and create a nuanced solution. LLMs can often yield a passable solution, but once we see a solution to a problem, we become blinded to alternatives and miss-out on the journey that led us to the solution, foregoing the nuances in our solution that drive innovation.</p>
 
-                <p>Personally, I find LLMs good for some simple tasks or ideating, but often more trouble than they're worth for more complicated or novel problems. In an area that I'm familiar in, I find that it's a lot easier to do things myself than babysit an LLM through the process.</p>
+                <p>Worryingly in my experience, the mental lubricant that LLMs provide tends to appeal to the wrong people. People who do not value quality work are able to pump-out endless quantities of mediocre work under the curious delusion that they have produced something of value. There are cases where this is acceptable, but many more where it's not. How one does something is how one does everything. A monkey can use a typewriter, but can't write a book. Unfortunately, it would appear that these people are unable to appreciate the value or even existence of high-quality work because they've never done it themselves (and perhaps seldom been exposed to it). By relying on LLMs to write, proofread, digest information, etc., these people deprive themselves of the opportunity to learn to recognise and produce their own high-quality work. Regardless of the tools being used, how can one hope to produce high-quality work if they can't recognise it?</p>
 
-                <p>So, if some of these projects seem small or imperfect, that's because they were actually written by a human!</p>
+                <p>The afore argument has parallels to the age-old correlation between students' writing ability and literacy indulgence. Students who are affluent readers are undeniably better writers than their lesser-read peers. The same principle applies to LLMs; if one has not explored the process behind crafting high-quality work, then how can they hope to do so with an LLM?</p>
 
+                <p>So yes, LLMs have their use-cases. However, it is important that people (especially students) build their ability to produce and <i>recognise</i> high-quality work before they begin to rely on these tools.</p>
+
+                <!-- <p>So, if some of these projects seem small or imperfect, that's because they were actually implemented by a human!</p> -->
                 <!-- <hr>
-
                 <p>Across my site, you'll see two levels of LLM usage:</p>
                 <div class="dotPoint">
                     <span class="fa-stack fa-2x" style="font-size: 200%;" title="Bad robots!"> <i class="fas fa-robot fa-stack-1x"></i> <i class="fas fa-ban fa-stack-2x" style="color:Tomato"></i> </span>
@@ -37,15 +41,14 @@
                     <span class="fa-stack fa-2x" style="font-size: 200%;" title="Not robots!"> <i class="fas fa-robot fa-stack-1x" style="color:orange;"></i> <i class="fas fa-ban fa-stack-2x" style="color:rgba(0,0,0,0)"></i> </span>
                     <p>This tag indicates that the role of LLMs was more significant. For example, this tag may be used where projects were structured on LLM output.</p>
                 </div>
-
                 <p>All prose (i.e., written stuff) has been authored without the assistance of LLMs.</p> -->
-            </div>
-
-            <!--LOAD FOOTER-->
-            <div id="footer"></div>
-            <script src="/footer/load-footer.js"></script>
+            </article>
         </div>
-        
+
+        <!--LOAD FOOTER-->
+        <div id="footer"></div>
+        <script src="/footer/load-footer.js"></script>
+    
         <!--LOAD GAME OF LIFE BACKGROUND-->
         <canvas id="gameOfLifeCanvas"></canvas>
         <script src="/scripts/game-of-life.js"></script>

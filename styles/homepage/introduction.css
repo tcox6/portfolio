@@ -1,0 +1,71 @@
+/*Styles for the animated text introduction on homepage.*/
+
+.introduction {
+    margin-left: 32px;
+    margin-top: 16vh;
+    background-color: rgba(34, 34, 34, 0.9);
+    width: 80vw;
+    padding: 16px;
+    padding-right: 32px;
+    padding-left: 32px;
+    border-radius: 96px;
+}
+
+.introduction h1 {
+    font-size: 164px;
+    margin-top:12px;
+    color: #FBEFCC;
+    margin-left: 96px;
+    margin-bottom: 0px;
+    margin-top: 0px;
+    display: inline-block;
+}
+
+.introduction .introductionBlurbTop {
+    font-size: 36px;
+    color: white;
+    margin-bottom: 0px;
+}
+
+.introduction .introductionBlurbBottom {
+    font-size: 36px;
+    color: white;
+}
+
+@media(max-width: 1800px) { 
+    .introduction h1 {
+        font-size: 124px;
+    }
+
+    .introduction .introductionBlurbTop {
+        font-size: 28px;
+    }
+
+    .introduction .introductionBlurbBottom {
+        font-size: 28px;
+    }
+}
+
+@media(max-width: 1200px) { 
+    .introduction {
+        margin-top: 8vh;
+    }
+
+    .introduction h1 {
+        font-size: 82px;
+    }
+
+    .introduction .introductionBlurbTop {
+        font-size: 22px;
+    }
+
+    .introduction .introductionBlurbBottom {
+        font-size: 22px;
+    }
+}
+
+@media(max-width: 650px) {
+    .introduction {
+        border-radius: 32px;
+    }
+}

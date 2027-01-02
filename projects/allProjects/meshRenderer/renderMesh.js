@@ -526,7 +526,7 @@ function renderMeshAnimation(canvas, canvasContext, meshPath, rotations) {
 function renderMesh() {
     const canvas = document.getElementById("meshCanvas");
     const canvasCtx = canvas.getContext("2d");
-    const background = document.getElementById("background");
+    const background = document.getElementById("canvasContainer");
 
     // https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas
     // Resize canvas sto be the right size

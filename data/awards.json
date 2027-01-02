@@ -1,0 +1,197 @@
+{
+    "Scholarships": [
+        {
+            "Title": "CSIRO-UTAS CAST Studentship",
+            "Year": "2026",
+            "Organisation": "CSIRO",
+            "OrganisationLogo": "assets/csiroLogo.png",
+            "Description": "The CSIRO-UTAS CAST scholarship is awarded to high-achieving UTAS students in the final year of their degree. The scholarship supports students in undertaking a year-long project with the CSIRO within the Centre for Antarctic and Southern Ocean Technology (CAST). Students work two days a week with CSIRO across the year in parallel with their studies. My project focussed on optimising a Monte Carlo tree search algorithm for underwater robotics path-planning.",
+            "Media": []
+        },
+        {
+            "Title": "Dean's Summer Research Scholarship",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Awarded to support students in undertaking an 8-week research project during the summer break at the University of Tasmania. My project focussed on using machine learning for bioacoustic classification of endemic Tasmanian avian species.",
+            "Media": []
+        },
+        {
+            "Title": "Catalyst Program Scholarship",
+            "Year": "2024",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Awarded to students who achieve an ATAR of 90 or above and enroll in an offering under the University of Tasmania's College of Science and Engineering.",
+            "Media": []
+        },
+        {
+            "Title": "Thomas Crawford University of Tasmania Scholarship",
+            "Year": "2024",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "The Thomas Crawford University of Tasmania Scholarship is provided through the generous bequest to the University by the late Thomas A Crawford. Thomas was an American citizen who came to Tasmania in the 1960's to study at the University in Hobart. His gift to the University will provide opportunities for Tasmanian, interstate and other school leavers demonstrating academic excellence and need in Years 11 and 12 to study a diverse range of academic disciplines at the University of Tasmania.",
+            "Media": []
+        }
+    ],
+    "Awards": [
+        {
+            "Title": "UTAS Roll of Excellence",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Recognises graduates' outstanding academic performance in a University of Tasmania course, demonstrated through attainment of a GPA of 6.25 or higher.",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/rollOfExcellence.jpg", "FullSize": "assets/awardsMedia/rollOfExcellence.jpg"}
+            ]
+        },
+        {
+            "Title": "BICT Academic Excellence",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Awarded to the student with the highest overall result in the University of Tasmania Bachelor of Information and Communication Technology (including double degrees) in 2026.",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/bictAcademicExcellenceCertificate.jpg", "FullSize": "assets/awardsMedia/bictAcademicExcellenceCertificate.jpg"},
+                {"Icon":"assets/awardsMedia/icons_128/bictAcademicExcellencePlaque.jpg", "FullSize": "assets/awardsMedia/bictAcademicExcellencePlaque.jpg"}
+            ]
+        },
+        {
+            "Title": "BICT AI Major Academic Excellence",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Awarded to the student with the highest overall mark across the seven units in the University of Tasmania Bachelor of ICT AI major in 2026.",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/aiAcademicExcellenceCertificate.jpg", "FullSize": "assets/awardsMedia/aiAcademicExcellenceCertificate.jpg"},
+                {"Icon":"assets/awardsMedia/icons_128/aiAcademicExcellencePlaque.jpg", "FullSize": "assets/awardsMedia/aiAcademicExcellencePlaque.jpg"}
+            ]
+        },
+        {
+            "Title": "Unit Academic Excellence Award for KIT202",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Awarded to the student with the highest final mark in KIT202 (Web Programming Fundamentals) in 2026.",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/kit202cert.jpg", "FullSize": "assets/awardsMedia/kit202cert.jpg"}
+            ]
+        },
+        {
+            "Title": "Unit Academic Excellence Award for KIT219",
+            "Year": "2026",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "Awarded to the student with the highest final mark in KIT219 (Development Methodologies and User Experience) in 2026.",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/kit219cert.jpg", "FullSize": "assets/awardsMedia/kit219cert.jpg"}
+            ]
+        },
+        {
+            "Title": "ADF Future Innovators Award 2023",
+            "Year": "2023",
+            "Organisation": "Rosny College",
+            "OrganisationLogo": "assets/rosnyLogo.svg",
+            "Description": "Awarded to a Y11/12 student who demonstrates . I invented a portable wind turbine for my final project in Engineering and Design 2.",
+            "Media": []
+        },
+        {
+            "Title": "Electronics 3 Subject Award",
+            "Year": "2023",
+            "Organisation": "Rosny College",
+            "OrganisationLogo": "assets/rosnyLogo.svg",
+            "Description": "Awarded to the student with the highest overall marks in Electronics 3.",
+            "Media": []
+        },
+        {
+            "Title": "Engineering Design 2 Subject Award",
+            "Year": "2023",
+            "Organisation": "Rosny College",
+            "OrganisationLogo": "assets/rosnyLogo.svg",
+            "Description": "Awarded to the student with the highest overall marks in Engineering Design 2.",
+            "Media": []
+        }
+    ],
+    "Other": [
+        {
+            "Title": "Thingiverse Winter Party Challenge - Third Place",
+            "Year": "2026",
+            "Organisation": "Thingiverse",
+            "OrganisationLogo": "assets/thingiverseLogo.svg",
+            "Description": "International Christmas-themed 3D printing design contest. I won third place with my <a href='/projects/allProjects/createt/'>Christmas Tree Present Pooper</a>.",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreePresentPooper.gif", "FullSize": "assets/awardsMedia/christmasTreePresentPooper.gif"},
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreePresentPooper.jpg", "FullSize": "assets/awardsMedia/christmasTreePresentPooper.jpg"}
+            ]
+        },
+        {
+            "Title": "Creality Cloud Winter-inspired Design Contest 2025 - Runner Up",
+            "Year": "2025",
+            "Organisation": "Creality Cloud",
+            "OrganisationLogo": "assets/crealityCloudLogo.png",
+            "Description": "International Christmas-themed 3D printing design contest. I won a runner-up position with my <a href='/projects/allProjects/createt/'>Christmas Tree Present Pooper</a>.",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreePresentPooper.gif", "FullSize": "assets/awardsMedia/christmasTreePresentPooper.gif"},
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreePresentPooper.jpg", "FullSize": "assets/awardsMedia/christmasTreePresentPooper.jpg"}
+            ]
+        },
+        {
+            "Title": "Creality Cloud Top 100 Designers 2024",
+            "Year": "2024",
+            "Organisation": "Creality Cloud",
+            "OrganisationLogo": "assets/crealityCloudLogo.png",
+            "Description": "Recognises the top 100 designers on Creality Cloud in 2024, based on aggregate likes, downloads, etc.",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/ccMedal.jpg", "FullSize": "assets/awardsMedia/ccMedal.jpg"},
+                {"Icon":"assets/awardsMedia/icons_128/ccTop100.jpg", "FullSize": "assets/awardsMedia/ccTop100.jpg"}
+            ]
+        },
+        {
+            "Title": "Creality Easter Design Contest 2024 - 2nd Place",
+            "Year": "2024",
+            "Organisation": "Creality Cloud",
+            "OrganisationLogo": "assets/crealityCloudLogo.png",
+            "Description": "International Easter-themed 3D printing design contest. I won second place with my <a href='/projects/allProjects/createt/'>Mechanical Easter Egg</a>.",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/ccEasterDesignContest.jpg", "FullSize": "assets/awardsMedia/ccEasterDesignContest.jpg"},
+                {"Icon":"assets/awardsMedia/icons_128/mechanicalEasterEgg.gif", "FullSize": "assets/awardsMedia/mechanicalEasterEgg.gif"},
+                {"Icon":"assets/awardsMedia/icons_128/mechanicalEasterEgg.PNG", "FullSize": "assets/awardsMedia/mechanicalEasterEgg.PNG"},
+                {"Icon":"assets/awardsMedia/icons_128/mechanicalEasterEggSecondPlace.jpg", "FullSize": "assets/awardsMedia/mechanicalEasterEggSecondPlace.PNG"}
+            ]
+        },
+        {
+            "Title": "Creality Cloud Christmas Design Contest 2023 - Runner Up",
+            "Year": "2023",
+            "Organisation": "Creality Cloud",
+            "OrganisationLogo": "assets/crealityCloudLogo.png",
+            "Description": "International Christmas-themed 3D printing design contest. I won a runner-up position with my <a href='/projects/allProjects/createt/'>Christmas Tree Secret Stasher</a>.",
+            "Media": [
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreeSecretStasher.gif", "FullSize": "assets/awardsMedia/christmasTreeSecretStasher.gif"},
+                {"Icon":"assets/awardsMedia/icons_128/christmasTreeSecretStasher.jpg", "FullSize": "assets/awardsMedia/christmasTreeSecretStasher.jpg"}
+            ]
+        },
+        {
+            "Title": "Top 101 Tertiary Entrance Score",
+            "Year": "2023",
+            "Organisation": "Tasmanian Assessments, Standards and Certifications (TASC)",
+            "OrganisationLogo": "assets/tascLogo.svg",
+            "Description": "Recognises students with an TES score (ATAR) among the top 101 in Tasmania.",
+            "Media": []
+        },
+        {
+            "Title": "Participant in the UTAS High Achiever Program",
+            "Year": "2023",
+            "Organisation": "University of Tasmania",
+            "OrganisationLogo": "assets/utasLogo.svg",
+            "Description": "The UTAS High Achiever Program allows exceptional high school/college students to take units from the University of Tasmania alongside their normal studies.",
+            "Media": []
+        },
+        {
+            "Title": "Duke of Edinburgh Bronze & Silver Awards",
+            "Year": "2022",
+            "Organisation": "Duke of Edinburgh International Award",
+            "OrganisationLogo": "assets/dukeOfEdLogo.svg",
+            "Description": "The Duke of Ed is a globally recognised framework that provides a structure to accredit young people through a program of self-directed activities. It supports young people to develop new skills, improve their wellbeing, contribute to their communities and build confidence through real-world experiences.",
+            "Media": []
+        }
+    ]
+}

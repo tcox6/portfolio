@@ -2,10 +2,19 @@ Projects to add:
  - Tank Trouble RL
  - pycast
  - Snowman RL
- - KIT307 key
+ - Make GitHub repos public for other projects (e.g., TODO app)
+ - Add option to view projects in standard or timeline mode.
 
-Consider creating some tutorials - could be fun.
+ Projects to do write-ups for:
+ - KIT205?
+ - CSIRO?
+ - Collection of smaller projects
+  - KIT202 timelines
+  - Posters from usi
 
-Add on-screen prompts to scroll down or click 'learn more', etc.
-
-Add alert icon to the projects link in the header if a new project has been released since user last visited. Use cookies to do this, and consider adding a simple cookie banner.
+Other:
+ - Add on-screen prompts to scroll down or click 'learn more', etc.
+ - Add alert icon to the projects link in the header if a new project has been released since user last visited. Use cookies to do this, and consider adding a simple cookie banner.
+ - LLM disclosure on each project.
+ - Game of life implemented as a shader or webassembly with optimisations from https://www.jagregory.com/abrash-black-book/#chapter-17-the-game-of-life
+ - JQuery

@@ -4,37 +4,39 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Projects</title>
+        <link rel="stylesheet" href="/styles/fonts.css">
+        <link rel="stylesheet" href="/styles/style.css">
+        <link rel="stylesheet" href="/styles/projectListStyle.css">
+        <link rel="stylesheet" href="/styles/section.css">
         <link rel="stylesheet" href="./style.css">
-        <link rel="stylesheet" href="/defaultStyles/style.css">
-        <link rel="stylesheet" href="/defaultStyles/projectListStyle.css">
         <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
         <script src="/projects/scripts/set-featured-flag-false.js" defer></script>
         <script src="/projects/scripts/generate-project-html.js" defer></script>
         <script src="/footer/load-footer.js" defer></script>
     </head>
     <body>
-        <div class="mainContent" id="mainContent">
-            <!--LOAD HEADER-->
-            <div id="header"></div>
-            <script src="/header/load-header.js"></script>
+        <!--LOAD HEADER-->
+        <div id="header"></div>
+        <script src="/header/load-header.js"></script>
 
-            <div class="projectsContainer" id="projectsContainer">
-                <div class="allProjectsHeading">
+        <div class="sectionContainer">
+            <div class="section offCentreSection">
+                <div class="heading">
                     <h1>Projects</h1>
                     <hr>
                     <p>Welcome to a compilation of my projects. These projects are a mix of personal projects, as well as a very small subset of the assignments that I completed during my BICT coursework.</p>
                 </div>
-                <div class="allProjects" id="allProjects"></div>
-                <div class="projectsMsg">
+                <div class="contents allProjectsContainer" id="allProjects"></div>
+                <!-- <div class="projectsMsg">
                     <p><strong>This list is out-of-date.</strong> I've been working on some cool projects, but haven't had time to complete write-ups yet. Watch this space...</p>
-                </div>
+                </div> -->
             </div>
-
-            <div style="height: 36px;"></div>
-
-            <!--FOOTER-->
-            <div id="footer"></div>
         </div>
+
+        <br><br>
+
+        <!--FOOTER-->
+        <div id="footer"></div>
 
         <!--LOAD GAME OF LIFE BACKGROUND-->
         <canvas id="gameOfLifeCanvas"></canvas>

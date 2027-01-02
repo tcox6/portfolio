@@ -1,0 +1,161 @@
+/*Styles for homepage.*/
+
+.firstViewPort {
+    min-height: 100vh;
+}
+
+/*Section contents should be padded on homepage, 
+but this behaviour is not defined in global styles.*/
+.homepageSectionContents {
+    padding: 24px;
+    padding-bottom: 12px;
+    display: flex;
+}
+
+.homepageSectionContents h2 {
+    text-align: center;
+    font-size: 54px;
+    margin-top: 0px;
+    margin-bottom: 12px;
+}
+
+/*Container for all 'at a glance' contents within the shaded white div.*/
+.atAGlance {
+    height: 384px;
+    font-size: 18px;
+}
+
+.atAGlance p {
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/*Left.*/
+.atAGlance .blurb {
+    flex: 0.7;
+    padding-right: 24px;
+}
+
+.atAGlance .blurb li {
+    font-weight: bold;
+}
+
+/*Right*/
+.atAGlance .resume {
+    flex: 0.3;
+    border-left: 1px solid #e0876a;
+    padding-left: 24px;
+}
+
+/*Used in 'At a Glance'*/
+.partialhr {
+    margin-left: 0px;
+    width: 36px;
+    border-top: 1px solid #e0876a;
+}
+
+.moreProjects {
+    color: white;
+    background-color: rgba(34, 34, 34, 0.9);
+    padding-top: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 96px;
+}
+
+.moreProjects h3 {
+    font-size: 36px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 24px;
+}
+
+.moreProjects h3 a {
+    color: white;
+}
+
+.llmNotice {
+    position: fixed;
+    bottom: 16px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.llmNotice .llmNoticeBanner {
+    color: #fff;
+    padding: 15px 20px;
+    padding-left: 8px;
+    background-color: rgba(34, 34, 34, 0.9);
+    border-radius: 15px;
+    display: flex;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events:all;
+
+
+    p {
+        margin: 0px;
+        max-width: 512px;
+    }
+
+    .llmExit:hover {
+        cursor: pointer;
+        animation: rotateCross 0.5s;
+        animation-fill-mode: forwards;
+    }
+}
+
+/*Used for LLM banner.*/
+@keyframes rotateCross {
+    0% {
+        rotate: 0deg;
+        scale: 1;
+    }
+    100% {
+        rotate: 90deg;
+        scale: 1.1;
+    }
+}
+
+/*Threshold for section mobile layout.*/
+@media(max-width: 1800px) { 
+    .atAGlance {
+        padding: 12px 24px;
+    }
+    .atAGlance .resume {
+        border: none;
+        padding: 0px;
+        /*Ordinarily, we would like to hide the second div.
+        However, in this case it makes sense to keep it where it is.*/
+        /* display: none; */
+    }
+    .homepageSectionContents {
+        display: block;
+    }
+
+    .moreProjects h3 {
+        font-size: 34px;
+    }
+}
+
+@media(max-width: 1200px) { 
+    .moreProjects h3 {
+        font-size: 16px;
+    }
+
+    .atAGlance div {
+        width: 100%;
+        /*https://stackoverflow.com/a/16907625*/
+        box-sizing: border-box;
+    }
+}
+
+@media(max-width: 650px) {
+    .llmNotice .llmNoticeBanner p {
+        max-width: 256px;
+    }
+}

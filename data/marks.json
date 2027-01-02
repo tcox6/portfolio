@@ -1,0 +1,322 @@
+[
+    {
+        "Semester": "Semester 1, 2023",
+        "Classes": [
+            {
+                "Code":"KIT101", 
+                "Title":"Programming Fundamentals", 
+                "CreditPoints": "12.5",
+                "Mark": "97",
+                "Skills": [
+                    "Java"
+                ]
+            }
+        ]
+    },
+    {
+        "Semester": "Semester 2, 2023",
+        "Classes": [
+            {
+                "Code":"KIT107", 
+                "Title":"Programming", 
+                "CreditPoints": "12.5",
+                "Mark": "90",
+                "Skills": [
+                    "Java",
+                    "C",
+                    "DSA"
+                ]
+            }
+        ]
+    },
+    {
+        "Semester": "Semester 1, 2024",
+        "Classes": [
+            {
+                "Code":"KIT105", 
+                "Title":"ICT Professional Practices", 
+                "CreditPoints": "12.5",
+                "Mark": "92",
+                "Skills": [
+                    "Communication",
+                    "Teamwork"
+                ]
+            },
+            {
+                "Code":"KIT108", 
+                "Title":"Artificial Intelligence", 
+                "CreditPoints": "12.5",
+                "Mark": "95",
+                "Skills": [
+                    "AI",
+                    "Machine Learning"
+                ]
+            },
+            {
+                "Code":"KIT111", 
+                "Title":"Data Networks and Security", 
+                "CreditPoints": "12.5",
+                "Mark": "95",
+                "Skills": [
+                    "Computer Networks"
+                ]
+            },
+            {
+                "Code":"KMA152", 
+                "Title":"Mathematics 1A", 
+                "CreditPoints": "12.5",
+                "Mark": "83",
+                "Skills": [
+                    "Maths"
+                ]
+            }
+        ]
+    },
+    {
+        "Semester": "Semester 2, 2024",
+        "Classes": [
+            {
+                "Code":"KIT103", 
+                "Title":"Computational Science", 
+                "CreditPoints": "12.5",
+                "Mark": "93",
+                "Skills": [
+                    "Set theory",
+                    "Combinatorics"
+                ]
+            },
+            {
+                "Code":"KIT119", 
+                "Title":"Database Fundamentals", 
+                "CreditPoints": "12.5",
+                "Mark": "91",
+                "Skills": [
+                    "Databases",
+                    "SQL"
+                ]
+            },
+            {
+                "Code":"KIT205", 
+                "Title":"Data Structures and Algorithms", 
+                "CreditPoints": "12.5",
+                "Mark": "95",
+                "Skills": [
+                    "DSA",
+                    "C"
+                ]
+            },
+            {
+                "Code":"KMA154", 
+                "Title":"Mathematics 1B", 
+                "CreditPoints": "12.5",
+                "Mark": "84",
+                "Skills": [
+                    "Maths"
+                ]
+            }
+        ]
+    },
+    {
+        "Semester": "Spring School, 2024",
+        "Classes": [
+            {
+                "Code":"KAA207", 
+                "Title":"Introduction to Research and Design Experience", 
+                "CreditPoints": "25",
+                "Mark": "90",
+                "Skills": [
+                    "Research",
+                    "Machine Learning"
+                ]
+            }
+        ]
+    },
+    {
+        "Semester": "Semester 1, 2025",
+        "Classes": [
+            {
+                "Code":"KIT203", 
+                "Title":"ICT Project Management and Modelling", 
+                "CreditPoints": "12.5",
+                "Mark": "83",
+                "Skills": [
+                    "SDLCs"
+                ]
+            },
+            {
+                "Code":"KIT215", 
+                "Title":"Cybersecurity and Ethical Hacking", 
+                "CreditPoints": "12.5",
+                "Mark": "94",
+                "Skills": [
+                    "Cybersecurity",
+                    "Kali"
+                ]
+            },
+            {
+                "Code":"KIT317", 
+                "Title":"Internet of Things and Distributed Artificial Intelligence", 
+                "CreditPoints": "12.5",
+                "Mark": "97",
+                "Skills": [
+                    "IoT"
+                ]
+            },
+            {
+                "Code":"KIT318", 
+                "Title":"Big Data and Cloud Computing", 
+                "CreditPoints": "12.5",
+                "Mark": "96",
+                "Skills": [
+                    "AWS",
+                    "MapReduce",
+                    "Splunk"
+                ]
+            }
+        ]
+    },
+    {
+        "Semester": "Semester 2, 2025",
+        "Classes": [
+            {
+                "Code":"KIT213", 
+                "Title":"Operating Systems", 
+                "CreditPoints": "12.5",
+                "Mark": "81",
+                "Skills": [
+                    "Linux"
+                ]
+            },
+            {
+                "Code":"KIT307", 
+                "Title":"Computer Graphics and Animation: Principles and Programming", 
+                "CreditPoints": "12.5",
+                "Mark": "100",
+                "Skills": [
+                    "Procedural computer graphics",
+                    "C#"
+                ]
+            },
+            {
+                "Code":"KIT315", 
+                "Title":"Machine Learning and Applications", 
+                "CreditPoints": "12.5",
+                "Mark": "93",
+                "Skills": [
+                    "ML"
+                ]
+            },
+            {
+                "Code":"KMA253", 
+                "Title":"Data Handling and Statistics 2", 
+                "CreditPoints": "12.5",
+                "Mark": "93",
+                "Skills": [
+                    "R",
+                    "Linear modelling"
+                ]
+            },
+            {
+                "Code":"KAA308", 
+                "Title":"Research Project", 
+                "CreditPoints": "12.5",
+                "Mark": "89",
+                "Skills": [
+                    "Reinforcement learning",
+                    "LaTEX"
+                ]
+            }
+        ]
+    },
+    {
+        "Semester": "Semester 1, 2026",
+        "Classes": [
+            {
+                "Code":"KIT202", 
+                "Title":"Web Programming Fundamentals", 
+                "CreditPoints": "12.5",
+                "Mark": "94",
+                "Skills": [
+                    "HTML/CSS",
+                    "JavaScript",
+                    "PHP"
+                ]
+            },
+            {
+                "Code":"KIT300", 
+                "Title":"ICT Project", 
+                "CreditPoints": "25",
+                "Mark": "84",
+                "Skills": [
+                    "Isaac Lab"
+                ]
+            },
+            {
+                "Code":"KMA255", 
+                "Title":"Operations Research 2", 
+                "CreditPoints": "12.5",
+                "Mark": "88",
+                "Skills": [
+                    "Graph theory",
+                    "Markov chains",
+                    "Linear programming"
+                ]
+            }
+        ]
+    },
+    {
+        "Semester": "Semester 2, 2026",
+        "Classes": [
+            {
+                "Code":"KIT219", 
+                "Title":"Development Methodologies and User Experience", 
+                "CreditPoints": "12.5",
+                "Mark": "91",
+                "Skills": [
+                    "HCI"
+                ]
+            },
+            {
+                "Code":"ENG335", 
+                "Title":"Computational Intelligence", 
+                "CreditPoints": "12.5",
+                "Mark": "81",
+                "Skills": [
+                    "MATLAB",
+                    "Genetic algorithms"
+                ]
+            },
+            {
+                "Code":"KMA355", 
+                "Title":"Operations Research 3", 
+                "CreditPoints": "12.5",
+                "Mark": "92",
+                "Skills": [
+                    "Probabilistic dynamic programming",
+                    "Queueing theory"
+                ]
+            },
+            {
+                "Code":"KMA356", 
+                "Title":"Modern Statistical Modelling", 
+                "CreditPoints": "12.5",
+                "Mark": "95",
+                "Skills": [
+                    "Stan",
+                    "Bayesian modelling",
+                    "Mechanistic models",
+                    "Information theory"
+                ]
+            },
+            {
+                "Code":"KAA315", 
+                "Title":"STEM Work Integrated Learning", 
+                "CreditPoints": "12.5",
+                "Mark": "88",
+                "Skills": [
+                    
+                ]
+            }
+        ]
+    }
+]

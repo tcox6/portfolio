@@ -54,7 +54,7 @@ fetch('/projects/allProjects/projects.json')
                         // Need to wrap this in a parent container that can be set to display: flex
                         // to prevent weird width != height styling issues.
                         const projectVideoParent = document.createElement("div");
-                        projectVideoParent.style.display = "flex";
+                        projectVideoParent.className = "iframeWrapper";
                         const projectVideo = document.createElement("iframe");
                         projectVideo.src = currentProject.ThumbnailLink;
                         projectVideo.style = "border: none; position: relative; top: 0; left: 0; height: 100%; width: 100%;";

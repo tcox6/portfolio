@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>University Timetable Optimisation - Tim's Portfolio</title>
+        <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+        <link rel="stylesheet" href="/styles/fonts.css">
+        <link rel="stylesheet" href="/styles/style.css">
+        <link rel="stylesheet" href="/styles/article.css">
+        <link rel="stylesheet" href="/styles/enlargeImage.css">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+        <script src="/scripts/enlargeImage.js"></script>
+        <script src="/scripts/enlargeImageAuto.js" defer></script>
+
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script> <!--mathjax-->
+    </head>
+    <body>
+        <!--LOAD HEADER-->
+        <div id="header"></div>
+        <script src="/header/load-header.js"></script>
+
+        <div class="articleBackground">
+            <article>
+                <h1>University Timetable Optimisation</h1>
+
+                <h2>Introduction</h2>
+                <p>This project aimed to optimise class scheduling for university timetables using a genetic algorithm (GA), with a focus on minimising conflicting classes for students. The algorithm was applied to a large dataset where a brute force solution would be computationally intractable. An evaluation of the algorithm was undertaken, improvements proposed, and a graphical user interface (GUI) developed via the MATLAB app designer toolbox to facilitate easy experimentation with the algorithm and interpretation of its output.</p>
+
+                <h2>Problem Statement</h2>
+                <p>Timetable optimisation is a combinatorial optimisation problem with the objective of optimising the scheduling of classes to maximise some objective function. The objective function is often informed by two sets of constraints: hard constraints, and soft constraints. Hard constraints must be met for the timetable to be feasible and often include classroom or instructor conflicts. Soft constraints pertain to the quality of the timetable and not need to be satisfied; examples include conflicting classes for individual students. The potential scope for these constraints is enormous, and therefore project focussed on minimising unavoidable conflicts for students with undetermined class selections, without considering other constraints.</p>
+
+                <p>The cardinality of the search space for timetable optimisation is given by \((n \times m)^k\), where \(n\) is the number of days in a timetabling cycle (typically 5), \(m\) is the number of time periods in a day, and \(k\) is the number of classes to schedule. In real-world problems, the value of \(k\) is often large, making brute-force solutions computationally intractable, and specially designed optimisation algorithms are often required. In this project, \(n=5\) and \(m=10\) were used, corresponding to a timetable spanning Monday to Friday with classes occurring between 08:00 AM and 18:00 PM. Time was discretised into one-hour blocks.</p>
+
+                <p>It would be possible to generate large amounts of synthetic timetabling data, however, it would be foreseeably difficult to generate synthetic data that is representative of real-world systems. Therefore, the system was tested on a real world dataset from Purdue University<sup><a href="#fn1">1</a></sup> (Rudová et al., 2011). The dataset encompassed approximately 29,000 students with enrolments in over 1000 course offerings (each offering can have multiple associated classes). To avoid ambiguity, each course (unit) in the dataset will be referred to as an 'offering'. Each offering may have multiple 'subparts' (e.g., lectures, tutorials, etc.), and each subpart may have multiple available classes that students may choose between. Further, each class may occur multiple times per week, referred to as its 'recurrence'. In total, there are 4382 recurrences across all classes (i.e., 4382 class instances to schedule).</p>
+
+                <p>An illustration of the structure for the Purdue University dataset is shown below. In this example, student 1010 is enrolled in three offerings, two of which have one subpart, and one offering has two subparts (perhaps corresponding to a lecture and a tutorial, though the dataset does not specify this information). Therefore, the student's timetable must include four classes. Additionally, while three of the subparts only have one available class, subpart 774 has three available classes which the student may choose between. (This example was chosen specifically to be easily visualisable; in general, students may be enrolled in a larger number of offerings, and subparts typically have many available classes.) </p>
+
+                <div class="singleImageContainer">
+                    <img 
+                        class="singleImageWide targetEnlargeImage" 
+                        src="./assets/datasetDiagram.png" 
+                        alt="Diagram of course structure for Purdue University timetabling dataset." 
+                        lowres="./assets/datasetDiagram.png" 
+                        highres="./assets/datasetDiagram.png"
+                    >
+                </div>
+
+                <p>The dataset from Purdue University also included class preferences for each student. However, since all classes were initially unscheduled for the purpose of this system (undetermined class selections), class preferences are meaningless and were not used. Instead, the system determined all possible combinations of classes for each student (based on their enrolled offerings), and checked whether a combination existed that did not have unavoidable class overlaps. This lack of pre-assigned classes makes minimising conflicts the most complicated timetabling constraint, and has frequently been overlooked in previous work such as Rudová et al. (2011).</p>
+
+                <h2>Implementation Details</h2>
+                <p>Genetic algorithms were used for the project. Particle swarm optimisation was also considered, however GAs were chosen for their greater flexibility and the ability to specify domain-specific chromosome representations and crossover heuristics.</p>
+
+                <h3>Chromosome Encoding</h3>
+                <p>The variables to optimise were the scheduling of each class, specifically the time and day of each class (including class's recurrences). If \(k\) is the total number of recurrences across all classes, there will be \(2k\) variables to optimise. Therefore, the chromosomes must encode all \(2k\) of these variables such that days can be decoded to an integer in \([1,5]\) and times are decoded to an integer in \([1,10]\). </p>
+
+                <p>Two chromosome encoding schemes were tested: binary encoding, and integer encoding. The binary encoding scheme was inspired by the approach used by Bensky and Saunders (2025) and was implemented by encoding each variable as a binary value (i.e., a sequence of '1's and '0's that can be interpreted as a binary-coded integer). (Decoded binary strings were then mapped into the allowable range for each variable type.) With this encoding scheme, three genes were required to encode the day of a class, and four genes for time. Therefore, the total number of genes in a chromosome was \(7k\).</p>
+
+                <p>Mutation for binary encodings was implemented by randomly flipping bits in a chromosome. The advantage of binary encodings is that they present a large amount of genetic material for mutations and crossover functions to interact with. However, small changes in a binary encoded chromosome can have a large effect on the decoded value, potentially making the algorithm unstable.</p>
+
+                <p>In contrast to a binary encoding scheme, an integer encoding simply encodes each variable directly, requiring \(2k\) genes (i.e., one gene for each variable). Mutations may be implemented by randomly incrementing or decrementing a gene by a unit amount. The advantage of an integer encoding scheme is that the effect of mutations is predictable and small, which may make the algorithm more stable compared to a binary encoding.</p>
+
+                <h3>Crossover Implementation</h3>
+                <p>Two crossover techniques were tested: single-point crossover (SPC), and multi-point crossover (MPC). Given two chromosomes, SPC chooses a gene index and swaps all subsequent genes between the two chromosomes. For example, if a chromosome has ten genes, and the SPC gene index is randomly chosen to be seven, then the latter three genes of each chromosome will be swapped. In contrast, MPC swaps specific portions of the chromosomes.</p>
+
+                <p>The use of a binary chromosome encoding presents additional opportunities for crossover variants. When used with a binary-encoded chromosome, the implementation of SPC generated a random gene index without consideration of the boundaries between variables. However, MPC was implemented by ensuring that gene swaps aligned with variable boundaries. </p>
+
+                <h3>GA Variations</h3>
+                <p>Experiments were also undertaken with elitism, where the best chromosomes from the current generation are automatically propagated to the next generation without modification. This ensures that chromosome fitness never decreases. Elitism was implemented by automatically propagating the fittest 10% of the chromosome population to the next generation (with a lower bound of 1 elitist chromosome). </p>
+
+                <h2>Development and Testing</h2>
+                <p>Much of the design details relevant to the GAs was provided in the previous section. This section focusses on the prototype system design, including data generation and implementation of the objective function.</p>
+
+                <h3>Data Preprocessing</h3>
+                <p>The Purdue University dataset was originally stored in XML format. To avoid parsing XML in MATLAB, Python scripts were developed to extract the relevant data and save them into a normalised CSV format. These scripts respectively extracted enrolments for each student, the subparts associated with each offering, and the attributes for all classes including duration and number of recurrences per week.</p>
+
+                <p>In the original Purdue University dataset, some classes inherited their attributes from a parent class. This hierarchal format was discarded for the purpose of this project. The original dataset also specified candidate times for each class (presumably aligning with staff availabilities), however this data was discarded. Additionally, a limitation of the original Purdue University dataset is that it did not allow two class recurrences to occur on the same day. This assumption was also abandoned for the purposes of this project.</p>
+
+                <h3>Objective Function Design</h3>                
+                <p>As alluded to, the objective function was computed as the percentage of students who did not have unavoidable class conflicts (which should be maximised). For any given student, to determine whether they had unavoidable conflicts, it was necessary to get all possible combinations of classes for the student's enrolments (since students may choose which of the available classes to enrol in). These combinations were computed as the cartesian product of the sets of all available classes for each subpart of the student's enrolled offerings. Therefore, the presence of unavoidable conflicts could be computed by iterating over each class combination and checking whether its substituent classes conflicted with one-another.</p>
+
+                <p>To calculate whether a set of classes conflicted with one-another, chromosomes were decoded into a \(l \times m \times n\) batched presence matrix, \(E\), where \(l\) was the number of classes, and \(E_{ijk}\) was a binary value indicating whether class \(i\) was scheduled at timeslot \(j\) on day \(k\). Note that \(E_i\) gives the presence matrix for the class with ID \(i\), including the scheduling of its recurrences. Therefore, to check whether a set of classes, \(\phi = \{\phi_i\}\), conflict with one-another, a summation can be performed over the first dimension of the batched matrix \(E_{\phi_i}\), which will yield the combined presence matrix for all classes in \(\phi\). Formally, let \(A\) be a \(m \times n\) matrix that stores the result of this sum, and therefore </p>
+
+                <p>$$A_{j,k}=\sum_{i}{E_{\phi_i,j,k}}.$$</p>
+
+                <p>To check whether a conflict exists between any of the classes in \(\phi\), compute \( \max_{j,k} \{ A_{jk} \} >1 \)</p>
+
+                <p>An alternative implementation for the objective function would have been to sum the number of non-overlapping class combinations across all students. However, this approach was abandoned as it was reasoned that it may bias the algorithm's solutions by effectively assigning unequal importances to students. The algorithm might maximise this objective function by producing a solution where a small number of students have a large number of non-conflicting class combinations, while a large number of students have unavoidable conflicts. This is clearly undesirable behaviour. </p>
+
+                <h3>Objective Function Refinements</h3>
+                <p>When applied to the large Purdue University dataset, this objective function was found to be too computationally expensive to be practical. This was resolved by computing the objective function across a random subset of 1000 students, instead of across the entire population of students. Additionally, some students were found to have a large number of class combinations (some students had approximately 100,000 class combinations). Explicitly computing all these combinations is memory and CPU-intensive, and therefore these students were not considered for the objective function computations (the threshold for skipping students based on class combinations cardinality was set to 100). It was theorised that it would be unlikely for these students to not have at least one non-conflicting combination of classes.</p>
+
+                <p>In addition to the above measures, MATLAB's Parallel Computing Toolbox was used to compute the fitness of each chromosome in parallel. On a 16-core CPU, this was found to profoundly improve the algorithm's runtime, which facilitated experimentation with larger chromosome populations and generations.</p>
+
+                <p>Another adaptation to the objective function was to ensure that classes do not fall outside of the allowable time range (8:00 AM to 18:00 PM). Since classes can have varying durations (longest class is seven hours in the Purdue University dataset), it may be valid to schedule some classes at 17:00 PM, but not others. Therefore, the construction of the presence matrix for each class was adapted to dynamically override classes' start times if its end time was later than 18:00 PM.</p>
+
+                <h2>GUI</h2>
+                <p>I developed a graphical user interface (GUI) for the project which allows users to configure parameters for the genetic algorithm, run the algorithm, and view the solutions produced by the algorithm. Configurable parameters include the chromosome population, number of generations, crossover probability, mutation probability, crossover type, whether elitism should be used, and the genetic encoding to use. When the algorithm is run, a popup window will appear showing the fitness of the chromosomes each generation. </p>
+
+                <p>A screenshot of the GUI is shown below. The interface has two main components: parameter configuration and solution visualisation. Brief instructions are provided in the top-right of the window.</p>
+                <div class="singleImageContainer">
+                    <img 
+                        class="singleImage targetEnlargeImage" 
+                        src="./assets/app.jpg" 
+                        alt="Screenshot of the GUI developed for the project." 
+                        lowres="./assets/app.jpg" 
+                        highres="./assets/app.jpg"
+                    >
+                </div>
+
+                <p>The GUI's solution visualiser (located at the bottom of the window) allows the user to visualise the best solution produced by the genetic algorithm. The solution visualiser has three subcomponents: a header, settings block, and timetable visualisation. Additionally, the visualiser has three modes, which the user can switch between using the underlined navigation options header subcomponent (the current mode will be indicated by a highlighted background). Where applicable, the settings for a given mode will be shown in the blue settings block. A description of each mode is provided below:</p>
+                <ul>
+                    <li><strong>Conflict Map:</strong> A heatmap visualising the scheduling of all classes across all offerings. It shows the distribution of classes across all timetable slots; cells with a colour closer to red indicate that a large number of classes fall into that timeslot. When the algorithm is run, this will be populated automatically and update each generation to show how the distribution of classes evolves across generations.</li>
+                    <li><strong>Students:</strong> Visualises the best timetable combination for a given student. Distinct classes will be shown in different colours (though recurrences of the same class will be given the same colour). Conflicts between classes will be shown in black. The settings block allows the user to select the student ID (defaults to 1). The timetable rendering will update automatically when the student ID is changed.</li>
+                    <li><strong>Offerings:</strong> Visualises class schedules for a given offering, showing all classes and class recurrences associated with the offering. The colour scheme is the same as for the 'students' mode. The settings block allows the user to select the offering ID (defaults to 1), and the timetable rendering will update automatically when the offering ID is changed. (This is the least useful mode, as it only shows one combination of classes for a given offering, even though many combinations may exist.)</li>
+                </ul>
+
+                <p>The solution visualiser was built as a web app using HTML+CSS+JS. Duplex communication between the solution visualiser and the MATLAB app is maintained through a MATLAB API, and the solution visualiser updates in realtime as the genetic algorithms progress. The solution visualiser is my favourite feature of the project.</p>
+
+                <h2>Outcomes</h2>
+                <p>Tested against the Purdue University timetabling dataset, the algorithm was able to eliminate unavoidable clashes for 88% of students. However, it is difficult to verify whether this is the best possible solution. Due to the immense size and complexity of the dataset, it is suspected that eliminating all clashes is impossible. The algorithm was also found to be insensitive to most parameter combinations; it was only sensitive to the number of chromosomes, the chromosome encoding, and the mutation rate.</p>
+
+                <p>The current system has many limitations, especially with regards to the constraints that are considered. For the system to be practical in the real-world, it would also have to consider instructor availabilities, room conflicts, room capacities, travel times between rooms, etc. (Alghamdi et al., 2020; Rudová et al., 2011). It was not feasible incorporate all of these constraints into the system with the resources available; rather, the project aimed to tackle the most difficult constraint (student timetable clashes with undetermined class allocations).</p>
+
+                <p>It may be possible to improve the performance of the algorithm by reducing the size of the solution space. This could be achieved by partitioning offerings into subsets such that the number of students enrolled in offerings across different partitions is minimised. The system could then schedule each partition individually since the scheduling of any given partition should have very little effect on students enrolled in offerings from other partitions, and the reduced search space may yield better solutions. However, in practice, it may not be possible to find the optimal partitioning of offerings, as this collapses to graph partitioning, which is NP-hard. Rather, a partitioning may be created by allocating offerings to subsets based on the school or degree to which they belong.</p>
+
+                <p>An additional improvement may be to incorporate human review into the system, in a similar manner to Rudová et al. (2011). The algorithm could inform a starting solution that gets reviewed and improved by a human expert (and this process could even be repeated multiple times).</p>
+
+                <hr>
+                <h2>References</h2>
+                <p class="reference">Alghamdi, H., Alsubait, T., Alhakami, H., & Baz, A. (2020). A Review of Optimization Algorithms for University Timetable Scheduling. <i>Engineering, Technology & Applied Science Research</i>, 10, 6410-6417. <a href="https://doi.org/10.48084/etasr.3832">https://doi.org/10.48084/etasr.3832</a></p>
+
+                <p class="reference">Bensky, T., & Saunders, K. (2025). Use of a genetic algorithm in university scheduling for equitable and efficient determination of teaching assignments. <a href="https://arxiv.org/abs/2509.06981">https://arxiv.org/abs/2509.06981</a> </p>
+
+                <p class="reference">Rudová, H., Müller, T., & Murray, K. (2011). Complex university course timetabling. Journal of Scheduling, 14(2), 187-207. <a href="https://doi.org/10.1007/s10951-010-0171-3">https://doi.org/10.1007/s10951-010-0171-3</a></p>
+
+                <hr>
+                <p class="footnote" id="fn1"><sup>1</sup> Dataset pu-spr07-c8 from <a href="https://www.unitime.org/uct_datasets.php">https://www.unitime.org/uct_datasets.php</a></p>
+                <p class="footnote">*This write-up was adapted from a lengthier project report.</p>
+            </article>
+        </div>
+
+        <!--LOAD FOOTER-->
+        <div id="footer"></div>
+        <script src="/footer/load-footer.js"></script>
+
+        <!--LOAD GAME OF LIFE BACKGROUND-->
+        <canvas id="gameOfLifeCanvas"></canvas>
+        <script src="/scripts/game-of-life.js"></script>
+    </body>
+</html>

@@ -1,0 +1,35 @@
+/*Styles for the skill bubbles that circe around the introduction at the top of the homepage.
+The DOM for these is mostly procedurally generated.*/
+
+#floatingStuff {
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+
+#floatingStuff .bubble {    
+    position: absolute;
+    padding: 6px;
+    border-radius: 8px;
+    font-size: 22px;
+    max-width: 164px;
+    text-align: center;
+}
+
+#floatingStuff .emphasise {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        scale: 1;
+    }
+    50% {
+        scale: 1.1;
+    }
+    100% {
+        scale: 1;
+    }
+}

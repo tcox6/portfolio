@@ -1,0 +1,124 @@
+/*
+Styles for project write-ups project list.
+*/
+
+/*Encompasses the entire space between header and footer (full window width).*/
+.articleBackground {
+    width: 100%;
+    background-image: linear-gradient(90deg,
+        rgba(255, 255, 255, 0) 0%, 
+        rgba(255, 255, 255, 0.9) calc(50% - 720px / 2 - 48px), 
+        rgba(255, 255, 255, 0.9) calc(50% + 720px / 2 + 48px), 
+        rgba(255, 255, 255, 0) 100%
+    );
+    /*Center article.*/
+    display: flex;
+    justify-content: center;
+}
+
+/*Project write-up contents - centred.*/
+article {
+    /*
+    Article width should align with the linear-gradient background image specified for .articleBackground.
+    Include padding to improve readability on mobile displays without affecting desktop layout.
+    */
+    max-width: calc(720px + 2 * 24px);
+    padding: 12px 24px;
+    text-align: left;
+}
+
+article p {
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 0px;
+    margin-bottom: 18px;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+article .footnote {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+article .reference {
+    text-indent: -24px;
+    margin-left: 24px
+}
+
+article hr {
+    border-top: 1px solid #e0876a;
+}
+
+article h1 {
+    text-align: center;
+}
+
+/*A row of three images.*/
+article .imageRow {
+  display: flex;
+}
+
+article .imageRow .imageColumn {
+  flex: 33.33%;  /*Take-up a third of the space.*/
+  padding: 5px;
+}
+
+article .imageRow .imageColumnHalf {
+  flex: 33.33%;  /*Take-up half of the space.*/
+  padding: 5px;
+}
+
+article .imageRow .imageColumn {
+    width: 100%;
+}
+
+/*Single image*/
+article .singleImageContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+article .singleImageContainer .singleImage {
+    max-width: 70%;
+    /*Setting max-height interferes with enlarge image icon styling.*/
+    /* max-height: 50vh; */
+}
+/*Tall images should take-up more of the screen.*/
+article .singleImageContainer .singleImageWide {
+    width: 100%;
+}
+article .singleImageContainer .singleImageSmall {
+    width: 50%;
+}
+
+
+article .warning {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background-color: #DB6156;
+    color: white;
+}
+
+article .warning i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    margin-right: 12px;
+}
+
+article .warning p {
+    margin: 0px;
+}
+
+img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    /*Without display: block, parent div is slightly taller than image.*/
+    display: block;
+}

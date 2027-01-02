@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>textMelt Effect - Tim's Portfolio</title>
+        <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+        <link rel="stylesheet" href="/styles/fonts.css">
+        <link rel="stylesheet" href="/styles/style.css">
+        <link rel="stylesheet" href="/styles/article.css">
+        <link rel="stylesheet" href="/styles/enlargeImage.css">
+        <link rel="stylesheet" href="/styles/textMelt.css">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+        <script src="/scripts/enlargeImage.js"></script>
+        <script src="/scripts/enlargeImageAuto.js" defer></script>
+
+        <script src="https://cdn.jsdelivr.net/npm/loshu/wasm/dist/loshuwasm.js"></script>  <!--Backend library, don't defer.-->
+        <script src="/scripts/textMelt/loshu.js"></script>                                  <!--Backend library, don't defer.-->
+        <script src="/scripts/textMelt/gp.js"></script>                                     <!--Backend library, don't defer.-->
+        <script src="/scripts/textMelt/meltDigits.js"></script>                             <!--Backend library, don't defer.-->
+        <script src="/scripts/textMelt/textMelt.js"></script>                               <!--Backend library, don't defer.-->
+        <script src="./demo.js" defer></script>
+
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script> <!--mathjax-->
+    </head>
+    <body>
+        <!--LOAD HEADER-->
+        <div id="header"></div>
+        <script src="/header/load-header.js"></script>
+
+        <div class="articleBackground">
+            <article>
+                <h1>textMelt Effect</h1>
+                <p>textMelt was my attempt at creating a melting effect for text in JavaScript. I use this effect on the homepage of this website to display my university grades.</p>
+                
+                <p>My original idea was to render characters as 2D polygons and incrementally animate a subset of the polygon's points to slide downwards (control points), corresponding to the peaks of the melting. The other points in the polygon would then be animated such that the extent of their downwards movement would be inversely proportional to their distance from the control points, thus forming a smooth curves. In other words, the distance between points would determine their influence on one-another, mimicking the surface tension of a liquid (at least from a graphics perspective).</p>
+
+                <p>A natural way to achieve this influencing effect is to use Gaussian process regression (GPR) with an RBF kernel, which inherently models the conditioning points' influence on the query points as an inverse function of separating distance. A simpler alternative could have been to use a composite sine wave, however an advantage of GPR with RBF kernels is that the lengthscale of the RBF kernel allows precise control of the effect's curvature. In turn, this allows multiple melting digits to be overlaid, each with different colours corresponding to different heat levels, where lower temperature colours have a higher lengthscale (less curvature and more uniform deformation). An annotated example is shown below.</p>
+                <div class="singleImageContainer">
+                    <img 
+                        class="singleImage targetEnlargeImage" 
+                        src="./assets/lengthscale.jpg" 
+                        alt="Diagram showing the lengthscale variations between the different layers of a digit." 
+                        lowres="./assets/lengthscale.jpg" 
+                        highres="./assets/lengthscale.jpg"
+                    >
+                </div>
+
+                <p>I made my own very simple <a href="/scripts/textMelt/gp.js">GPR implementation</a> for this project, using <a href="https://github.com/LingDong-/Loshu.js">Loshu.js</a>. (At the time, Loshu.js didn't support elementwise <code>exp</code> or <code>pow</code> operations on vectors, so I <a href="/projects/allProjects/miniProjects/#openSource">added these</a>.)</p>
+
+                <p>By far the most difficult part of the project was procedurally generating the digits. I opted to use the html <code>polygon</code> functionality available within <code>svg</code> tags. I considered using the <code>canvas</code> API, but opted for <code>polygon</code> since I figured it would be more efficient.</p>
+
+                <p>Procedural computer graphics is a skill I picked-up in <a href="/projects/allprojects/MinionsProceduralAnimation/">KIT307</a>. I find it very fun, but it can also be a little tedious. For my effect, I needed to generate digits digits 0-9 as a list of polygon points, with one point per pixel in the x-axis. Some digits such as 1 were easy, however digits such as 2, 5, 6, and 9 were quite difficult. To further complicate matters, the dimensional properties of all digits were fully parameterised. I broke digits into segments and modelled each segment as a distinct mathematical function, usually linear lines, circles, and ellipses.</p>
+
+                <p>As a final complication, the points for a <code>polygon</code> element need to be specified in a precise order to be rendered properly. Essentially, the order of the outside points must be opposite to that of the inside points (with some caveats). An example for the digit '0' is shown below. This was the main reason why I didn't try to automatically extract the points based on a bitmap rendering of the digits; because a correct ordering of the points could not be guaranteed.</p>
+
+                <div class="singleImageContainer">
+                    <img 
+                        class="singleImage targetEnlargeImage" 
+                        src="./assets/digit.jpg" 
+                        alt="Diagram showing correct ordering of points for digit '0' polygon. Total number of polygon points has been reduced to simplify diagram." 
+                        lowres="./assets/digit.jpg" 
+                        highres="./assets/digit.jpg"
+                    >
+                </div>
+
+                <p>In addition to the polygon points themselves, each point needed to be associated with a scalar distortion extent value, indicating how much the point should be affected by the melting effect. Points along the bottom of the digit typically had a distortion effect of 1, while points at the top of the digit usually had lower distortion extents between 0.1 and 0.4 (i.e., less affected by the melting effect), which prevented the digit from simply sliding downwards. Special care was needed at the intersections between segments of digits, as the distortion extents needed to match to prevent unwanted distortions of the digit as the melting animation progressed.</p>
+
+                <p>Check out the <a href="/scripts/textMelt/meltDigits.js">script</a> I wrote to procedurally generate polygons for the digits. It was a lot of work!</p>
+
+                <p>Live demo below.</p>
+                <div id="demo">
+
+                </div>
+            </article>
+        </div>
+
+        <!--LOAD FOOTER-->
+        <div id="footer"></div>
+        <script src="/footer/load-footer.js"></script>
+
+        <!--LOAD GAME OF LIFE BACKGROUND-->
+        <canvas id="gameOfLifeCanvas"></canvas>
+        <script src="/scripts/game-of-life.js"></script>
+    </body>
+</html>

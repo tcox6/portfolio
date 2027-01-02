@@ -1,0 +1,180 @@
+/*Styles for the project titles, blurbs, images, etc.
+i.e. stuff that is generated via client-side rendering.*/
+
+.project {
+    display: flex;
+}
+.project:nth-child(even  of div) {
+    grid-template-columns: 30% 70%;
+}
+.project:nth-child(odd of div) {
+    grid-template-columns: 70% 30%;
+
+    .projectImage {
+        margin-left: auto; 
+        margin-right: 0;
+    }
+}
+.allProjectsContainer hr {
+    width: 50%;
+    display: none;
+    border: 0;
+    background-color: #e0876a;
+    color: #e0876a;
+    border-top: 1px solid #e0876a;
+}
+.project .projectImage {
+    flex: 0.3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+
+/* .project .projectImage:hover {
+    cursor: pointer;
+} */
+.project .projectImage .iframeWrapper {
+    width: 75%;
+    /*Don't use height as it depends on the contents of the project blurb
+    and therefore could be inconsistent.*/
+}
+.project .projectImage iframe {
+    border: none;
+    aspect-ratio: 1;
+    border-radius: 16px;
+    margin: 0px;
+    padding: 0px;
+}
+
+.project .projectImage img {
+    border-radius: 16px;
+    width: 75%;
+    margin: 0px;
+}
+
+@keyframes projectImageHoverAnimation {
+    from {scale: 1;}
+    to {scale: 1.05;}
+}
+.project .projectImage img:hover {
+    animation-name: projectImageHoverAnimation;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+}
+.project .projectImage iframe:hover {
+    animation-name: projectImageHoverAnimation;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+}
+
+.project .projectBlurb {
+    flex: 0.7;
+    vertical-align: top;
+    padding: 64px;
+}
+
+.project .projectBlurb p {
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.project .projectBlurb .tagContainer {
+    margin-bottom: 24px;
+}
+
+.project .projectBlurb .tagContainer span {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 4px;
+    margin-right: 4px;
+    /*Background colour is set in generate-project-html.js script.*/
+}
+
+.project h2 {
+    font-size: 4vh;
+    margin-top: 4px;
+    margin-bottom: 16px;
+}
+
+/* .project p {
+    
+} */
+
+@media(max-width: 1600px) {
+    .project .projectImage {
+        flex: 0.5;
+    }
+
+    .project .projectImage img {
+        width: 100%;
+    }
+
+    .project .projectImage .iframeWrapper {
+        width: 100%;
+    }
+
+    .project .projectBlurb {
+        flex: 0.5;
+    }
+}
+
+@media(max-width: 1200px) {
+    .allProjectsContainer hr {
+        display: block;
+    }
+
+    /*Do not display the final hr element as it does not separate anything.*/
+    .allProjectsContainer hr:last-child {
+        display: none;
+    }
+
+        .project {
+            display:block;
+            grid-template-columns: 1fr;
+            padding-bottom: 36px;
+        }
+        /*Need to reverse order to account for the alternating layout in desktop mode.*/
+        .project:nth-child(even of div) {
+            display: flex !important;
+            flex-direction: column-reverse;
+        }
+            .project .projectImage {
+                width: 80%;
+                height: auto;
+                display: flex !important;
+                justify-content: center !important;
+                padding: 0px !important;
+                margin: auto !important;
+                img {
+                    padding: 0px;
+                    margin: 0px;
+                }
+
+                iframe {
+                    padding: 0px;
+                }
+            }
+
+            .project .projectBlurb {
+                width: 80%;
+                padding: 16px 16px 10% 10%;
+
+                h2 {
+                    font-size: 24px;
+                    text-align: center;
+                }
+
+                p {
+                    text-align: justify;
+                }
+
+                strong {
+                    font-size: 18px;
+                }
+            }
+}
