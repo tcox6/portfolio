@@ -22,4 +22,7 @@ html {
 
 a {
     color: #e0876a;
+    display: inline-block;
+    word-wrap: break-word;
+    max-width: 100%;
 }

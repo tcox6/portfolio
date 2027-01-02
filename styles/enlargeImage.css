@@ -74,7 +74,7 @@ The '+' combinator ensures that rules are applied only to the next .imageIconHov
 
 .fullsizeImageContainer .imageAndCaption img {
     z-index: inherit;
-    max-width: 80vh;
+    max-width: 80vw;
     max-height: 80vh;
 }
 
