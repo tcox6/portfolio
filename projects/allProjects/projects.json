@@ -32,7 +32,8 @@
         {
             "Title": "TextMelt Effect - JavaScript Melting Animation",
             "Blurb": [
-                "TODO"
+                "The effect that I use on the homepage of this website for displaying my grades.",
+                "textMelt uses Guassian Process Regression to deform procedurally generated digits into a melting animation."
             ],
             "ThumbnailType": "Static Image",
             "ThumbnailLink": "/projects/allProjects/textMelt/assets/textMeltThumbnailCompressed.jpg",
