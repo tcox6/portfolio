@@ -68,6 +68,9 @@
 
 
 @media(max-width: 800px) {
+    .section {
+        width: 100%;
+    }
     .sectionContainer {
         padding: 24px;
     }

@@ -146,4 +146,8 @@
     .sectionContainer.awardsSectionContainerMobile {
         display: flex; /*flex is specified in .sectionContainer*/
     }
+
+    .academicPerformanceAwardsContainer  {
+        display: none;
+    }
 }
