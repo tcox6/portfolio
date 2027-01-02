@@ -140,6 +140,10 @@ but this behaviour is not defined in global styles.*/
     .moreProjects h3 {
         font-size: 34px;
     }
+
+    .academicPerformanceContainer  {
+        padding-right: 0px;
+    }
 }
 
 @media(max-width: 1200px) { 
