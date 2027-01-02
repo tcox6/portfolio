@@ -82,6 +82,9 @@ The '+' combinator ensures that rules are applied only to the next .imageIconHov
     z-index: inherit;
     color: white;
     font-size: 24px;
+    /*Prevent paragraph from making div wider*/
+    min-width: 100%;
+    width: 0;
 }
 
 .fullsizeImageContainer .fullsizeImageExit {
