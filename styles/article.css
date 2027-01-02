@@ -77,7 +77,8 @@ article .singleImageContainer {
 
 article .singleImageContainer .singleImage {
     max-width: 70%;
-    max-height: 50vh;
+    /*Setting max-height interferes with enlarge image icon styling.*/
+    /* max-height: 50vh; */
 }
 /*Tall images should take-up more of the screen.*/
 article .singleImageContainer .singleImageWide {
