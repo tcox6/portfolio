@@ -38,6 +38,12 @@ article p {
 
 article .footnote {
     font-size: 15px;
+    margin-bottom: 4px;
+}
+
+article .reference {
+    text-indent: -24px;
+    margin-left: 24px
 }
 
 article hr {
